@@ -1,0 +1,495 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>multiple tiles containers · 星作社</title><meta name="description" content="使用 multiple container 实现 同一套代码，不同的站点，不同的样式"><link rel="canonical" href="https://xingzuoshe.cn/multi-tiles-containers.html"><link rel="alternate" type="text/markdown" href="https://xingzuoshe.cn/multi-tiles-containers.html.md"><meta name="robots" content="index, follow"><meta property="og:site_name" content="星作社"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="article"><meta property="og:title" content="multiple tiles containers · 星作社"><meta property="og:description" content="使用 multiple container 实现 同一套代码，不同的站点，不同的样式"><meta property="og:url" content="https://xingzuoshe.cn/multi-tiles-containers.html"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="multiple tiles containers · 星作社"><meta name="twitter:description" content="使用 multiple container 实现 同一套代码，不同的站点，不同的样式"><meta property="og:image" content="https://xingzuoshe.cn/brand/spring/og-zh.png"><meta property="og:image:alt" content="星作社 · 实用在线小工具"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://xingzuoshe.cn/brand/spring/og-zh.png"><meta name="twitter:image:alt" content="星作社 · 实用在线小工具"><meta name="author" content="Martin"><meta property="article:published_time" content="2020-07-09"><meta property="article:modified_time" content="2020-07-09"><meta property="article:section" content="Java"><meta property="article:tag" content="java"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://xingzuoshe.cn/#organization","name":"星作社","alternateName":"xingzuoshe","url":"https://xingzuoshe.cn/","logo":{"@type":"ImageObject","url":"https://xingzuoshe.cn/brand/spring/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://xingzuoshe.cn/#website","url":"https://xingzuoshe.cn/","name":"星作社","alternateName":"xingzuoshe","inLanguage":"zh-CN","publisher":{"@id":"https://xingzuoshe.cn/#organization"}},{"@type":"WebPage","@id":"https://xingzuoshe.cn/multi-tiles-containers.html#webpage","url":"https://xingzuoshe.cn/multi-tiles-containers.html","name":"multiple tiles containers","description":"使用 multiple container 实现 同一套代码，不同的站点，不同的样式","inLanguage":"zh-CN","isPartOf":{"@id":"https://xingzuoshe.cn/#website"},"breadcrumb":{"@id":"https://xingzuoshe.cn/multi-tiles-containers.html#breadcrumb"},"mainEntity":{"@id":"https://xingzuoshe.cn/multi-tiles-containers.html#article"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://xingzuoshe.cn/brand/spring/og-zh.png","width":1200,"height":630}},{"@type":"BreadcrumbList","@id":"https://xingzuoshe.cn/multi-tiles-containers.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xingzuoshe.cn/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://xingzuoshe.cn/blog/"},{"@type":"ListItem","position":3,"name":"multiple tiles containers","item":"https://xingzuoshe.cn/multi-tiles-containers.html"}]},{"@type":"BlogPosting","@id":"https://xingzuoshe.cn/multi-tiles-containers.html#article","headline":"multiple tiles containers","description":"使用 multiple container 实现 同一套代码，不同的站点，不同的样式","url":"https://xingzuoshe.cn/multi-tiles-containers.html","inLanguage":"zh-CN","publisher":{"@id":"https://xingzuoshe.cn/#organization"},"mainEntityOfPage":{"@id":"https://xingzuoshe.cn/multi-tiles-containers.html#webpage"},"datePublished":"2020-07-09","dateModified":"2020-07-09","author":{"@type":"Person","name":"Martin"},"articleSection":"Java","keywords":"java","wordCount":1724,"image":"https://xingzuoshe.cn/brand/spring/og-zh.png"}]}</script><meta name="google-adsense-account" content="ca-pub-8640171181637141"><!-- AdSense uses Google's classic async script rather than an ESM module. --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8640171181637141" crossorigin="anonymous"></script><link rel="icon" href="/favicon.ico?v=spring-dipper-1" sizes="16x16 32x32 48x48"><link rel="icon" type="image/svg+xml" sizes="any" href="/brand/spring/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/brand/spring/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/brand/spring/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="/brand/spring/apple-touch-icon.png"><meta name="theme-color" content="#f8fbf3"><link rel="stylesheet" href="/_astro/global.NzlzoAQM.css"></head><body><a class="skip" href="#main">跳到内容</a><div class="page-content"><header class="site-header"><div class="header-inner"><a class="brand" href="/"><img class="brand-icon" src="/brand/spring/logo.svg" width="44" height="36" alt=""><strong>星作社</strong><span>在线工具</span></a><nav class="category-nav" aria-label="工具"><a href="/images/">图片</a><a href="/pdf/">PDF</a><a href="/audio/">音频</a><a href="/video/">视频</a><a href="/development/">开发</a><a href="/office/">办公</a></nav><div class="header-actions"><button type="button" class="cmd-trigger" data-cmd-open aria-label="搜索工具 (Ctrl+K)" aria-haspopup="dialog" data-astro-cid-oqgw6c2e><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-oqgw6c2e><circle cx="11" cy="11" r="8" data-astro-cid-oqgw6c2e></circle><path d="m21 21-4.3-4.3" data-astro-cid-oqgw6c2e></path></svg><span class="cmd-trigger-text" data-astro-cid-oqgw6c2e>搜索工具</span><kbd class="cmd-kbd" data-astro-cid-oqgw6c2e>⌘K</kbd></button><dialog class="cmd-dialog" data-cmd-dialog data-index-url="/search-index/zh-cn.json" data-empty="没有找到匹配的工具，试试换个关键词。" data-loading="正在载入工具目录…" aria-label="搜索工具" data-astro-cid-oqgw6c2e><div class="cmd-box" data-astro-cid-oqgw6c2e><div class="cmd-head" data-astro-cid-oqgw6c2e><svg class="cmd-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-oqgw6c2e><circle cx="11" cy="11" r="8" data-astro-cid-oqgw6c2e></circle><path d="m21 21-4.3-4.3" data-astro-cid-oqgw6c2e></path></svg><input type="search" class="cmd-input" data-cmd-input placeholder="快速跳转任意工具（名称、用途或关键词）…" autocomplete="off" spellcheck="false" aria-label="搜索工具" data-astro-cid-oqgw6c2e><button type="button" class="cmd-close" data-cmd-close aria-label="关闭" data-astro-cid-oqgw6c2e>Esc</button></div><ul class="cmd-list" data-cmd-list role="listbox" data-astro-cid-oqgw6c2e></ul><p class="cmd-empty" data-cmd-empty hidden data-astro-cid-oqgw6c2e>没有找到匹配的工具，试试换个关键词。</p><div class="cmd-foot" data-astro-cid-oqgw6c2e><span data-astro-cid-oqgw6c2e>↑↓ 选择 · Enter 打开 · Esc 关闭</span></div></div></dialog><script type="module" src="/scripts/command-palette.js"></script><details class="header-menu category-menu" name="site-navigation"><summary>工具</summary><nav class="header-menu-panel" aria-label="工具"><a href="/images/">图片</a><a href="/pdf/">PDF</a><a href="/audio/">音频</a><a href="/video/">视频</a><a href="/development/">开发</a><a href="/office/">办公</a></nav></details><details class="header-menu language-menu" name="site-navigation"><summary aria-label="切换语言 · 简体中文"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></svg><span>简体中文</span></summary><nav class="header-menu-panel" aria-label="切换语言"><a lang="en" href="/en/">English homepage</a><a lang="es" href="/es/">Inicio en español</a><a lang="de" href="/de/">Startseite auf Deutsch</a><a lang="fr" href="/fr/">Accueil en français</a><a lang="pt-BR" href="/pt-br/">Início em português (Brasil)</a><a lang="ja" href="/ja/">日本語のトップページ</a><a lang="zh-Hant" href="/zh-hant/">繁體中文首頁</a></nav></details></div></div></header><main id="main"><nav class="breadcrumbs" aria-label="面包屑导航" data-astro-cid-vx4iavld><ol data-astro-cid-vx4iavld><li data-astro-cid-vx4iavld><a href="/" data-astro-cid-vx4iavld>首页</a></li><li data-astro-cid-vx4iavld><a href="/blog/" data-astro-cid-vx4iavld>博客</a></li><li data-astro-cid-vx4iavld><span aria-current="page" data-astro-cid-vx4iavld>multiple tiles containers</span></li></ol></nav><div class="blog-article"><a class="back-link" href="/blog/">← 博客列表</a><article><div class="article-heading"><p class="eyebrow">Java</p><h1>multiple tiles containers</h1><div class="article-meta"><time datetime="2020-07-09">2020-07-09</time><span>Martin</span></div><ul class="article-tags" aria-label="文章标签"><li>java</li></ul></div><div class="prose"><p>其实使用 spring mvc theme 也可以实现同样的需求，不过还是用 tiles multiple container 更加灵活一些。</p>
+<h2 id="multiple-containers">multiple-containers</h2>
+<p><a href="https://tiles.apache.org/framework/tutorial/advanced/multiple-containers.html">https://tiles.apache.org/framework/tutorial/advanced/multiple-containers.html</a></p>
+<p>一套代码，多个site显示不一样</p>
+<ol>
+<li>新增一个 Servlet Filter：通过 request 的域名来判断是那个站点，request.setAttribute</li>
+<li>多个 tiles container</li>
+<li>新建 tilesView，通过站点来判断，用不同的 tiles container 来输出</li>
+<li>加载 definition 的时候修改来实现不同的站点不同的 definition</li>
+</ol>
+<h3 id="sitefilter">SiteFilter</h3>
+<pre><code class="language-java">public class SiteFilter implements Filter {
+
+    public static final String SITE_FILTER_ATTRIBUTE = "SITE_FILTER_ATTRIBUTE";
+
+    public static final String EXAMPLE1_SITE = "example1";
+    public static final String EXAMPLE2_SITE = "example2";
+
+    public static final String EXAMPLE1_SITE_DOMAIN = "example1.com";
+    public static final String EXAMPLE2_SITE_DOMAIN = "example2.com";
+
+    @Override
+    public void init(FilterConfig filterConfig) throws ServletException {
+
+    }
+
+    @Override
+    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
+        if (request.getAttribute("SITE_FILTER_ATTRIBUTE") != null) {
+            chain.doFilter(request, response);
+        } else {
+            String site = null;
+            if (request.getServerName().equals(EXAMPLE1_SITE_DOMAIN)){
+                site = EXAMPLE1_SITE;
+            } else if (request.getServerName().equals(EXAMPLE2_SITE_DOMAIN)) {
+                site = EXAMPLE2_SITE;
+            }
+
+            if (site == null) {
+                site = request.getParameter("site");
+            }
+
+            if (EXAMPLE1_SITE.equals(site)) {
+                request.setAttribute(SITE_FILTER_ATTRIBUTE, EXAMPLE1_SITE);
+            } else if (EXAMPLE2_SITE.equals(site)){
+                request.setAttribute(SITE_FILTER_ATTRIBUTE, EXAMPLE2_SITE);
+            } else { // 默认是 EXAMPLE1_SITE
+                request.setAttribute(SITE_FILTER_ATTRIBUTE, EXAMPLE1_SITE);
+            }
+
+            chain.doFilter(request, response);
+        }
+    }
+
+    @Override
+    public void destroy() {
+
+    }
+}
+</code></pre>
+<h3 id="sitetilesview">SiteTilesView</h3>
+<p>把默认的 <code>org.springframework.web.servlet.view.tiles3.TilesView</code> 替换为自己写的 <code>SiteTilesView</code></p>
+<pre><code>&lt;bean id="viewResolver" class="org.springframework.web.servlet.view.UrlBasedViewResolver"&gt;
+    &lt;property name="viewClass"&gt;
+        &lt;value&gt;
+            com.example.web.tiles.SiteTilesView
+        &lt;/value&gt;
+    &lt;/property&gt;
+&lt;/bean&gt;
+</code></pre>
+<p>在 TilesView 上修改，根据 filter 中设置的 SITE_FILTER_ATTRIBUTE，使用不同的 Tiles Container 来 render。</p>
+<pre><code class="language-java">public class SiteTilesView extends AbstractUrlBasedView {
+
+    private Map&lt;String, Renderer&gt; siteRendererMap;
+
+    private boolean exposeJstlAttributes = true;
+
+    private boolean alwaysInclude = false;
+
+    private ApplicationContext applicationContext;
+
+
+    /**
+     * Whether to expose JSTL attributes. By default set to {@code true}.
+     *
+     * @see JstlUtils#exposeLocalizationContext(RequestContext)
+     */
+    protected void setExposeJstlAttributes(boolean exposeJstlAttributes) {
+        this.exposeJstlAttributes = exposeJstlAttributes;
+    }
+
+    /**
+     * Specify whether to always include the view rather than forward to it.
+     * &lt;p&gt;Default is "false". Switch this flag on to enforce the use of a
+     * Servlet include, even if a forward would be possible.
+     *
+     * @see TilesViewResolver#setAlwaysInclude
+     * @since 4.1.2
+     */
+    public void setAlwaysInclude(boolean alwaysInclude) {
+        this.alwaysInclude = alwaysInclude;
+    }
+
+    @Override
+    public void afterPropertiesSet() throws Exception {
+        super.afterPropertiesSet();
+
+        ServletContext servletContext = getServletContext();
+        Assert.state(servletContext != null, "No ServletContext");
+        this.applicationContext = ServletUtil.getApplicationContext(servletContext);
+
+        if (this.siteRendererMap == null) {
+            siteRendererMap = new HashMap&lt;&gt;(4);
+            TilesContainer defaultContainer = TilesAccess.getContainer(this.applicationContext);
+            Renderer defaultRenderer = new DefinitionRenderer(defaultContainer);
+
+            siteRendererMap.put("example1", defaultRenderer);
+
+            TilesContainer fiContainer = TilesAccess.getContainer(this.applicationContext, "example2");
+            Renderer fiRenderer = new DefinitionRenderer(fiContainer);
+
+            siteRendererMap.put("example2", fiRenderer);
+        }
+    }
+
+    @Override
+    public boolean checkResource(final Locale locale) throws Exception {
+        Assert.state(this.siteRendererMap != null, "No Renderer set");
+
+        HttpServletRequest servletRequest = null;
+        RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
+        if (requestAttributes instanceof ServletRequestAttributes) {
+            servletRequest = ((ServletRequestAttributes) requestAttributes).getRequest();
+        }
+
+        String site = (String) requestAttributes.getAttribute(SiteFilter.SITE_FILTER_ATTRIBUTE, RequestAttributes.SCOPE_REQUEST);
+
+        Request request = new ServletRequest(this.applicationContext, servletRequest, null) {
+            @Override
+            public Locale getRequestLocale() {
+                return locale;
+            }
+        };
+
+        Renderer renderer = siteRendererMap.get(site);
+        return renderer.isRenderable(getUrl(), request);
+    }
+
+    @Override
+    protected void renderMergedOutputModel(Map&lt;String, Object&gt; model, HttpServletRequest request, HttpServletResponse response) throws Exception {
+        Assert.state(this.siteRendererMap != null, "No Renderer set");
+
+        exposeModelAsRequestAttributes(model, request);
+        if (this.exposeJstlAttributes) {
+            JstlUtils.exposeLocalizationContext(new RequestContext(request, getServletContext()));
+        }
+        if (this.alwaysInclude) {
+            request.setAttribute(AbstractRequest.FORCE_INCLUDE_ATTRIBUTE_NAME, true);
+        }
+
+        String site = (String) request.getAttribute(SiteFilter.SITE_FILTER_ATTRIBUTE);
+
+        Request tilesRequest = createTilesRequest(request, response);
+
+        Renderer renderer = siteRendererMap.get(site);
+        renderer.render(getUrl(), tilesRequest);
+    }
+
+    /**
+     * Create a Tiles {@link Request}.
+     * &lt;p&gt;This implementation creates a {@link ServletRequest}.
+     *
+     * @param request  the current request
+     * @param response the current response
+     * @return the Tiles request
+     */
+    protected Request createTilesRequest(final HttpServletRequest request, HttpServletResponse response) {
+        return new ServletRequest(this.applicationContext, request, response) {
+            @Override
+            public Locale getRequestLocale() {
+                return RequestContextUtils.getLocale(request);
+            }
+        };
+    }
+}
+</code></pre>
+<h3 id="sitespringtilesconfigurer">SiteSpringTilesConfigurer</h3>
+<p>系统默认的 <code>org.springframework.web.servlet.view.tiles3.TilesConfigurer</code> 只能初始化一个 default 的 container，新建一个 <code>SiteSpringTilesConfigurer</code></p>
+<pre><code class="language-java">public class SiteSpringTilesConfigurer implements ServletContextAware, InitializingBean, DisposableBean {
+
+    private static final boolean tilesElPresent =
+            ClassUtils.isPresent("org.apache.tiles.el.ELAttributeEvaluator", SiteSpringTilesConfigurer.class.getClassLoader());
+
+
+    protected final Log logger = LogFactory.getLog(getClass());
+
+    private TilesInitializer tilesInitializer;
+
+    private String[] definitions;
+
+    private boolean checkRefresh = false;
+
+    private boolean validateDefinitions = true;
+
+    private Class&lt;? extends DefinitionsFactory&gt; definitionsFactoryClass;
+
+    private Class&lt;? extends PreparerFactory&gt; preparerFactoryClass;
+
+    private boolean useMutableTilesContainer = false;
+
+    private ServletContext servletContext;
+
+    private String containerKey;
+
+
+    /**
+     * Configure Tiles using a custom TilesInitializer, typically specified as an inner bean.
+     * &lt;p&gt;Default is a variant of {@link org.apache.tiles.startup.DefaultTilesInitializer},
+     * respecting the "definitions", "preparerFactoryClass" etc properties on this configurer.
+     * &lt;p&gt;&lt;b&gt;NOTE: Specifying a custom TilesInitializer effectively disables all other bean
+     * properties on this configurer.&lt;/b&gt; The entire initialization procedure is then left
+     * to the TilesInitializer as specified.
+     */
+    public void setTilesInitializer(TilesInitializer tilesInitializer) {
+        this.tilesInitializer = tilesInitializer;
+    }
+
+    /**
+     * Set the Tiles definitions, i.e. the list of files containing the definitions.
+     * Default is "/WEB-INF/tiles.xml".
+     */
+    public void setDefinitions(String... definitions) {
+        this.definitions = definitions;
+    }
+
+    /**
+     * Set whether to check Tiles definition files for a refresh at runtime.
+     * Default is "false".
+     */
+    public void setCheckRefresh(boolean checkRefresh) {
+        this.checkRefresh = checkRefresh;
+    }
+
+    /**
+     * Set whether to validate the Tiles XML definitions. Default is "true".
+     */
+    public void setValidateDefinitions(boolean validateDefinitions) {
+        this.validateDefinitions = validateDefinitions;
+    }
+
+    /**
+     * Set the {@link org.apache.tiles.definition.DefinitionsFactory} implementation to use.
+     * Default is {@link org.apache.tiles.definition.UnresolvingLocaleDefinitionsFactory},
+     * operating on definition resource URLs.
+     * &lt;p&gt;Specify a custom DefinitionsFactory, e.g. a UrlDefinitionsFactory subclass,
+     * to customize the creation of Tiles Definition objects. Note that such a
+     * DefinitionsFactory has to be able to handle {@link java.net.URL} source objects,
+     * unless you configure a different TilesContainerFactory.
+     */
+    public void setDefinitionsFactoryClass(Class&lt;? extends DefinitionsFactory&gt; definitionsFactoryClass) {
+        this.definitionsFactoryClass = definitionsFactoryClass;
+    }
+
+    /**
+     * Set the {@link org.apache.tiles.preparer.factory.PreparerFactory} implementation to use.
+     * Default is {@link org.apache.tiles.preparer.factory.BasicPreparerFactory}, creating
+     * shared instances for specified preparer classes.
+     * &lt;p&gt;Specify {@link SimpleSpringPreparerFactory} to autowire
+     * {@link org.apache.tiles.preparer.ViewPreparer} instances based on specified
+     * preparer classes, applying Spring's container callbacks as well as applying
+     * configured Spring BeanPostProcessors. If Spring's context-wide annotation-config
+     * has been activated, annotations in ViewPreparer classes will be automatically
+     * detected and applied.
+     * &lt;p&gt;Specify {@link SpringBeanPreparerFactory} to operate on specified preparer
+     * &lt;i&gt;names&lt;/i&gt; instead of classes, obtaining the corresponding Spring bean from
+     * the DispatcherServlet's application context. The full bean creation process
+     * will be in the control of the Spring application context in this case,
+     * allowing for the use of scoped beans etc. Note that you need to define one
+     * Spring bean definition per preparer name (as used in your Tiles definitions).
+     *
+     * @see SimpleSpringPreparerFactory
+     * @see SpringBeanPreparerFactory
+     */
+    public void setPreparerFactoryClass(Class&lt;? extends PreparerFactory&gt; preparerFactoryClass) {
+        this.preparerFactoryClass = preparerFactoryClass;
+    }
+
+    /**
+     * Set whether to use a MutableTilesContainer (typically the CachingTilesContainer
+     * implementation) for this application. Default is "false".
+     *
+     * @see org.apache.tiles.mgmt.MutableTilesContainer
+     * @see org.apache.tiles.impl.mgmt.CachingTilesContainer
+     */
+    public void setUseMutableTilesContainer(boolean useMutableTilesContainer) {
+        this.useMutableTilesContainer = useMutableTilesContainer;
+    }
+
+    @Override
+    public void setServletContext(ServletContext servletContext) {
+        this.servletContext = servletContext;
+    }
+
+    public void setContainerKey(String containerKey) {
+        this.containerKey = containerKey;
+    }
+
+    /**
+     * Creates and exposes a TilesContainer for this web application,
+     * delegating to the TilesInitializer.
+     *
+     * @throws TilesException in case of setup failure
+     */
+    @Override
+    public void afterPropertiesSet() throws TilesException {
+        ApplicationContext preliminaryContext = new SpringWildcardServletTilesApplicationContext(this.servletContext);
+        if (this.tilesInitializer == null) {
+            this.tilesInitializer = new SiteSpringTilesInitializer();
+        }
+        this.tilesInitializer.initialize(preliminaryContext);
+    }
+
+    /**
+     * Removes the TilesContainer from this web application.
+     *
+     * @throws TilesException in case of cleanup failure
+     */
+    @Override
+    public void destroy() throws TilesException {
+        this.tilesInitializer.destroy();
+    }
+
+    private static class CompositeELResolverImpl extends CompositeELResolver {
+
+        public CompositeELResolverImpl() {
+            add(new ScopeELResolver());
+            add(new TilesContextELResolver(new TilesContextBeanELResolver()));
+            add(new TilesContextBeanELResolver());
+            add(new ArrayELResolver(false));
+            add(new ListELResolver(false));
+            add(new MapELResolver(false));
+            add(new ResourceBundleELResolver());
+            add(new BeanELResolver(false));
+        }
+    }
+
+    private class SiteSpringTilesInitializer extends DefaultTilesInitializer {
+
+        @Override
+        protected String getContainerKey(
+                ApplicationContext applicationContext) {
+            return containerKey;
+        }
+
+        @Override
+        protected AbstractTilesContainerFactory createContainerFactory(ApplicationContext context) {
+            return new SiteSpringTilesContainerFactory();
+        }
+    }
+
+    private class SiteSpringTilesContainerFactory extends BasicTilesContainerFactory {
+
+        @Override
+        protected TilesContainer createDecoratedContainer(TilesContainer originalContainer, ApplicationContext context) {
+            return (useMutableTilesContainer ? new CachingTilesContainer(originalContainer) : originalContainer);
+        }
+
+        @Override
+        protected List&lt;ApplicationResource&gt; getSources(ApplicationContext applicationContext) {
+            if (definitions != null) {
+                List&lt;ApplicationResource&gt; result = new LinkedList&lt;ApplicationResource&gt;();
+                for (String definition : definitions) {
+                    Collection&lt;ApplicationResource&gt; resources = applicationContext.getResources(definition);
+                    if (resources != null) {
+                        result.addAll(resources);
+                    }
+                }
+                return result;
+            } else {
+                return super.getSources(applicationContext);
+            }
+        }
+
+        @Override
+        protected BaseLocaleUrlDefinitionDAO instantiateLocaleDefinitionDao(ApplicationContext applicationContext,
+                                                                            LocaleResolver resolver) {
+            BaseLocaleUrlDefinitionDAO dao = new ModifyDefinitionDAO(applicationContext);
+            if (checkRefresh &amp;&amp; dao instanceof CachingLocaleUrlDefinitionDAO) {
+                ((CachingLocaleUrlDefinitionDAO) dao).setCheckRefresh(true);
+            }
+            return dao;
+        }
+
+        @Override
+        protected DefinitionsReader createDefinitionsReader(ApplicationContext context) {
+            DigesterDefinitionsReader reader = (DigesterDefinitionsReader) super.createDefinitionsReader(context);
+            reader.setValidating(validateDefinitions);
+            return reader;
+        }
+
+        @Override
+        protected DefinitionsFactory createDefinitionsFactory(ApplicationContext applicationContext,
+                                                              LocaleResolver resolver) {
+
+            if (definitionsFactoryClass != null) {
+                DefinitionsFactory factory = BeanUtils.instantiate(definitionsFactoryClass);
+                if (factory instanceof ApplicationContextAware) {
+                    ((ApplicationContextAware) factory).setApplicationContext(applicationContext);
+                }
+                BeanWrapper bw = PropertyAccessorFactory.forBeanPropertyAccess(factory);
+                if (bw.isWritableProperty("localeResolver")) {
+                    bw.setPropertyValue("localeResolver", resolver);
+                }
+                if (bw.isWritableProperty("definitionDAO")) {
+                    bw.setPropertyValue("definitionDAO", createLocaleDefinitionDao(applicationContext, resolver));
+                }
+                return factory;
+            } else {
+                return super.createDefinitionsFactory(applicationContext, resolver);
+            }
+        }
+
+        @Override
+        protected PreparerFactory createPreparerFactory(ApplicationContext context) {
+            if (preparerFactoryClass != null) {
+                return BeanUtils.instantiate(preparerFactoryClass);
+            } else {
+                return super.createPreparerFactory(context);
+            }
+        }
+
+        @Override
+        protected LocaleResolver createLocaleResolver(ApplicationContext context) {
+            return new SpringLocaleResolver();
+        }
+
+        @Override
+        protected AttributeEvaluatorFactory createAttributeEvaluatorFactory(ApplicationContext context,
+                                                                            LocaleResolver resolver) {
+            AttributeEvaluator evaluator;
+            if (tilesElPresent &amp;&amp; JspFactory.getDefaultFactory() != null) {
+                evaluator = new TilesElActivator().createEvaluator();
+            } else {
+                evaluator = new DirectAttributeEvaluator();
+            }
+            return new BasicAttributeEvaluatorFactory(evaluator);
+        }
+    }
+
+    private class TilesElActivator {
+
+        public AttributeEvaluator createEvaluator() {
+            ELAttributeEvaluator evaluator = new ELAttributeEvaluator();
+            evaluator.setExpressionFactory(
+                    JspFactory.getDefaultFactory().getJspApplicationContext(servletContext).getExpressionFactory());
+            evaluator.setResolver(new CompositeELResolverImpl());
+            return evaluator;
+        }
+    }
+}
+</code></pre>
+<p>ModifyDefinitionDAO 中修改 tiles.xml 定义，也可以 load 一个新的xml 来覆盖 tiles.xml 中的定义</p>
+<pre><code class="language-java">public class ModifyDefinitionDAO extends ResolvingLocaleUrlDefinitionDAO {
+
+    public ModifyDefinitionDAO(ApplicationContext applicationContext) {
+        super(applicationContext);
+    }
+
+    @Override
+    protected Map&lt;String, Definition&gt; loadDefinitionsFromResource(ApplicationResource resource) {
+        Map&lt;String, Definition&gt; defsMap = super.loadDefinitionsFromResource(resource);
+
+        // modify DefinitionDAO
+        if (defsMap != null) {
+            modifyDefinition(defsMap);
+        }
+        return defsMap;
+    }
+
+
+    protected void modifyDefinition(Map&lt;String, Definition&gt; defsMap) {
+        // modify login
+        Definition loginDefinition = defsMap.get("login");
+        loginDefinition.getTemplateAttribute().setValue("/WEB-INF/jsp/example2login.jsp");
+
+        // modify baselayout
+        Definition layoutDefinition = defsMap.get("baselayout");
+        layoutDefinition.getTemplateAttribute().setValue("/WEB-INF/jsp/example2layout.jsp");
+    }
+
+}
+</code></pre>
+<h2 id="结论">结论</h2>
+<p>以上代码可以完成目标，不过感觉不够灵活，不知道除了 theme 以外是否还有其他方案。</p>
+</div></article><section class="blog-related" aria-labelledby="blog-related-tools-heading"><h2 id="blog-related-tools-heading">相关在线工具</h2><div class="toolbox-grid blog-related-tools-grid"><a class="card tool-card" href="/development/json-formatter/"><div class="tool-card-head"><span class="tool-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H6a2 2 0 0 0-2 2v4a3 3 0 0 1-2 3 3 3 0 0 1 2 3v4a2 2 0 0 0 2 2h2"></path><path d="M16 3h2a2 2 0 0 1 2 2v4a3 3 0 0 0 2 3 3 3 0 0 0-2 3v4a2 2 0 0 1-2 2h-2"></path><path d="M12 9h.01M12 15h.01"></path></svg></span><h3>JSON 格式化</h3></div><p>校验、格式化或压缩 JSON 数据。</p><span class="card-link">打开工具 →</span></a><a class="card tool-card" href="/development/xml-tools/"><div class="tool-card-head"><span class="tool-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 5l-4 14"></path></svg></span><h3>XML 工具箱</h3></div><p>零依赖格式化/压缩 XML、XML 转 JSON、浏览器原生 XPath 查询以及 HTML 实体编码解码。</p><span class="card-link">打开工具 →</span></a><a class="card tool-card" href="/development/regex-tester/"><div class="tool-card-head"><span class="tool-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 3v18M4 12h8M7 9l-3 3 3 3"></path><path d="M20 7l-1.5 1.5M20 12h-1.5M20 17l-1.5-1.5"></path></svg></span><h3>正则表达式测试器</h3></div><p>实时匹配高亮正则表达式、查看捕获组明细、预览替换结果，并内置常用预设模板。</p><span class="card-link">打开工具 →</span></a></div></section><section class="blog-related" aria-labelledby="blog-related-articles-heading"><h2 id="blog-related-articles-heading">相关文章</h2><ul class="blog-related-articles"><li><a href="/spring-beanutils.html"><span class="blog-related-title">Spring BeanUtils 的用法</span><time datetime="2024-04-07">2024-04-07</time></a></li><li><a href="/how-to-modify-flowable-active-process-instance.html"><span class="blog-related-title">如何修改 flowable 流程图重新发布后对正在运行的流程生效</span><time datetime="2024-04-06">2024-04-06</time></a></li><li><a href="/rest-template-post-multipart-file.html"><span class="blog-related-title">RestTemplate POST Multipart File</span><time datetime="2022-10-18">2022-10-18</time></a></li></ul></section><a class="back-link" href="/blog/">← 返回博客列表</a></div></main></div><footer class="site-footer"><div class="footer-container footer-grid"><div class="footer-intro"><a class="footer-brand" href="/" aria-label="星作社首页"><img src="/brand/spring/logo.svg" width="44" height="36" loading="lazy" decoding="async" alt=""><strong>星作社</strong></a><p>实用在线小工具，<br>轻松处理日常数据。</p><span class="footer-local"><span aria-hidden="true"></span>打开浏览器，即刻开始。</span></div><nav class="footer-column" aria-labelledby="footer-tools-heading"><h2 id="footer-tools-heading">探索工具</h2><a href="/#tools-heading">全部工具</a><a href="/images/">图片</a><a href="/pdf/">PDF</a><a href="/audio/">音频</a><a href="/video/">视频</a><a href="/development/">开发</a><a href="/office/">办公</a></nav><nav class="footer-column" aria-labelledby="footer-about-heading"><h2 id="footer-about-heading">关于</h2><a href="/about/" hreflang="zh-CN">关于星作社</a><a href="/privacy/" hreflang="zh-CN">隐私条款</a><a href="/blog/" hreflang="zh-CN">博客</a></nav></div><div class="footer-container"><div class="footer-bottom"><span>© 2026 星作社</span><span>在浏览器中处理，让工作简单一点。</span></div></div></footer><script type="module" src="/scripts/header-menu.js"></script><!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;25b9a8992db947b3a9ba578e7a0cd7f9&quot;}"></script><!-- End Cloudflare Web Analytics --></body></html>

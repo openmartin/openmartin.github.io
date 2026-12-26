@@ -1,0 +1,40 @@
+User-agent: *
+Allow: /
+Disallow: /search-index/
+Disallow: /*.md$
+Disallow: /llms-full.txt
+Disallow: /en/llms-full.txt
+
+User-agent: GPTBot
+Allow: /
+Disallow: /search-index/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /search-index/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /search-index/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /search-index/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /search-index/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /search-index/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /search-index/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /search-index/
+
+Sitemap: https://xingzuoshe.cn/sitemap.xml

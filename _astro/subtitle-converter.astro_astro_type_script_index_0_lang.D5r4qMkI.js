@@ -1,0 +1,23 @@
+import{t as e}from"./locale.ICw0QNiK.js";import{a as t,i as n}from"./ui-feedback.BxqqutR4.js";function r(e){let t=String(e??``).trim().match(/^(?:(\d+):)?(\d{2}):(\d{2})[,.](\d{1,3})$/);if(!t)return null;let n=Number(t[1]??0),r=Number(t[2]),i=Number(t[3]),a=Number(t[4].padEnd(3,`0`));return(n*3600+r*60+i)*1e3+a}function i(e,t=`,`){let n=Math.max(0,Math.round(Number(e)||0)),r=Math.floor(n/36e5),i=Math.floor(n%36e5/6e4),a=Math.floor(n%6e4/1e3),o=n%1e3;return`${String(r).padStart(2,`0`)}:${String(i).padStart(2,`0`)}:${String(a).padStart(2,`0`)}${t}${String(o).padStart(3,`0`)}`}function a(e){let t=String(e??``).replace(/^\uFEFF/,``).replace(/\r\n/g,`
+`).replace(/\r/g,`
+`).replace(/^WEBVTT[^\n]*\n+/,``).split(/\n{2,}/),n=[];for(let e of t){let t=e.split(`
+`).map(e=>e.trimEnd()).filter(e=>e.trim()!==``);if(!t.length||t[0].startsWith(`NOTE`)||t[0].startsWith(`STYLE`))continue;let i=0;!t[0].includes(`-->`)&&t[1]?.includes(`-->`)&&(i=1);let a=t[i];if(!a?.includes(`-->`))continue;let[o,s]=a.split(`-->`),c=r(o.trim().split(/\s+/)[0]),l=r(s.trim().split(/\s+/)[0]);if(c===null||l===null)continue;let u=t.slice(i+1).join(`
+`).trim();u&&n.push({startMs:c,endMs:Math.max(c,l),text:u})}return n}function o(e,t){let n=Math.round(Number(t)||0);return e.map(e=>({startMs:Math.max(0,e.startMs+n),endMs:Math.max(0,e.endMs+n),text:e.text}))}function s(e,t=1){let n=Number(t);return!Number.isFinite(n)||n<=0||Math.abs(n-1)<1e-6?e.map(e=>({...e})):e.map(e=>({startMs:Math.max(0,Math.round(e.startMs*n)),endMs:Math.max(0,Math.round(e.endMs*n)),text:e.text}))}function c(e){return String(e??``).replace(/<[^>]+>/g,``).replace(/\{\\[^}]+\}/g,``).replace(/\[[^\]]+\]/g,``).replace(/[ \t]{2,}/g,` `).trim()}function l(e,t){let n=e.map(e=>({...e}));for(let e of t){let t=n.find(t=>Math.abs(t.startMs-e.startMs)<=1e3);t?t.text=`${t.text}\n${e.text}`:n.push({...e})}return n.sort((e,t)=>e.startMs-t.startMs)}function u(e){return e.map((e,t)=>`${t+1}\n${i(e.startMs,`,`)} --> ${i(e.endMs,`,`)}\n${e.text}`).join(`
+
+`)}function d(e){let t=e.map(e=>`${i(e.startMs,`.`)} --> ${i(e.endMs,`.`)}\n${e.text}`).join(`
+
+`);return t?`WEBVTT\n\n${t}`:`WEBVTT
+`}function f(e){return e.map(e=>e.text).join(`
+`)}var p=document.querySelector(`[data-subtitle-converter]`);if(p){let r=e=>p.querySelector(e),m=r(`#sub-input`),h=r(`#sub-second`),g=r(`[data-open-file]`),_=r(`#sub-file`),v=r(`#sub-format`),y=r(`#sub-offset`),b=r(`#sub-fps`),x=r(`#sub-strip`),S=r(`[data-run]`),C=r(`[data-cue-wrap]`),w=r(`[data-cue-body]`),T=r(`#sub-output`),E=r(`[data-copy]`),D=r(`[data-download]`),O=r(`[data-status]`),k=(e,t=!1)=>{O.textContent=e,O.dataset.error=String(t)};g.addEventListener(`click`,()=>_.click()),_.addEventListener(`change`,async()=>{let e=_.files?.[0];_.value=``,e&&(m.value=await e.text(),j())});function A(e){C&&w&&(w.replaceChildren(),C.hidden=!e.length,e.slice(0,120).forEach((e,t)=>{let n=document.createElement(`tr`),r=document.createElement(`td`);r.textContent=String(t+1);let a=document.createElement(`td`);a.textContent=`${i(e.startMs,`,`)} → ${i(e.endMs,`,`)}`;let o=document.createElement(`td`);o.textContent=`${((e.endMs-e.startMs)/1e3).toFixed(1)}s`;let s=document.createElement(`td`);s.textContent=e.text,n.append(r,a,o,s),w.append(n)}))}function j(){let t=a(m.value);if(!t.length){T.value=``,C&&(C.hidden=!0),m.value.trim()?k(e(`未解析到有效字幕条目，请检查 SRT 或 VTT 格式。`),!0):k(``);return}let n=Math.round((Number(y.value)||0)*1e3),r=Number(b?.value)||1,i=o(s(t,r),n),p=h.value.trim()?a(h.value):[];p.length&&(i=l(i,o(s(p,r),n))),x?.checked&&(i=i.map(e=>({...e,text:c(e.text)})).filter(e=>e.text)),A(i);let g=v.value;T.value=g===`vtt`?d(i):g===`txt`?f(i):u(i),k(e`已处理 ${i.length} 条字幕。`)}let M=t(j,180);S.addEventListener(`click`,j),[m,h,y].forEach(e=>e?.addEventListener(`input`,M)),[v,b,x].forEach(e=>e?.addEventListener(`change`,j)),p.querySelectorAll(`[data-nudge]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=Number(((Number(y.value)||0)+Number(e.dataset.nudge)).toFixed(2));y.value=String(t),m.value.trim()&&j()})}),p.querySelector(`[data-sub-sample]`)?.addEventListener(`click`,()=>{m.value=`1
+00:00:01,000 --> 00:00:04,200
+<i>Welcome to xingzuoshe</i> local subtitle studio.
+
+2
+00:00:04,600 --> 00:00:08,000
+[Music] Shift timelines or merge bilingual tracks in seconds.`,h.value=`1
+00:00:01,000 --> 00:00:04,200
+欢迎使用星作社本地字幕格式转换与调轴工具。
+
+2
+00:00:04,600 --> 00:00:08,000
+几秒内即可完成时间轴偏移、帧率拉伸或双语合并。`,j()}),E.addEventListener(`click`,()=>{T.value&&n(T.value,E,e(`已复制到剪贴板。`),T)}),D.addEventListener(`click`,()=>{if(!T.value)return;let e=v.value,t=URL.createObjectURL(new Blob([T.value],{type:`text/plain;charset=utf-8`})),n=document.createElement(`a`);n.href=t,n.download=`subtitles.${e}`,n.click(),setTimeout(()=>URL.revokeObjectURL(t),1e3)})}

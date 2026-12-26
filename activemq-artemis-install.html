@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ActiveMQ Artemis 的安装和使用 · 星作社</title><meta name="description" content="ActiveMQ Artemis 是 ActiveMQ 5 的继任者，在 JBoss 捐赠的 HornetQ 基础上继续开发而来，支持大量的新特性，支持 JMS 2.0， MQTT， STOMP 等等"><link rel="canonical" href="https://xingzuoshe.cn/activemq-artemis-install.html"><link rel="alternate" type="text/markdown" href="https://xingzuoshe.cn/activemq-artemis-install.html.md"><meta name="robots" content="index, follow"><meta property="og:site_name" content="星作社"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="article"><meta property="og:title" content="ActiveMQ Artemis 的安装和使用 · 星作社"><meta property="og:description" content="ActiveMQ Artemis 是 ActiveMQ 5 的继任者，在 JBoss 捐赠的 HornetQ 基础上继续开发而来，支持大量的新特性，支持 JMS 2.0， MQTT， STOMP 等等"><meta property="og:url" content="https://xingzuoshe.cn/activemq-artemis-install.html"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ActiveMQ Artemis 的安装和使用 · 星作社"><meta name="twitter:description" content="ActiveMQ Artemis 是 ActiveMQ 5 的继任者，在 JBoss 捐赠的 HornetQ 基础上继续开发而来，支持大量的新特性，支持 JMS 2.0， MQTT， STOMP 等等"><meta property="og:image" content="https://xingzuoshe.cn/images/ActiveMQ_Artemis_Dashboard.png"><meta property="og:image:alt" content="ActiveMQ Artemis Dashboard"><meta property="og:image:width" content="1583"><meta property="og:image:height" content="796"><meta name="twitter:image" content="https://xingzuoshe.cn/images/ActiveMQ_Artemis_Dashboard.png"><meta name="twitter:image:alt" content="ActiveMQ Artemis Dashboard"><meta name="author" content="Martin"><meta property="article:published_time" content="2019-07-02"><meta property="article:modified_time" content="2019-07-02"><meta property="article:section" content="Java"><meta property="article:tag" content="java"><meta property="article:tag" content="activemq"><meta property="article:tag" content="artemis"><meta property="article:tag" content="spring"><meta property="article:tag" content="jms"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://xingzuoshe.cn/#organization","name":"星作社","alternateName":"xingzuoshe","url":"https://xingzuoshe.cn/","logo":{"@type":"ImageObject","url":"https://xingzuoshe.cn/brand/spring/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://xingzuoshe.cn/#website","url":"https://xingzuoshe.cn/","name":"星作社","alternateName":"xingzuoshe","inLanguage":"zh-CN","publisher":{"@id":"https://xingzuoshe.cn/#organization"}},{"@type":"WebPage","@id":"https://xingzuoshe.cn/activemq-artemis-install.html#webpage","url":"https://xingzuoshe.cn/activemq-artemis-install.html","name":"ActiveMQ Artemis 的安装和使用","description":"ActiveMQ Artemis 是 ActiveMQ 5 的继任者，在 JBoss 捐赠的 HornetQ 基础上继续开发而来，支持大量的新特性，支持 JMS 2.0， MQTT， STOMP 等等","inLanguage":"zh-CN","isPartOf":{"@id":"https://xingzuoshe.cn/#website"},"breadcrumb":{"@id":"https://xingzuoshe.cn/activemq-artemis-install.html#breadcrumb"},"mainEntity":{"@id":"https://xingzuoshe.cn/activemq-artemis-install.html#article"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://xingzuoshe.cn/images/ActiveMQ_Artemis_Dashboard.png","width":1583,"height":796}},{"@type":"BreadcrumbList","@id":"https://xingzuoshe.cn/activemq-artemis-install.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xingzuoshe.cn/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://xingzuoshe.cn/blog/"},{"@type":"ListItem","position":3,"name":"ActiveMQ Artemis 的安装和使用","item":"https://xingzuoshe.cn/activemq-artemis-install.html"}]},{"@type":"BlogPosting","@id":"https://xingzuoshe.cn/activemq-artemis-install.html#article","headline":"ActiveMQ Artemis 的安装和使用","description":"ActiveMQ Artemis 是 ActiveMQ 5 的继任者，在 JBoss 捐赠的 HornetQ 基础上继续开发而来，支持大量的新特性，支持 JMS 2.0， MQTT， STOMP 等等","url":"https://xingzuoshe.cn/activemq-artemis-install.html","inLanguage":"zh-CN","publisher":{"@id":"https://xingzuoshe.cn/#organization"},"mainEntityOfPage":{"@id":"https://xingzuoshe.cn/activemq-artemis-install.html#webpage"},"datePublished":"2019-07-02","dateModified":"2019-07-02","author":{"@type":"Person","name":"Martin"},"articleSection":"Java","keywords":"java, activemq, artemis, spring, jms","wordCount":982,"image":"https://xingzuoshe.cn/images/ActiveMQ_Artemis_Dashboard.png"}]}</script><meta name="google-adsense-account" content="ca-pub-8640171181637141"><!-- AdSense uses Google's classic async script rather than an ESM module. --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8640171181637141" crossorigin="anonymous"></script><link rel="icon" href="/favicon.ico?v=spring-dipper-1" sizes="16x16 32x32 48x48"><link rel="icon" type="image/svg+xml" sizes="any" href="/brand/spring/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/brand/spring/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/brand/spring/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="/brand/spring/apple-touch-icon.png"><meta name="theme-color" content="#f8fbf3"><link rel="stylesheet" href="/_astro/global.NzlzoAQM.css"></head><body><a class="skip" href="#main">跳到内容</a><div class="page-content"><header class="site-header"><div class="header-inner"><a class="brand" href="/"><img class="brand-icon" src="/brand/spring/logo.svg" width="44" height="36" alt=""><strong>星作社</strong><span>在线工具</span></a><nav class="category-nav" aria-label="工具"><a href="/images/">图片</a><a href="/pdf/">PDF</a><a href="/audio/">音频</a><a href="/video/">视频</a><a href="/development/">开发</a><a href="/office/">办公</a></nav><div class="header-actions"><button type="button" class="cmd-trigger" data-cmd-open aria-label="搜索工具 (Ctrl+K)" aria-haspopup="dialog" data-astro-cid-oqgw6c2e><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-oqgw6c2e><circle cx="11" cy="11" r="8" data-astro-cid-oqgw6c2e></circle><path d="m21 21-4.3-4.3" data-astro-cid-oqgw6c2e></path></svg><span class="cmd-trigger-text" data-astro-cid-oqgw6c2e>搜索工具</span><kbd class="cmd-kbd" data-astro-cid-oqgw6c2e>⌘K</kbd></button><dialog class="cmd-dialog" data-cmd-dialog data-index-url="/search-index/zh-cn.json" data-empty="没有找到匹配的工具，试试换个关键词。" data-loading="正在载入工具目录…" aria-label="搜索工具" data-astro-cid-oqgw6c2e><div class="cmd-box" data-astro-cid-oqgw6c2e><div class="cmd-head" data-astro-cid-oqgw6c2e><svg class="cmd-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-oqgw6c2e><circle cx="11" cy="11" r="8" data-astro-cid-oqgw6c2e></circle><path d="m21 21-4.3-4.3" data-astro-cid-oqgw6c2e></path></svg><input type="search" class="cmd-input" data-cmd-input placeholder="快速跳转任意工具（名称、用途或关键词）…" autocomplete="off" spellcheck="false" aria-label="搜索工具" data-astro-cid-oqgw6c2e><button type="button" class="cmd-close" data-cmd-close aria-label="关闭" data-astro-cid-oqgw6c2e>Esc</button></div><ul class="cmd-list" data-cmd-list role="listbox" data-astro-cid-oqgw6c2e></ul><p class="cmd-empty" data-cmd-empty hidden data-astro-cid-oqgw6c2e>没有找到匹配的工具，试试换个关键词。</p><div class="cmd-foot" data-astro-cid-oqgw6c2e><span data-astro-cid-oqgw6c2e>↑↓ 选择 · Enter 打开 · Esc 关闭</span></div></div></dialog><script type="module" src="/scripts/command-palette.js"></script><details class="header-menu category-menu" name="site-navigation"><summary>工具</summary><nav class="header-menu-panel" aria-label="工具"><a href="/images/">图片</a><a href="/pdf/">PDF</a><a href="/audio/">音频</a><a href="/video/">视频</a><a href="/development/">开发</a><a href="/office/">办公</a></nav></details><details class="header-menu language-menu" name="site-navigation"><summary aria-label="切换语言 · 简体中文"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></svg><span>简体中文</span></summary><nav class="header-menu-panel" aria-label="切换语言"><a lang="en" href="/en/">English homepage</a><a lang="es" href="/es/">Inicio en español</a><a lang="de" href="/de/">Startseite auf Deutsch</a><a lang="fr" href="/fr/">Accueil en français</a><a lang="pt-BR" href="/pt-br/">Início em português (Brasil)</a><a lang="ja" href="/ja/">日本語のトップページ</a><a lang="zh-Hant" href="/zh-hant/">繁體中文首頁</a></nav></details></div></div></header><main id="main"><nav class="breadcrumbs" aria-label="面包屑导航" data-astro-cid-vx4iavld><ol data-astro-cid-vx4iavld><li data-astro-cid-vx4iavld><a href="/" data-astro-cid-vx4iavld>首页</a></li><li data-astro-cid-vx4iavld><a href="/blog/" data-astro-cid-vx4iavld>博客</a></li><li data-astro-cid-vx4iavld><span aria-current="page" data-astro-cid-vx4iavld>ActiveMQ Artemis 的安装和使用</span></li></ol></nav><div class="blog-article"><a class="back-link" href="/blog/">← 博客列表</a><article><div class="article-heading"><p class="eyebrow">Java</p><h1>ActiveMQ Artemis 的安装和使用</h1><div class="article-meta"><time datetime="2019-07-02">2019-07-02</time><span>Martin</span></div><ul class="article-tags" aria-label="文章标签"><li>java</li><li>activemq</li><li>artemis</li><li>spring</li><li>jms</li></ul></div><div class="prose"><h2 id="activemq-artemis-的安装">ActiveMQ Artemis 的安装</h2>
+<p>下载 <a href="http://activemq.apache.org/components/artemis/download/">安装包</a> ，然后解压</p>
+<pre><code class="language-bash">export ARTEMIS_HOME=${HOME}/apache-artemis-2.9.0
+${ARTEMIS_HOME}/bin/artemis create eventbroker --http-host 10.80.28.27
+</code></pre>
+<p>创建 Broker Instance</p>
+<pre><code>[demo@localhost ~]$ ${ARTEMIS_HOME}/bin/artemis create eventbroker --http-host 10.80.28.27
+Creating ActiveMQ Artemis instance at: /home/demo/eventbroker
+
+--user: is a mandatory property!
+Please provide the default username:
+admin
+
+--password: is mandatory with this configuration:
+Please provide the default password:
+
+
+--allow-anonymous | --require-login: is a mandatory property!
+Allow anonymous access?, valid values are Y,N,True,False
+Y
+
+Auto tuning journal ...
+done! Your system can make 7.58 writes per millisecond, your journal-buffer-timeout will be 132000
+
+You can now start the broker by executing:  
+
+   "/home/demo/eventbroker/bin/artemis" run
+
+Or you can run the broker in the background using:
+
+   "/home/demo/eventbroker/bin/artemis-service" start
+</code></pre>
+<h2 id="启动和停止">启动和停止</h2>
+<p>ActiveMQ Artemis 只支持 Java 7 及以上</p>
+<pre><code class="language-bash"># service
+"/home/demo/eventbroker/bin/artemis-service" start
+"/home/demo/eventbroker/bin/artemis-service" stop
+
+# run in shell
+"/home/demo/eventbroker/bin/artemis" run
+</code></pre>
+<h2 id="修改-jvm-参数">修改 JVM 参数</h2>
+<p>在<code>/home/demo/eventbroker/bin/artemis</code>文件的最后有 Java 启动的时候的参数，如果需要修改 JVM 参数可以在这里修改</p>
+<pre><code>    -Xms2048M \
+    -Xmx2048M \
+    -XX:MaxMetaspaceSize=512M \
+    -XX:MetaspaceSize=512M \
+</code></pre>
+<h2 id="web-console">Web Console</h2>
+<p>启动 ActiveMQ Artemis 之后，访问 <code>http://localhost:8161/console</code>，使用之前创建 Broker Instance 里设置的用户名密码登录</p>
+<p><img src="/images/ActiveMQ_Artemis_Dashboard.png" alt="ActiveMQ Artemis Dashboard" width="1583" height="796" decoding="async"></p>
+<h2 id="配置-brokerxml">配置 broker.xml</h2>
+<p>编辑<code>/home/demo/eventbroker/etc/broker.xml</code></p>
+<ol>
+<li>禁用掉自动创建 address</li>
+</ol>
+<pre><code class="language-xml">            &lt;!-- 在 address-setting 部分 --&gt;
+            &lt;auto-create-queues&gt;false&lt;/auto-create-queues&gt;
+            &lt;auto-create-addresses&gt;true&lt;/auto-create-addresses&gt;
+            &lt;!-- &lt;auto-create-jms-queues&gt;true&lt;/auto-create-jms-queues&gt; --&gt;
+            &lt;!-- &lt;auto-create-jms-topics&gt;true&lt;/auto-create-jms-topics&gt; --&gt;
+</code></pre>
+<ol start="2">
+<li>配置 topic</li>
+</ol>
+<p>自动创建的 queue 默认是 durable 的</p>
+<pre><code class="language-xml">&lt;addresses&gt;
+   &lt;address name="pubsub.foo"&gt;
+      &lt;multicast&gt;
+      &lt;/multicast&gt;
+   &lt;/address&gt;
+&lt;/addresses&gt;
+</code></pre>
+<h2 id="spring-jms-的设置">Spring JMS 的设置</h2>
+<p>Spring 的 JMS 配置和其他的一样，并没有什么不同</p>
+<pre><code class="language-xml">    &lt;bean id="connectionFactory" class="org.apache.activemq.artemis.jms.client.ActiveMQJMSConnectionFactory"&gt;
+        &lt;constructor-arg value="tcp://10.80.28.27:61616"/&gt;
+    &lt;/bean&gt;
+
+    &lt;bean id="exampleQueue" class="org.apache.activemq.artemis.jms.client.ActiveMQQueue"&gt;
+        &lt;constructor-arg index="0" value="exampleQueue"/&gt;
+    &lt;/bean&gt;
+
+    &lt;bean id="exampleTopic" class="org.apache.activemq.artemis.jms.client.ActiveMQTopic"&gt;
+        &lt;constructor-arg index="0" value="exampleTopic"/&gt;
+    &lt;/bean&gt;
+
+    &lt;bean id="jmsTemplate" class="org.springframework.jms.core.JmsTemplate"&gt;
+        &lt;property name="connectionFactory" ref="connectionFactory" /&gt;
+    &lt;/bean&gt;
+    
+    &lt;bean id="sampleJmsMessageSender" class="com.example.SampleJmsMessageSender"&gt;
+        &lt;property name="jmsTemplate" ref="jmsTemplate"/&gt;
+        &lt;property name="queue" ref="exampleQueue"/&gt;
+        &lt;property name="topic" ref="exampleTopic"/&gt;
+    &lt;/bean&gt;
+
+    &lt;bean id="messageListener" class="com.example.SampleListener"&gt;
+    &lt;/bean&gt;
+
+    &lt;bean id="jmsContainer" class="org.springframework.jms.listener.DefaultMessageListenerContainer"&gt;
+        &lt;property name="connectionFactory" ref="connectionFactory"/&gt;
+        &lt;property name="destination" ref="exampleTopic"/&gt;
+        &lt;property name="messageListener" ref="messageListener"/&gt;
+    &lt;/bean&gt;
+</code></pre>
+<pre><code class="language-java">package com.example;
+
+import org.springframework.jms.core.JmsTemplate;
+
+import javax.jms.Queue;
+import javax.jms.Topic;
+
+public class SampleJmsMessageSender {
+
+    private JmsTemplate jmsTemplate;
+    private Queue queue;
+    private Topic topic;
+
+    public void simpleQueueSend() {
+        jmsTemplate.send(queue, s -&gt; s.createTextMessage("hello queue world"));
+    }
+
+    public void simpleTopicSend() {
+        jmsTemplate.send(topic, s -&gt; s.createTextMessage("hello topic world"));
+    }
+
+
+    public JmsTemplate getJmsTemplate() {
+        return jmsTemplate;
+    }
+
+    public void setJmsTemplate(JmsTemplate jmsTemplate) {
+        this.jmsTemplate = jmsTemplate;
+    }
+
+    public Queue getQueue() {
+        return queue;
+    }
+
+    public void setQueue(Queue queue) {
+        this.queue = queue;
+    }
+
+    public Topic getTopic() {
+        return topic;
+    }
+
+    public void setTopic(Topic topic) {
+        this.topic = topic;
+    }
+}
+</code></pre>
+<pre><code class="language-java">package com.example;
+
+import javax.jms.JMSException;
+import javax.jms.Message;
+import javax.jms.MessageListener;
+import javax.jms.TextMessage;
+
+public class SampleListener implements MessageListener {
+    @Override
+    public void onMessage(Message message) {
+        if (message instanceof TextMessage) {
+            try {
+                String msg = ((TextMessage) message).getText();
+                System.out.println("Message has been consumed : " + msg);
+            } catch (JMSException ex) {
+                throw new RuntimeException(ex);
+            }
+        } else {
+            throw new IllegalArgumentException("Message Error");
+        }
+    }
+}
+</code></pre>
+<h2 id="jms-中设置持久化订阅">JMS 中设置持久化订阅</h2>
+<p>持久化订阅需要设置 ClientID 和 SubscriptionName 来唯一标识一个 Consumer，也就说如果有两个 Connection 这两项一致，ActiveMQ 就认为这两个 Consumer 是同一个</p>
+<pre><code class="language-xml">    &lt;!-- 这里用 ActiveMQ Classic 的例子 --&gt;
+    &lt;bean id="consumerAmqConnectionFactory" class="org.apache.activemq.ActiveMQConnectionFactory"&gt;
+        &lt;constructor-arg index="0" value="tcp://10.80.28.27:61616" /&gt;
+        &lt;property name="clientID" value="HOST-Consumer"/&gt;
+    &lt;/bean&gt;
+
+    &lt;!-- ConnectionFactory Definition --&gt;
+    &lt;bean id="consumerConnectionFactory" class="org.springframework.jms.connection.SingleConnectionFactory"&gt;
+        &lt;constructor-arg ref="consumerAmqConnectionFactory" /&gt;
+    &lt;/bean&gt;
+
+    &lt;bean id="consumerExampleTopic" class="org.apache.activemq.command.ActiveMQTopic"&gt;
+        &lt;constructor-arg index="0" value="exampleTopic"/&gt;
+    &lt;/bean&gt;
+
+
+    &lt;bean id="messageListener" class="com.example.SampleListener"&gt;
+    &lt;/bean&gt;
+
+
+    &lt;!-- durable subscription need set  SubscriptionName and ClientID  to identify unique Consumer --&gt;
+    &lt;!-- 持久化订阅 需要设置 SubscriptionName 和 ClientID 来唯一标识一个 Consumer --&gt;
+    &lt;bean id="jmsContainer" class="org.springframework.jms.listener.DefaultMessageListenerContainer"&gt;
+        &lt;property name="connectionFactory" ref="consumerConnectionFactory"/&gt;
+        &lt;property name="destination" ref="consumerExampleTopic"/&gt;
+        &lt;property name="messageListener" ref="messageListener"/&gt;
+        &lt;property name="subscriptionDurable" value="true"/&gt;
+        &lt;property name="durableSubscriptionName" value="Subscriber-B"/&gt;
+    &lt;/bean&gt;
+</code></pre>
+</div></article><section class="blog-related" aria-labelledby="blog-related-tools-heading"><h2 id="blog-related-tools-heading">相关在线工具</h2><div class="toolbox-grid blog-related-tools-grid"><a class="card tool-card" href="/development/json-formatter/"><div class="tool-card-head"><span class="tool-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H6a2 2 0 0 0-2 2v4a3 3 0 0 1-2 3 3 3 0 0 1 2 3v4a2 2 0 0 0 2 2h2"></path><path d="M16 3h2a2 2 0 0 1 2 2v4a3 3 0 0 0 2 3 3 3 0 0 0-2 3v4a2 2 0 0 1-2 2h-2"></path><path d="M12 9h.01M12 15h.01"></path></svg></span><h3>JSON 格式化</h3></div><p>校验、格式化或压缩 JSON 数据。</p><span class="card-link">打开工具 →</span></a><a class="card tool-card" href="/development/xml-tools/"><div class="tool-card-head"><span class="tool-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 5l-4 14"></path></svg></span><h3>XML 工具箱</h3></div><p>零依赖格式化/压缩 XML、XML 转 JSON、浏览器原生 XPath 查询以及 HTML 实体编码解码。</p><span class="card-link">打开工具 →</span></a><a class="card tool-card" href="/development/regex-tester/"><div class="tool-card-head"><span class="tool-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 3v18M4 12h8M7 9l-3 3 3 3"></path><path d="M20 7l-1.5 1.5M20 12h-1.5M20 17l-1.5-1.5"></path></svg></span><h3>正则表达式测试器</h3></div><p>实时匹配高亮正则表达式、查看捕获组明细、预览替换结果，并内置常用预设模板。</p><span class="card-link">打开工具 →</span></a></div></section><section class="blog-related" aria-labelledby="blog-related-articles-heading"><h2 id="blog-related-articles-heading">相关文章</h2><ul class="blog-related-articles"><li><a href="/spring-beanutils.html"><span class="blog-related-title">Spring BeanUtils 的用法</span><time datetime="2024-04-07">2024-04-07</time></a></li><li><a href="/rest-template-post-multipart-file.html"><span class="blog-related-title">RestTemplate POST Multipart File</span><time datetime="2022-10-18">2022-10-18</time></a></li><li><a href="/test-spring-controller.html"><span class="blog-related-title">spring controller 的 testcase</span><time datetime="2020-06-03">2020-06-03</time></a></li></ul></section><a class="back-link" href="/blog/">← 返回博客列表</a></div></main></div><footer class="site-footer"><div class="footer-container footer-grid"><div class="footer-intro"><a class="footer-brand" href="/" aria-label="星作社首页"><img src="/brand/spring/logo.svg" width="44" height="36" loading="lazy" decoding="async" alt=""><strong>星作社</strong></a><p>实用在线小工具，<br>轻松处理日常数据。</p><span class="footer-local"><span aria-hidden="true"></span>打开浏览器，即刻开始。</span></div><nav class="footer-column" aria-labelledby="footer-tools-heading"><h2 id="footer-tools-heading">探索工具</h2><a href="/#tools-heading">全部工具</a><a href="/images/">图片</a><a href="/pdf/">PDF</a><a href="/audio/">音频</a><a href="/video/">视频</a><a href="/development/">开发</a><a href="/office/">办公</a></nav><nav class="footer-column" aria-labelledby="footer-about-heading"><h2 id="footer-about-heading">关于</h2><a href="/about/" hreflang="zh-CN">关于星作社</a><a href="/privacy/" hreflang="zh-CN">隐私条款</a><a href="/blog/" hreflang="zh-CN">博客</a></nav></div><div class="footer-container"><div class="footer-bottom"><span>© 2026 星作社</span><span>在浏览器中处理，让工作简单一点。</span></div></div></footer><script type="module" src="/scripts/header-menu.js"></script><!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;25b9a8992db947b3a9ba578e7a0cd7f9&quot;}"></script><!-- End Cloudflare Web Analytics --></body></html>

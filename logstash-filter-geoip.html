@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Logstash Plugin -- logstash-filter-geoip · 星作社</title><meta name="description" content="logstash-filter-geoip logstash-filter-geoip 默认打包在 logstash 的安装包中 作者的 logstash 7.5.1 目前使用的是这个插件的 最新版 GeoLite2 下载地址 配置 在 logstash 的配置文件中增加一个…"><link rel="canonical" href="https://xingzuoshe.cn/logstash-filter-geoip.html"><link rel="alternate" type="text/markdown" href="https://xingzuoshe.cn/logstash-filter-geoip.html.md"><meta name="robots" content="index, follow"><meta property="og:site_name" content="星作社"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="article"><meta property="og:title" content="Logstash Plugin -- logstash-filter-geoip · 星作社"><meta property="og:description" content="logstash-filter-geoip logstash-filter-geoip 默认打包在 logstash 的安装包中 作者的 logstash 7.5.1 目前使用的是这个插件的 最新版 GeoLite2 下载地址 配置 在 logstash 的配置文件中增加一个…"><meta property="og:url" content="https://xingzuoshe.cn/logstash-filter-geoip.html"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Logstash Plugin -- logstash-filter-geoip · 星作社"><meta name="twitter:description" content="logstash-filter-geoip logstash-filter-geoip 默认打包在 logstash 的安装包中 作者的 logstash 7.5.1 目前使用的是这个插件的 最新版 GeoLite2 下载地址 配置 在 logstash 的配置文件中增加一个…"><meta property="og:image" content="https://xingzuoshe.cn/images/kibana-coordinate-map.png"><meta property="og:image:alt" content="Coordinate Map"><meta property="og:image:width" content="705"><meta property="og:image:height" content="699"><meta name="twitter:image" content="https://xingzuoshe.cn/images/kibana-coordinate-map.png"><meta name="twitter:image:alt" content="Coordinate Map"><meta name="author" content="Martin"><meta property="article:published_time" content="2020-12-11"><meta property="article:modified_time" content="2020-12-11"><meta property="article:section" content="Java"><meta property="article:tag" content="elasticsearch"><meta property="article:tag" content="logstash"><meta property="article:tag" content="geoip"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://xingzuoshe.cn/#organization","name":"星作社","alternateName":"xingzuoshe","url":"https://xingzuoshe.cn/","logo":{"@type":"ImageObject","url":"https://xingzuoshe.cn/brand/spring/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://xingzuoshe.cn/#website","url":"https://xingzuoshe.cn/","name":"星作社","alternateName":"xingzuoshe","inLanguage":"zh-CN","publisher":{"@id":"https://xingzuoshe.cn/#organization"}},{"@type":"WebPage","@id":"https://xingzuoshe.cn/logstash-filter-geoip.html#webpage","url":"https://xingzuoshe.cn/logstash-filter-geoip.html","name":"Logstash Plugin -- logstash-filter-geoip","description":"logstash-filter-geoip logstash-filter-geoip 默认打包在 logstash 的安装包中 作者的 logstash 7.5.1 目前使用的是这个插件的 最新版 GeoLite2 下载地址 配置 在 logstash 的配置文件中增加一个…","inLanguage":"zh-CN","isPartOf":{"@id":"https://xingzuoshe.cn/#website"},"breadcrumb":{"@id":"https://xingzuoshe.cn/logstash-filter-geoip.html#breadcrumb"},"mainEntity":{"@id":"https://xingzuoshe.cn/logstash-filter-geoip.html#article"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://xingzuoshe.cn/images/kibana-coordinate-map.png","width":705,"height":699}},{"@type":"BreadcrumbList","@id":"https://xingzuoshe.cn/logstash-filter-geoip.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://xingzuoshe.cn/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://xingzuoshe.cn/blog/"},{"@type":"ListItem","position":3,"name":"Logstash Plugin -- logstash-filter-geoip","item":"https://xingzuoshe.cn/logstash-filter-geoip.html"}]},{"@type":"BlogPosting","@id":"https://xingzuoshe.cn/logstash-filter-geoip.html#article","headline":"Logstash Plugin -- logstash-filter-geoip","description":"logstash-filter-geoip logstash-filter-geoip 默认打包在 logstash 的安装包中 作者的 logstash 7.5.1 目前使用的是这个插件的 最新版 GeoLite2 下载地址 配置 在 logstash 的配置文件中增加一个…","url":"https://xingzuoshe.cn/logstash-filter-geoip.html","inLanguage":"zh-CN","publisher":{"@id":"https://xingzuoshe.cn/#organization"},"mainEntityOfPage":{"@id":"https://xingzuoshe.cn/logstash-filter-geoip.html#webpage"},"datePublished":"2020-12-11","dateModified":"2020-12-11","author":{"@type":"Person","name":"Martin"},"articleSection":"Java","keywords":"elasticsearch, logstash, geoip","wordCount":486,"image":"https://xingzuoshe.cn/images/kibana-coordinate-map.png"}]}</script><meta name="google-adsense-account" content="ca-pub-8640171181637141"><!-- AdSense uses Google's classic async script rather than an ESM module. --><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8640171181637141" crossorigin="anonymous"></script><link rel="icon" href="/favicon.ico?v=spring-dipper-1" sizes="16x16 32x32 48x48"><link rel="icon" type="image/svg+xml" sizes="any" href="/brand/spring/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/brand/spring/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/brand/spring/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="/brand/spring/apple-touch-icon.png"><meta name="theme-color" content="#f8fbf3"><link rel="stylesheet" href="/_astro/global.NzlzoAQM.css"></head><body><a class="skip" href="#main">跳到内容</a><div class="page-content"><header class="site-header"><div class="header-inner"><a class="brand" href="/"><img class="brand-icon" src="/brand/spring/logo.svg" width="44" height="36" alt=""><strong>星作社</strong><span>在线工具</span></a><nav class="category-nav" aria-label="工具"><a href="/images/">图片</a><a href="/pdf/">PDF</a><a href="/audio/">音频</a><a href="/video/">视频</a><a href="/development/">开发</a><a href="/office/">办公</a></nav><div class="header-actions"><button type="button" class="cmd-trigger" data-cmd-open aria-label="搜索工具 (Ctrl+K)" aria-haspopup="dialog" data-astro-cid-oqgw6c2e><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-oqgw6c2e><circle cx="11" cy="11" r="8" data-astro-cid-oqgw6c2e></circle><path d="m21 21-4.3-4.3" data-astro-cid-oqgw6c2e></path></svg><span class="cmd-trigger-text" data-astro-cid-oqgw6c2e>搜索工具</span><kbd class="cmd-kbd" data-astro-cid-oqgw6c2e>⌘K</kbd></button><dialog class="cmd-dialog" data-cmd-dialog data-index-url="/search-index/zh-cn.json" data-empty="没有找到匹配的工具，试试换个关键词。" data-loading="正在载入工具目录…" aria-label="搜索工具" data-astro-cid-oqgw6c2e><div class="cmd-box" data-astro-cid-oqgw6c2e><div class="cmd-head" data-astro-cid-oqgw6c2e><svg class="cmd-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-oqgw6c2e><circle cx="11" cy="11" r="8" data-astro-cid-oqgw6c2e></circle><path d="m21 21-4.3-4.3" data-astro-cid-oqgw6c2e></path></svg><input type="search" class="cmd-input" data-cmd-input placeholder="快速跳转任意工具（名称、用途或关键词）…" autocomplete="off" spellcheck="false" aria-label="搜索工具" data-astro-cid-oqgw6c2e><button type="button" class="cmd-close" data-cmd-close aria-label="关闭" data-astro-cid-oqgw6c2e>Esc</button></div><ul class="cmd-list" data-cmd-list role="listbox" data-astro-cid-oqgw6c2e></ul><p class="cmd-empty" data-cmd-empty hidden data-astro-cid-oqgw6c2e>没有找到匹配的工具，试试换个关键词。</p><div class="cmd-foot" data-astro-cid-oqgw6c2e><span data-astro-cid-oqgw6c2e>↑↓ 选择 · Enter 打开 · Esc 关闭</span></div></div></dialog><script type="module" src="/scripts/command-palette.js"></script><details class="header-menu category-menu" name="site-navigation"><summary>工具</summary><nav class="header-menu-panel" aria-label="工具"><a href="/images/">图片</a><a href="/pdf/">PDF</a><a href="/audio/">音频</a><a href="/video/">视频</a><a href="/development/">开发</a><a href="/office/">办公</a></nav></details><details class="header-menu language-menu" name="site-navigation"><summary aria-label="切换语言 · 简体中文"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></svg><span>简体中文</span></summary><nav class="header-menu-panel" aria-label="切换语言"><a lang="en" href="/en/">English homepage</a><a lang="es" href="/es/">Inicio en español</a><a lang="de" href="/de/">Startseite auf Deutsch</a><a lang="fr" href="/fr/">Accueil en français</a><a lang="pt-BR" href="/pt-br/">Início em português (Brasil)</a><a lang="ja" href="/ja/">日本語のトップページ</a><a lang="zh-Hant" href="/zh-hant/">繁體中文首頁</a></nav></details></div></div></header><main id="main"><nav class="breadcrumbs" aria-label="面包屑导航" data-astro-cid-vx4iavld><ol data-astro-cid-vx4iavld><li data-astro-cid-vx4iavld><a href="/" data-astro-cid-vx4iavld>首页</a></li><li data-astro-cid-vx4iavld><a href="/blog/" data-astro-cid-vx4iavld>博客</a></li><li data-astro-cid-vx4iavld><span aria-current="page" data-astro-cid-vx4iavld>Logstash Plugin -- logstash-filter-geoip</span></li></ol></nav><div class="blog-article"><a class="back-link" href="/blog/">← 博客列表</a><article><div class="article-heading"><p class="eyebrow">Java</p><h1>Logstash Plugin -- logstash-filter-geoip</h1><div class="article-meta"><time datetime="2020-12-11">2020-12-11</time><span>Martin</span></div><ul class="article-tags" aria-label="文章标签"><li>elasticsearch</li><li>logstash</li><li>geoip</li></ul></div><div class="prose"><h2 id="logstash-filter-geoip">logstash-filter-geoip</h2>
+<p>logstash-filter-geoip 默认打包在 logstash 的安装包中</p>
+<pre><code># 查看插件版本
+bin/logstash-plugin list --verbose
+</code></pre>
+<p>作者的 logstash 7.5.1 目前使用的是这个插件的<a href="https://www.elastic.co/guide/en/logstash-versioned-plugins/current/v6.0.3-plugins-filters-geoip.html">最新版</a></p>
+<pre><code>logstash-filter-geoip (6.0.3)
+</code></pre>
+<p><a href="https://github.com/P3TERX/GeoLite.mmdb">GeoLite2 下载地址</a></p>
+<h2 id="配置">配置</h2>
+<p>在 logstash 的配置文件中增加一个 filter</p>
+<pre><code>filter {
+    geoip {
+        source =&gt; "ip"
+        database =&gt; "C:\logstash-7.5.1\GeoLite2-City_20201210\GeoLite2-City.mmdb"
+    }
+</code></pre>
+<p>只是这样是不够，还需要把索引 mapping 中的 类型修改一下，指定为 geo_point，最好是指定索引的 template 来修改数据类型</p>
+<pre><code>input {
+    gelf {
+        port =&gt; 12201
+    }
+}
+filter {
+    json {
+        source =&gt; "message"
+        remove_field =&gt; [ "server", "server.fqdn", "timestamp" ]
+    }
+    geoip {
+        source =&gt; "ip"
+        database =&gt; "C:\logstash-7.5.1\GeoLite2-City_20201210\GeoLite2-City.mmdb"
+    }
+}
+output {
+  stdout { codec =&gt; rubydebug }
+
+if "_jsonparsefailure" not in [tags] {
+  elasticsearch {
+    hosts =&gt; ["192.168.100.1:9200"]
+    index =&gt; "logstash-log-%{+YYYY}"
+	template =&gt; "C:\logstash-7.5.1\logstash-log-template.json"
+	template_name =&gt; "logstash-log"
+	template_overwrite =&gt; true
+    }
+  }
+}
+</code></pre>
+<pre><code class="language-json">{
+    "template" : "logstash-log",
+	"index_patterns" : [
+      "logstash-log-*"
+    ],
+	"mappings" : {
+      "properties" : {
+        "@timestamp" : {
+          "type" : "date"
+        },
+        "@version" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "browser" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "browserMajorVersion" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "browserType" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "className" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "deviceType" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "facility" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "geoip" : {
+          "properties" : {
+            "city_name" : {
+              "type" : "text",
+              "fields" : {
+                "keyword" : {
+                  "type" : "keyword",
+                  "ignore_above" : 256
+                }
+              }
+            },
+            "continent_code" : {
+              "type" : "text",
+              "fields" : {
+                "keyword" : {
+                  "type" : "keyword",
+                  "ignore_above" : 256
+                }
+              }
+            },
+            "country_code2" : {
+              "type" : "text",
+              "fields" : {
+                "keyword" : {
+                  "type" : "keyword",
+                  "ignore_above" : 256
+                }
+              }
+            },
+            "country_code3" : {
+              "type" : "text",
+              "fields" : {
+                "keyword" : {
+                  "type" : "keyword",
+                  "ignore_above" : 256
+                }
+              }
+            },
+            "country_name" : {
+              "type" : "text",
+              "fields" : {
+                "keyword" : {
+                  "type" : "keyword",
+                  "ignore_above" : 256
+                }
+              }
+            },
+            "ip" : {
+              "type" : "ip"
+            },
+            "latitude" : {
+              "type" : "float"
+            },
+            "location" : {
+			  "type": "geo_point",
+			  "ignore_malformed": "true"
+            },
+            "longitude" : {
+              "type" : "float"
+            },
+            "postal_code" : {
+              "type" : "text",
+              "fields" : {
+                "keyword" : {
+                  "type" : "keyword",
+                  "ignore_above" : 256
+                }
+              }
+            },
+            "region_code" : {
+              "type" : "text",
+              "fields" : {
+                "keyword" : {
+                  "type" : "keyword",
+                  "ignore_above" : 256
+                }
+              }
+            },
+            "region_name" : {
+              "type" : "text",
+              "fields" : {
+                "keyword" : {
+                  "type" : "keyword",
+                  "ignore_above" : 256
+                }
+              }
+            },
+            "timezone" : {
+              "type" : "text",
+              "fields" : {
+                "keyword" : {
+                  "type" : "keyword",
+                  "ignore_above" : 256
+                }
+              }
+            }
+          }
+        },
+        "host" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "ip" : {
+          "type" : "ip"
+        },
+        "level" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "message" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "platform" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "platformVersion" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "short_message" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "simpleClassName" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "source_host" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "ua" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        }
+      }
+    }
+}
+</code></pre>
+<h2 id="kibana-coordinate-map">Kibana Coordinate Map</h2>
+<p>配置完成之后就可以看到地图了，感觉还是很赞的</p>
+<p><img src="/images/kibana-coordinate-map.png" alt="Coordinate Map" width="705" height="699" decoding="async"></p>
+</div></article><section class="blog-related" aria-labelledby="blog-related-tools-heading"><h2 id="blog-related-tools-heading">相关在线工具</h2><div class="toolbox-grid blog-related-tools-grid"><a class="card tool-card" href="/development/json-formatter/"><div class="tool-card-head"><span class="tool-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H6a2 2 0 0 0-2 2v4a3 3 0 0 1-2 3 3 3 0 0 1 2 3v4a2 2 0 0 0 2 2h2"></path><path d="M16 3h2a2 2 0 0 1 2 2v4a3 3 0 0 0 2 3 3 3 0 0 0-2 3v4a2 2 0 0 1-2 2h-2"></path><path d="M12 9h.01M12 15h.01"></path></svg></span><h3>JSON 格式化</h3></div><p>校验、格式化或压缩 JSON 数据。</p><span class="card-link">打开工具 →</span></a><a class="card tool-card" href="/development/jsonpath-tester/"><div class="tool-card-head"><span class="tool-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.35-4.35"></path><path d="M8 11h6"></path></svg></span><h3>JSONPath 在线查询器</h3></div><p>零依赖在浏览器本地实时测试 JSONPath 表达式，支持点号路径、数组索引、通配符 [*] 与深度递归扫描 $..key，即时查看匹配结果。</p><span class="card-link">打开工具 →</span></a><a class="card tool-card" href="/development/curl-converter/"><div class="tool-card-head"><span class="tool-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 7l5 5-5 5M12 17h7"></path></svg></span><h3>cURL 转代码</h3></div><p>零依赖解析 cURL 命令，一键生成 JavaScript fetch、Python requests、Go net/http 与 Java HttpClient 代码。</p><span class="card-link">打开工具 →</span></a></div></section><section class="blog-related" aria-labelledby="blog-related-articles-heading"><h2 id="blog-related-articles-heading">相关文章</h2><ul class="blog-related-articles"><li><a href="/elasticsearch-logstash.html"><span class="blog-related-title">Elasticsearch Logstash</span><time datetime="2020-11-27">2020-11-27</time></a></li><li><a href="/elasticsearch-apm-monitoring.html"><span class="blog-related-title">Elasticsearch APM 监控</span><time datetime="2021-08-11">2021-08-11</time></a></li><li><a href="/logstash-import-data-from-jdbc.html"><span class="blog-related-title">Logstash import data from jdbc</span><time datetime="2021-08-06">2021-08-06</time></a></li></ul></section><a class="back-link" href="/blog/">← 返回博客列表</a></div></main></div><footer class="site-footer"><div class="footer-container footer-grid"><div class="footer-intro"><a class="footer-brand" href="/" aria-label="星作社首页"><img src="/brand/spring/logo.svg" width="44" height="36" loading="lazy" decoding="async" alt=""><strong>星作社</strong></a><p>实用在线小工具，<br>轻松处理日常数据。</p><span class="footer-local"><span aria-hidden="true"></span>打开浏览器，即刻开始。</span></div><nav class="footer-column" aria-labelledby="footer-tools-heading"><h2 id="footer-tools-heading">探索工具</h2><a href="/#tools-heading">全部工具</a><a href="/images/">图片</a><a href="/pdf/">PDF</a><a href="/audio/">音频</a><a href="/video/">视频</a><a href="/development/">开发</a><a href="/office/">办公</a></nav><nav class="footer-column" aria-labelledby="footer-about-heading"><h2 id="footer-about-heading">关于</h2><a href="/about/" hreflang="zh-CN">关于星作社</a><a href="/privacy/" hreflang="zh-CN">隐私条款</a><a href="/blog/" hreflang="zh-CN">博客</a></nav></div><div class="footer-container"><div class="footer-bottom"><span>© 2026 星作社</span><span>在浏览器中处理，让工作简单一点。</span></div></div></footer><script type="module" src="/scripts/header-menu.js"></script><!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;25b9a8992db947b3a9ba578e7a0cd7f9&quot;}"></script><!-- End Cloudflare Web Analytics --></body></html>

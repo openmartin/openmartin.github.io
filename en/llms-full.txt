@@ -1,0 +1,4357 @@
+# xingzuoshe — Complete English Tool Documentation
+
+> Website: https://xingzuoshe.cn/en/ | AI Index: https://xingzuoshe.cn/en/llms.txt | 111 free browser-local tools (no server uploads).
+
+---
+
+# Category: Image tools
+
+Extract tables and text, remove backgrounds, convert, batch compress, watermark & blur, strip EXIF, generate/scan QR codes and crop/stitch images locally.
+
+# Image to Table
+
+> Extract an editable table from an image and export it as Excel, Markdown, CSV or structure JSON.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/image-to-table/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Crop the image to one complete, upright table and upload it.
+2. Choose Fast or Accurate mode, review the download estimate and start recognition.
+3. Check merged cells against the image, edit the text and export your table.
+
+## Downloads and limitations
+
+Models and dictionaries total about 39.0 MB in Fast mode or 412.7 MB in Accurate mode, plus runtime components. Excel preserves merged cells. Markdown and CSV place their text in the top-left cell. Review complex layouts and handwriting.
+
+## Recognition modes and export formats
+
+| Mode / Format | Size or structure behavior | Recommended use |
+| --- | --- | --- |
+| Fast mode (SLANet+) | Models & dictionaries ~39.0 MB; faster download and run | Clean screenshots and simple bordered tables |
+| Accurate mode (TableFormer) | Models & dictionaries ~412.7 MB; higher structural accuracy | Multi-level headers, merged cells, and borderless tables |
+| Excel (.xlsx) | Preserves merged cells (loads ~0.94 MB exporter on first download) | Financial sheets, invoices, and spreadsheet calculations |
+| Markdown / CSV / JSON | Merged text placed in top-left cell for MD/CSV; JSON keeps merge metadata | Documentation, scripts, and data pipelines |
+
+## Frequently asked questions
+
+### How can I get the most accurate table extraction?
+
+Crop the image tightly around a single upright table with legible text. For nested headers, merged cells, or borderless layouts, choose Accurate mode.
+
+### How do Excel, Markdown, and CSV handle merged cells differently?
+
+Excel (.xlsx) preserves every merged row and column range. Because Markdown and CSV do not support merged cells, merged text is written into the top-left cell of each range, and Markdown uses the first row as headers.
+
+### Can I fix OCR typos or merged cells before downloading?
+
+Yes. Double-click any cell or edit it in the formula-style bar, and merge, unmerge, undo, or redo selections. Every export format uses your edited table.
+
+# Image to Text
+
+> Extract Chinese or English text and numbers from an image, review the result and export TXT or JSON.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/image-to-text/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Drop an image and check its orientation in the preview.
+2. Select Recognize text and wait for the model to finish.
+3. Edit the text and download TXT, or export the original recognition JSON with region coordinates.
+
+## Downloads and limitations
+
+Complex layouts, handwriting and blurry images can cause errors. Document formatting is not preserved.
+
+## Export formats compared
+
+| Format | What is included | Best for |
+| --- | --- | --- |
+| Plain text (TXT) | Your reviewed and edited extracted text | Copying text from screenshots, receipts, slides, or notes |
+| Recognition JSON | Raw text blocks with bounding coordinates and confidence scores | Developer inspection, coordinate mapping, and post-processing |
+
+## Frequently asked questions
+
+### Which languages work best, and is handwriting supported?
+
+PP-OCRv6 small is optimized for printed Chinese, English, and digits. Cursive handwriting, stylized fonts, and blurry photos can produce errors.
+
+### What happens if I upload a very high-resolution photo?
+
+Images larger than 40 megapixels are scaled down proportionally in your browser before OCR so recognition remains stable without leaving your device.
+
+### Does the extracted text keep multi-column document formatting?
+
+No. Image to Text focuses on clean text extraction. For structured pages with tables and figures, try PDF to Markdown or Image to Table.
+
+# Image Background Remover
+
+> Isolate a subject with BiRefNet Lite 512 and save a transparent PNG at the original dimensions.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/background-remover/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Select a JPG, PNG or WebP image.
+2. Select Remove background. The tool uses WebGPU and float16 where supported, otherwise it falls back to CPU.
+3. Compare the subject edges with the original, then download the transparent PNG.
+
+## Downloads and limitations
+
+Float16 weights are about 98.5 MB and Float32 weights are about 191.9 MB. A connection to ModelScope is required on first use. The 512-resolution model can miss fine hair and translucent edges.
+
+## Execution backends compared
+
+| Backend | Model download | Device support & speed |
+| --- | --- | --- |
+| WebGPU + Float16 (automatic) | About 98.5 MB | Modern browsers with WebGPU and float16; faster inference and smaller download |
+| CPU + Float32 (fallback) | About 191.9 MB | Broad browser compatibility when WebGPU is unavailable; slower on large batches |
+
+## Frequently asked questions
+
+### Does background removal shrink my image dimensions?
+
+No. While BiRefNet Lite predicts the mask at 512 resolution, the downloaded transparent PNG keeps the exact width and height of your original image.
+
+### Why can fine hair or glass edges need touch-up?
+
+A 512-resolution mask excels at clear product photos and portraits, but wispy hair, translucent glass, or low-contrast edges can retain minor artifacts.
+
+### Are my photos uploaded to a server?
+
+No. Only the model weights download from ModelScope on first use; image processing and PNG export run locally in your browser (JPG, PNG, or WebP up to 50 MB).
+
+# Image Format Converter
+
+> Convert photos and graphics to JPG, PNG or WebP, adjust quality and preview the result.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/image-format-converter/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Choose an image up to 50 MB.
+2. Choose an output format and quality.
+3. Preview and download the converted image.
+
+## Downloads and limitations
+
+Animated images export only their first frame. JPG replaces transparency with white. Output has no EXIF metadata. Maximum input size is 40 megapixels.
+
+## Supported input and output formats
+
+| Format | Direction | Transparency, frames & metadata behavior |
+| --- | --- | --- |
+| JPG / JPEG | Input & output | No transparency (transparent pixels become white); adjustable 80% / 90% / 100% quality |
+| PNG | Input & output | Lossless with full alpha transparency; ideal for graphics and screenshots |
+| WebP | Input & output | Supports transparency with smaller file sizes; animated WebP exports frame 1 only |
+| HEIC / HEIF / AVIF / TIFF / GIF | Input conversion | HEIC/HEIF loads a decoder on demand; GIF exports frame 1, TIFF exports page 1 |
+
+## Frequently asked questions
+
+### How do I convert iPhone HEIC or HEIF photos to JPG?
+
+Upload your .heic or .heif file, choose JPG as the output format, and click Convert image. A lightweight decoder loads on demand with no AI model required.
+
+### Why did my transparent PNG turn white after converting to JPG?
+
+The JPEG format does not support transparency, so transparent pixels are filled with white. Choose PNG or WebP if you need to keep a transparent background.
+
+### Does the converted image keep EXIF camera or GPS metadata?
+
+No. Orientation is automatically applied, and EXIF metadata is stripped from the output for privacy. Inputs up to 50 MB and 40 megapixels are supported.
+
+# Batch Image Compressor
+
+> Compress and resize multiple JPG, PNG, WebP or HEIC images locally by quality, max edge or target KB with ZIP export.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/image-compressor/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Drop or select up to 30 images (up to 50 MB each).
+2. Choose output format, quality, max dimension or an optional target size in KB.
+3. Click Compress, review size savings and download individually or as a ZIP.
+
+## Downloads and limitations
+
+Runs locally via Canvas with no uploads. Target KB applies to lossy JPG and WebP outputs; PNG remains lossless.
+
+## Output format guide
+
+| Format | Highlight | Best for |
+| --- | --- | --- |
+| Auto | PNG→WebP, others→JPG | Fast everyday savings |
+| WebP | ~25–35% smaller than JPG | Web & blogs |
+| JPG | Universal, white background | Forms & email |
+| PNG | Lossless with alpha | Screenshots & logos |
+
+## Frequently asked questions
+
+### How do I compress an image to 50 KB or 200 KB?
+
+Select JPG or WebP as the output format, optionally cap the max dimension (e.g., 1280 px), and enter 50 or 200 in the Target KB field.
+
+### Why did PNG ignore the Target KB setting?
+
+PNG is a lossless format and does not use lossy quality sliders. Switch the output format to JPG or WebP to hit an exact KB target.
+
+### Are my photos uploaded to a server?
+
+No. Batch resizing, compression, and ZIP packaging all run locally in your browser Canvas.
+
+# Image Watermark
+
+> Add tiled diagonal or positioned single text watermarks to ID photos and images locally with zero uploads.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/image-watermark/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Choose an image or paste from clipboard.
+2. Enter watermark text or pick a preset, switch between tiled or single layout and adjust size, opacity, angle and spacing.
+3. Hold to compare with the original, then copy or export PNG/JPG/WebP.
+
+## Downloads and limitations
+
+Zero external downloads; runs entirely in browser memory. Click anywhere on the canvas in single-point mode to reposition.
+
+## Protection modes
+
+| Mode | Effect | Reversible? |
+| --- | --- | --- |
+| Tiled text | Semi-transparent diagonal grid | No (flattened) |
+| Mosaic | Pixelated privacy blocks | No |
+| Blur | Gaussian blur region | No |
+
+## Frequently asked questions
+
+### What opacity works best for IDs?
+
+25%–35% keeps text readable without obscuring key fields.
+
+### How do I draw a privacy mask?
+
+Select Mosaic or Blur, then drag rectangles directly on the image.
+
+### Is this safe for ID cards?
+
+Yes—zero external scripts or network uploads.
+
+# Image Mosaic & Blur
+
+> Redact sensitive details in photos with pixelate mosaic, Gaussian blur or solid blackout locally with undo and compare.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/image-mosaic/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Choose an image or paste a screenshot with Ctrl+V.
+2. Pick Mosaic, Blur or Solid mask, adjust strength and drag boxes over sensitive regions.
+3. Undo, clear or hold to compare, then copy or export the redacted image.
+
+## Downloads and limitations
+
+Zero external downloads; runs entirely in browser memory. Redactions are irreversibly baked into the exported image.
+
+## Redaction modes compared
+
+| Mode | Effect | Best for |
+| --- | --- | --- |
+| Mosaic | Pixelated blocks | Names, phone numbers, plates |
+| Blur | Gaussian softening | Faces and backgrounds |
+| Solid mask | Opaque color block | Card numbers & passwords |
+
+## Frequently asked questions
+
+### Can redacted regions be reversed after export?
+
+No, masks are permanently baked into the exported pixels. Keep a backup of the original.
+
+### Can I undo a redaction box?
+
+Yes, undo step-by-step, clear all masks or hold to compare with the original.
+
+### Are my private photos uploaded anywhere?
+
+Never. Everything runs locally on Canvas with zero external scripts.
+
+# EXIF Metadata Viewer & Cleaner
+
+> Inspect camera, timestamp and GPS location metadata in photos and strip EXIF privacy data locally without losing JPEG quality.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/image-exif-cleaner/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Drop or choose up to 30 photos to inspect detected EXIF and GPS fields.
+2. Click Clean metadata to remove hidden location and device tags in batch.
+3. Download cleaned images individually or as a ZIP archive.
+
+## Downloads and limitations
+
+JPEGs are cleaned losslessly by stripping APP/COM segments without re-encoding; other formats export via Canvas. Metadata parsing loads exifr on demand.
+
+## Cleaning method by format
+
+| Format | Method | Quality impact |
+| --- | --- | --- |
+| JPEG | Removes APP1–13/APP15/COM segments | Lossless |
+| PNG/WebP/HEIC | Canvas re-export | Re-encoded cleanly |
+
+## Frequently asked questions
+
+### Why remove EXIF metadata?
+
+Photos often store exact GPS coordinates, device model and capture time.
+
+### Does JPEG cleaning lose quality?
+
+No. Segments are stripped losslessly without re-encoding image pixels.
+
+### How do I verify GPS removal?
+
+Photos with GPS show a warning badge before cleaning and a green cleared badge afterward.
+
+# EXIF Metadata Extractor
+
+> Extract full photo EXIF, camera & lens exposure settings, GPS coordinates (Decimal & DMS) and IPTC/XMP/ICC tags locally with search and JSON/CSV export.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/exif-viewer/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Drop, choose or paste (Ctrl+V) up to 30 photos, or click Load sample photo to test immediately.
+2. Review camera/lens exposure highlights, GPS coordinates with map links, and filter or search the full metadata table.
+3. Copy any single tag, copy a photography summary, or export JSON / CSV (including batch CSV for multiple photos).
+
+## Downloads and limitations
+
+Supports JPG, HEIC/HEIF, TIFF, PNG, WebP and AVIF up to 50 MB each. Loads exifr from jsDelivr on demand; photos never leave your browser.
+
+## Metadata support by image format
+
+| Format | Extractable blocks | Notes |
+| --- | --- | --- |
+| JPEG / JPG | EXIF, GPS, IPTC, XMP, ICC, thumbnail | Richest camera & smartphone metadata |
+| HEIC / HEIF | EXIF, GPS, XMP, ICC | Native iPhone camera format parsed directly in-browser |
+| TIFF / PNG / WebP / AVIF | EXIF, IHDR, XMP, ICC | Screenshots and social-media downloads often strip EXIF |
+
+## Frequently asked questions
+
+### Why does a photo show no camera or GPS tags?
+
+Messaging apps, social platforms and screenshot tools typically strip EXIF and GPS metadata. Use the original camera or phone photo file to inspect full metadata.
+
+### Are my photos or GPS coordinates uploaded anywhere?
+
+No. Parsing runs entirely in browser memory with exifr; images and extracted coordinates never leave your device.
+
+### How is this different from the EXIF Cleaner tool?
+
+EXIF Metadata Extractor focuses on full tag inspection, search, DMS/decimal GPS view and JSON/CSV export, while EXIF Cleaner losslessly strips private metadata before sharing.
+
+# QR Code Generator
+
+> Generate Text, URL, Wi-Fi, Email and vCard QR codes locally with custom colors, center logo and PNG/SVG export.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/qr-code/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Select a content type (Text/URL, Wi-Fi, Email or vCard) and fill in the fields.
+2. Adjust error correction, size, foreground/background colors and optional center logo.
+3. Copy the image or download crisp PNG or vector SVG.
+
+## Downloads and limitations
+
+Wi-Fi passwords and payloads stay completely local. Loads qrcode on demand.
+
+## QR content types
+
+| Type | Payload | Best for |
+| --- | --- | --- |
+| Text / URL | Plain text or links | Sharing pages |
+| Wi-Fi | SSID, password & security | Guest access |
+| vCard | Name, phone, email, org | Business cards |
+
+## Frequently asked questions
+
+### Do these static QR codes ever expire?
+
+No. Every QR code generated here is 100% static and encodes your URL, text, Wi-Fi, or vCard directly into the pattern—no redirect server, no scan limits, and no expiration.
+
+### Should I download PNG or SVG?
+
+Choose PNG for websites, slides, and messaging apps, or vector SVG for crisp printing on flyers, posters, and business cards at any size.
+
+### Are my Wi-Fi passwords or vCard details uploaded?
+
+No. QR code rendering and logo embedding run strictly inside your browser memory with zero network uploads.
+
+# QR Code Scanner
+
+> Decode QR codes locally by uploading an image, pasting a screenshot or scanning live with your camera.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/qr-scanner/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Drop a QR image, paste with Ctrl+V or click Start camera scan.
+2. View the decoded text or URL immediately in the result box.
+3. Copy the content or click Open link for detected web URLs.
+
+## Downloads and limitations
+
+Images and video frames never leave your browser. Camera scanning requires permission and HTTPS or localhost.
+
+## Local QR scanning methods
+
+| Method | How it works | Best for |
+| --- | --- | --- |
+| Upload / paste image | Drop file or Ctrl+V | Desktop screenshots & saved QR codes |
+| Live camera scan | Point webcam/phone camera | Printed QR codes & mobile screens |
+
+## Frequently asked questions
+
+### Can I paste a screenshot directly?
+
+Yes, copy a screenshot and press Ctrl+V / Cmd+V anywhere on the page to decode it.
+
+### Are scanned images sent to a server?
+
+No, decoding uses native BarcodeDetector or local jsQR entirely in your browser.
+
+### Why does camera scan fail to start?
+
+Camera access requires HTTPS or localhost and browser permission.
+
+# Image Cropper
+
+> Crop images locally by freeform, standard aspect ratios or ID photo dimensions with rotation and flip.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/image-crop-merge/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Choose an image or paste with Ctrl+V and pick an aspect ratio or ID photo preset.
+2. Drag to select or move the crop box, or enter exact X/Y/W/H pixels, and rotate or flip if needed.
+3. Choose PNG, JPG or WebP and copy or export the cropped image.
+
+## Downloads and limitations
+
+Zero external downloads; runs natively on Canvas. ID photo presets automatically resize output to standard pixel dimensions.
+
+## Crop & stitch options
+
+| Mode | Options | Limits |
+| --- | --- | --- |
+| Crop | Free, 1:1, 16:9, 4:3, 3:4, ID presets | Native resolution |
+| Vertical stitch | Auto width fit, align & gap | 8,192×16,384 px |
+| Horizontal stitch | Auto height fit, align & gap | PNG / JPG / WebP |
+
+## Frequently asked questions
+
+### What sizes are ID presets?
+
+1-inch exports 295×413 px; 2-inch exports 413×579 px.
+
+### Can I reorder stitched images?
+
+Use the ↑ / ↓ buttons in the list to update the live preview.
+
+### Does it download external models?
+
+No, it runs purely on native browser Canvas.
+
+# Batch Image Crop
+
+> Crop up to 50 JPG, PNG, WebP, AVIF or HEIC photos at once locally with a resizable 8-handle freeform/ratio crop box (synced by % or exact px), 4-edge margin trimming, aspect ratio + 9-point anchor, uniform output sizing, and ZIP export.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/batch-image-crop/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Drop, select, or paste (Ctrl+V) up to 50 images (50 MB max each), or click Load sample images to test right away.
+2. Choose Sync crop box (drag 8 handles in freeform or locked ratio and apply to all by % or px), Edge trim (cut top/bottom/left/right margins), or Ratio + anchor; step through photos to fine-tune or rotate individually.
+3. Optionally set a uniform output width or exact dimensions (with Do not upscale protection) and format/quality, then click Crop all images to download individually or as a ZIP.
+
+## Downloads and limitations
+
+Supports up to 50 images (50 MB each) with an 8,192 px maximum output edge. Runs locally on browser Canvas with no uploads; HEIC decoding and ZIP packaging load on demand, and animated GIFs export the first frame only.
+
+## Common Batch Crop Aspect Ratios & Recommended Output Sizes
+
+| Aspect Ratio | Recommended Output Size | Best Use Cases |
+| --- | --- | --- |
+| 1:1 Square | 800×800 / 1080×1080 px | E-commerce product grids, avatars, square social posts |
+| 4:5 / 3:4 Portrait | 1080×1350 / 1080×1440 px | Instagram portrait feeds, lookbooks, vertical product cards |
+| 16:9 Widescreen | 1280×720 / 1920×1080 px | YouTube thumbnails, slide decks, blog hero banners |
+| 9:16 Vertical | 1080×1920 px | Reels, Shorts, TikTok covers, mobile wallpapers |
+| 4:3 / 3:2 Photo | Native cropped size or 1200 px width | DSLR photo sets, portfolios, documentation, photo prints |
+
+## Frequently asked questions
+
+### Will mixing landscape, portrait, and different-resolution photos stretch or distort them?
+
+No. Each photo is cropped to the largest in-bounds rectangle matching your target aspect ratio without stretching. If you enable uniform output sizing, images are resampled cleanly after cropping.
+
+### How does the 9-point anchor work, and can I fix a single off-center photo?
+
+The 9-point anchor sets the default framing alignment for the entire batch — for example, picking Top-Center keeps heads from being cut off in portrait photos. For any outlier image, click its thumbnail in the queue and drag the crop frame directly on the live stage to fine-tune its position.
+
+### What does the Do not upscale option do?
+
+When exporting at a uniform width or exact size (such as 1080 px), enabling Do not upscale keeps smaller cropped images at their native resolution instead of enlarging them and introducing blur.
+
+### Are my photos uploaded to a server, and are iPhone HEIC files supported?
+
+All cropping runs locally inside your browser using HTML5 Canvas with zero uploads. JPG, PNG, WebP, AVIF, GIF (first frame), and HEIC/HEIF are supported; HEIC decoding and ZIP creation load lightweight client libraries on demand.
+
+# Long Image Stitcher
+
+> Stitch multiple screenshots or photos vertically or horizontally into one seamless long image with drag reorder.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/image-stitch/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Add multiple images or paste with Ctrl+V and drag to reorder.
+2. Choose vertical or horizontal direction, alignment, gap and background color.
+3. Preview live and copy or export PNG, JPG or WebP.
+
+## Downloads and limitations
+
+Zero external downloads; pure native Canvas. Canvas dimension limit is 8192×16384 px to protect browser memory.
+
+## Stitch layout options
+
+| Setting | Values | Best for |
+| --- | --- | --- |
+| Direction | Vertical / Horizontal | Chat threads / panoramas |
+| Alignment | Center / Start / End | Mixed-width screenshots |
+| Gap & background | 0–100 px + color | Seamless join or framed spacing |
+
+## Frequently asked questions
+
+### Do images with different widths get stretched?
+
+No, original aspect ratios are preserved and aligned according to your setting.
+
+### Can I paste screenshots from the clipboard?
+
+Yes, press Ctrl+V or Cmd+V to append screenshots and drag to reorder.
+
+### What is the maximum output size?
+
+Up to 8192×16384 px locally on Canvas with zero watermarks.
+
+# SVG Optimizer
+
+> Minify and sanitize SVG markup locally in your browser with adjustable decimal precision and live preview.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/svg-optimizer/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Drop an .svg file, paste raw SVG code or load the sample.
+2. Adjust decimal precision to compare original vs optimized size on checker, light or dark backgrounds.
+3. Copy or download the optimized SVG.
+
+## Downloads and limitations
+
+Zero external downloads. Automatically strips script elements and inline event handlers for safety.
+
+## SVG vs Favicon Pack
+
+| Output | Highlights | Best for |
+| --- | --- | --- |
+| Optimized SVG | Lossless vector, stripped scripts/comments | UI icons & inline logos |
+| Favicon ZIP | .ico + PNG sizes + webmanifest | Website & PWA deployment |
+
+## Frequently asked questions
+
+### Does optimizing remove visible paths?
+
+No. It only strips comments, XML headers, metadata, scripts and event attributes while rounding coordinates.
+
+### Is favicon.ico multi-resolution?
+
+Yes, it embeds 16×16, 32×32 and 48×48 PNG frames.
+
+### Are SVG files uploaded?
+
+No. Everything runs locally in your browser.
+
+# Favicon Generator
+
+> Generate multi-size favicon.ico, Apple Touch Icon, PWA PNGs and site.webmanifest from any PNG, JPG, WebP or SVG.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/favicon-generator/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Upload a PNG, JPG, WebP or SVG icon (or test with the built-in sample).
+2. Set site name, transparent or solid background, corner radius and padding while previewing sizes.
+3. Download the complete Favicon ZIP pack and copy the HTML head tags.
+
+## Downloads and limitations
+
+Rendered locally on Canvas; loads fflate on demand for ZIP packaging. Square high-res source images work best.
+
+## Files included in the Favicon pack
+
+| File | Size | Purpose |
+| --- | --- | --- |
+| favicon.ico | 16 / 32 / 48 px | Legacy and modern browser tabs |
+| apple-touch-icon.png | 180×180 px | iOS / iPadOS home screen icon |
+| icon-192 / 512.png + manifest | 192 / 512 px | Android & PWA app icons |
+
+## Frequently asked questions
+
+### Which source formats are supported?
+
+PNG, JPG, WebP and SVG are all supported directly in your browser.
+
+### Can I add rounded corners or a solid background?
+
+Yes, switch background to Solid and adjust corner radius and padding with live multi-size preview.
+
+### Where do I put the generated HTML snippet?
+
+Extract the ZIP to your site root and paste the HTML tags inside your page <head>.
+
+# Avatar Generator
+
+> Zero-dependency local avatar maker for initials and minimalist abstract profile pictures (aurora orbs, geometric Bauhaus, pixel identicons, zen waves, and playful faces) with PNG, JPG, WebP and SVG export.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/avatar-generator/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Choose Initials or an abstract style (Aurora, Geometric, Pixel Identicon, Zen Waves, or Playful Beam) in the top bar.
+2. Type a name, monogram, or seed phrase, pick a palette, shape (circle, squircle, or square), and finish, or click any of the 8 live gallery picks.
+3. Check the multi-app preview, choose 256/512/1024 px and PNG/JPG/WebP, then download or export crisp SVG or copy to clipboard.
+
+## Downloads and limitations
+
+Zero external dependencies or font downloads; renders strictly in browser Canvas and SVG with no uploads. Initials typography uses your device’s system fonts.
+
+## Avatar Styles & Export Formats Comparison
+
+| Style / Format | Visual Character | Best-Fit Apps |
+| --- | --- | --- |
+| Initials / Monogram | Clean 1–4 character initials in Sans, Rounded, Serif or Mono over 4 fill styles | Slack, Microsoft Teams, Notion, Email, Workspace profiles |
+| Aurora / Zen Waves | Meaningless minimalist color orbs and calm wave arcs with zero personal info | Telegram, Linear, Apple Contacts, messaging & personal apps |
+| Geometric / Pixel Identicon | Bold Bauhaus geometry or symmetric 5×5 / 7×7 pixel totems for instant recognition | GitHub, developer forums, staging accounts, API bots |
+| Playful Beam | Friendly abstract geometric face that stays completely anonymous | Discord, gaming profiles, community boards, side accounts |
+| Square vs. Circle PNG / SVG | Square fills edge-to-edge for auto-cropping apps; Circle PNG keeps transparent corners; SVG scales infinitely | Use 512px Square for Discord/GitHub/X; Circle PNG or SVG for docs & web |
+
+## Frequently asked questions
+
+### Should I export a square or circle avatar for apps like Discord, GitHub, or Slack?
+
+Most apps automatically crop uploaded profile photos into a circle or rounded square. Choosing Square at 512×512 PNG or JPG ensures colors reach every edge with no white gap. Choose Circle or Squircle with PNG or SVG when placing the avatar directly on slides, websites, or design mockups.
+
+### How do the abstract (non-text) avatar styles work with seeds?
+
+Aurora, Geometric, Pixel Identicon, Zen Waves, and Playful Beam create clean, anonymous visuals without exposing a photo or name. Typing any nickname or seed phrase deterministically generates the same artwork every time, or click Randomize (or press Space) to explore fresh variations.
+
+### Can Initials mode handle full names, emails, CJK characters, or emojis?
+
+Yes. With Auto initials enabled, multi-word names like Alex Chen become AC and emails use the name before @. Uncheck Auto initials to type any custom 1–4 characters including letters, numbers, CJK characters, or emojis.
+
+### Are my name inputs or generated profile pictures uploaded anywhere?
+
+Never. The generator has zero external dependencies and renders everything locally using browser Canvas 2D and SVG in memory.
+
+# Image Color Picker & Palette
+
+> Zero-dependency dominant palette extractor and pixel picker with HEX, RGB, HSL, OKLCH copy, CSS variables and screen eyedropper.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/image-color-picker/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Select a local image to extract an adjustable dominant color palette.
+2. Click any pixel or swatch to copy HEX, RGB, HSL or OKLCH values.
+3. Copy :root CSS variables or use the desktop Chromium EyeDropper tool.
+
+## Downloads and limitations
+
+Zero external dependencies. The EyeDropper API is supported mainly in desktop Chromium browsers.
+
+## Color Formats
+
+| Format | Example | Use case |
+| --- | --- | --- |
+| HEX / RGB | #356b45 / rgb(53,107,69) | Standard design & web CSS |
+| HSL / OKLCH | oklch(48% 0.08 150) | Perceptually uniform CSS themes |
+
+## Frequently asked questions
+
+### Why is EyeDropper hidden on my browser?
+
+The EyeDropper API is mainly available on desktop Chromium browsers; clicking the image canvas always works.
+
+### How many dominant colors are extracted?
+
+Choose 4, 6, 8 or 12 colors and copy them as :root CSS variables.
+
+### Does it need external downloads?
+
+No, zero external dependencies.
+
+# Barcode Generator
+
+> Generate Code128, EAN-13, UPC-A, Code39, ITF-14 and Codabar barcodes in batches locally with SVG/PNG and ZIP downloads.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/barcode-generator/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Enter up to 100 values (one per line) and select a barcode symbology.
+2. Tune bar width, height, colors and label visibility, then click Generate.
+3. Download individual SVG/PNG files or pack all PNGs into a single ZIP.
+
+## Downloads and limitations
+
+EAN-13, EAN-8, UPC-A and ITF-14 require valid digit counts and check digits. Loads jsbarcode and fflate from jsDelivr.
+
+## Common Symbologies
+
+| Format | Input rules | Typical use |
+| --- | --- | --- |
+| CODE128 | Letters, digits & symbols | Logistics & asset tags |
+| EAN-13 / UPC-A | Fixed digits + check digit | Retail products |
+
+## Frequently asked questions
+
+### Why does EAN-13 show invalid?
+
+EAN-13 requires 12 digits or 13 digits with a valid check digit.
+
+### How many barcodes per batch?
+
+Up to 100 per run, downloadable as a single PNG ZIP.
+
+### Can I download vector barcodes?
+
+Yes, each card offers an SVG download.
+
+# Image Filters & Adjustments
+
+> Zero-dependency live editor for brightness, contrast, saturation, hue, sepia, grayscale, invert, blur and corner radius.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/image-filters/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Open a local image and try one-click presets or drag adjustment sliders.
+2. Pick PNG, JPG or WebP as your output format.
+3. Click Export image to save the filtered result locally.
+
+## Downloads and limitations
+
+Zero external dependencies using Canvas 2D filters. Very large images may hit mobile browser memory limits.
+
+## Export Formats
+
+| Format | Transparency | Size |
+| --- | --- | --- |
+| PNG | Keeps transparent rounded corners | Larger |
+| WebP / JPG | WebP keeps alpha; JPG fills | Smaller |
+
+## Frequently asked questions
+
+### Why do rounded corners turn solid in JPG?
+
+JPG lacks transparency; use PNG or WebP to keep transparent corners.
+
+### Are photos uploaded?
+
+No. Canvas 2D filters run 100% locally.
+
+### Does it work on mobile?
+
+Yes, sliders and exports adapt cleanly to small screens.
+
+# Code Screenshot Beautifier
+
+> Render syntax-highlighted code snippets into crisp 2x PNG images with gradient backdrops and macOS-style window chrome.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/code-screenshot/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Paste code and pick a language or leave Auto-detect enabled.
+2. Adjust theme, padding, window title and line numbers.
+3. Download the 2x PNG or copy it directly to your clipboard.
+
+## Downloads and limitations
+
+Loads highlight.js and DOMPurify from jsDelivr. Extracts plain text tokens only for safe Canvas rendering.
+
+## Export Options
+
+| Action | Result | Support |
+| --- | --- | --- |
+| Download PNG | Crisp 2x lossless PNG | All browsers |
+| Copy image | Paste straight into docs/chat | Browsers with ClipboardItem |
+
+## Frequently asked questions
+
+### Are HTML tags in code safe?
+
+Yes. Highlighted markup is sanitized with DOMPurify and rendered as plain text tokens on Canvas.
+
+### Does it auto-detect languages?
+
+Yes, or pick JS/TS/Python/Go/Rust/Java/SQL/CSS manually.
+
+### Is there a light theme?
+
+Yes, Paper provides a clean light theme alongside Forest, Midnight and Sunset.
+
+# GIF Editor & Frame Extractor
+
+> Speed up, slow down, reverse, resize GIF animations or extract PNG frame sequences as a ZIP locally with FFmpeg WASM.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/gif-editor/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Select a local .gif file.
+2. Choose speed/reverse/resize mode or Extract PNG frames ZIP.
+3. Click Start processing to preview and download the output.
+
+## Downloads and limitations
+
+First run downloads FFmpeg WASM (~30 MB cached). Long or large GIFs take more time and memory.
+
+## Processing Modes
+
+| Mode | Output | Use case |
+| --- | --- | --- |
+| Speed / reverse / resize | Optimized GIF animation | Memes & file trimming |
+| Extract PNG frames | ZIP of numbered PNGs | Frame editing & assets |
+
+## Frequently asked questions
+
+### Why is the first run slower?
+
+It downloads and caches ~30 MB of FFmpeg WASM in your browser.
+
+### What does width 0 mean?
+
+Keeps the original width (rounded to even pixels for compatibility).
+
+### Is my GIF uploaded?
+
+No, processing runs in a local Web Worker.
+
+# Sketch Board & Annotator
+
+> Zero-dependency vector canvas with pen, line, arrow, rectangle, ellipse, text and eraser plus PNG/SVG export.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/sketch-board/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Pick a tool, color, background and stroke width, then draw on the canvas.
+2. Use Undo, Redo or Clear as needed; select Text to place annotations.
+3. Export your sketch as PNG or scalable SVG.
+
+## Downloads and limitations
+
+Zero external dependencies. Unsaved drawings are cleared on refresh, so export before leaving.
+
+## Export Formats
+
+| Format | Advantage | Best for |
+| --- | --- | --- |
+| PNG | Universal preview | Quick chat sharing |
+| SVG | Infinite resolution, editable | Docs & diagrams |
+
+## Frequently asked questions
+
+### Are drawings saved on refresh?
+
+No. Content lives in memory; export PNG or SVG before closing.
+
+### Does touch drawing work?
+
+Yes, Pointer Events support touchscreens and styluses.
+
+### Can I undo strokes?
+
+Yes, Undo, Redo and Eraser are built in.
+
+# Device Mockup & Screenshot Studio
+
+> Zero-dependency local mockup studio with 12 device & browser frames, 2.5D perspective tilt, Magic Auto & Mesh gradients, CleanShot inset padding, marketing headlines, and 1×/2×/3× HD export.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/device-mockup/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Drop, pick, or paste (Ctrl+V) any screenshot—or explore right away with built-in Desktop and Mobile vector demos.
+2. Apply a one-click studio style or fine-tune Frame, Layout & 3D tilt, Backdrop (Magic Auto, Mesh, Wallpaper, Transparent), and marketing text.
+3. Drag directly on the canvas to reposition (double-click to center), then copy or export at 1×/2×/3× in PNG, WebP, or JPG.
+
+## Downloads and limitations
+
+Zero external dependencies, no uploads, and no watermarks. All rendering and 3× Retina export run locally in Canvas 2D.
+
+## 12 Device Frames & Best Uses
+
+| Frame family | Highlights | Best for |
+| --- | --- | --- |
+| Browser / Arc / macOS | Traffic lights, URL bar, and frosted translucent chrome | SaaS landing pages, changelogs, and technical docs |
+| MacBook Pro / Studio Display | Aluminum chassis, webcam notch, and sculpted stand | Product Hunt launches, hero banners, and portfolios |
+| iPhone 16 Pro / Android / iPad Pro | Titanium, Midnight & Silver finishes with smart screen fit | App Store previews, mobile demos, and vertical social posts |
+| Frosted Glass / Minimal / Stack | Lightweight rim highlight and layered depth cards | X/Twitter threads, slide decks, and transparent PNG cutouts |
+
+## Frequently asked questions
+
+### How do I prevent wide screenshots from stretching inside a phone frame?
+
+Use Screen fit (Auto fit, Cover, or Contain) to keep the true aspect ratio without distortion. You can also turn on Screenshot inset with Auto-match edge color to cleanly frame tight UI crops.
+
+### How do Magic Auto Backdrop and Transparent PNG export work?
+
+Magic Auto samples dominant colors from your screenshot to build a matching multi-point Mesh gradient. Transparent mode removes the backdrop while keeping the 3-layer soft shadow for slides, Figma, or web pages.
+
+### Are my screenshots uploaded, and what export resolutions are available?
+
+Nothing leaves your browser. All 2.5D perspective tilt, film grain, headlines, and 1×/2×/3× Retina exports render locally in Canvas 2D as PNG, WebP, or JPG without watermarks.
+
+# Photo Collage Maker
+
+> Combine 1–9 photos locally with 22 visual layouts, per-cell drag-to-pan, zoom, rotate & swap, gradients, Polaroid frames, 7 filters, captions, and 2× HD export.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/image-collage/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Drop 1–9 photos, paste with Ctrl+V, or click any empty cell on the canvas (built-in sample ready immediately).
+2. Pick from 22 layouts, then click any cell to drag-pan framing, scroll-zoom, rotate, flip, or swap positions.
+3. Customize solid/gradient backgrounds, Polaroid bottom margin, photo filters, and title captions, then copy or export 2× HD PNG/JPG/WebP.
+
+## Downloads and limitations
+
+Zero external dependencies; rendered locally with browser Canvas 2D and no watermarks.
+
+## Collage Layouts & Aspect Ratios
+
+| Option | Available Values | Best For |
+| --- | --- | --- |
+| Layouts | 2×1, 1×2, 3×1, 1+2, 2+1, 2×2, 2×3, 3×3, 1+4 | Before/after comparisons, product showcases, photo grids |
+| Aspect Ratios | 1:1, 4:3, 3:4, 16:9, 9:16 | Social squares, vertical portraits, widescreen covers, stories |
+| Fit & Style | Cover / Contain, padding, gap, radius, background | Consistent framing without stretching photos |
+
+## Frequently asked questions
+
+### Will photos with different aspect ratios look stretched?
+
+No. Cover mode scales proportionally and center-crops to fill each cell, while Contain fits the entire photo inside with padding—neither distorts aspect ratios.
+
+### Are my photos uploaded to a server?
+
+No. Everything is composited locally in browser Canvas 2D with zero external downloads and no watermarks.
+
+### How do I slice a single photo into a 3×3 or 2×2 grid?
+
+Use the dedicated Image Grid Splitter tool linked below for 3×3, 2×2, 3×1, 4×4, and up to 8×8 custom grid slicing with ZIP export.
+
+# Image Grid Splitter (3×3, 2×2 & Custom)
+
+> Split any photo into 3×3 nine-grid, 2×2 four-grid, 3×1 triptych, 2×3, 4×4, or custom up to 8×8 tiles with 1:1 square crop, cut-line preview, and ZIP download.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/images/image-grid-splitter/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Drop an image, paste with Ctrl+V, or inspect the built-in sample.
+2. Choose a preset (3×3, 2×2, 3×1, 1×3, 3×2, 2×3, 4×3, 4×4) or custom rows/columns (1–8), and pick square 1:1 crop or original ratio.
+3. Download individual numbered tiles or pack every slice into one ZIP file.
+
+## Downloads and limitations
+
+Slicing and cut-line preview run locally in browser Canvas; ZIP export loads fflate from jsDelivr on demand.
+
+## Grid Presets & Crop Modes
+
+| Preset / Mode | How It Slices | Typical Use |
+| --- | --- | --- |
+| 3×3 / 2×2 Grid | Centered 1:1 square tiles | Instagram & social media multi-post photo grids |
+| 3×1 / 1×3 Triptych | 3 horizontal or vertical panels | Panoramic carousels and banner splits |
+| 2×3 / 3×2 / 4×4 / Custom (1–8) | Square 1:1 crop or original ratio | Large poster tiling and seamless print/web grids |
+
+## Frequently asked questions
+
+### When should I choose 1:1 square crop vs. original ratio?
+
+Choose 1:1 square crop for social feeds that display square thumbnails so slices align seamlessly. Choose original ratio when you want to keep 100% of the image edges uncropped.
+
+### What is the maximum grid size?
+
+You can split any image from 1×1 up to 8×8 (64 tiles) in PNG, JPG, or WebP at native crop pixel resolution.
+
+### In what order are the tiles numbered?
+
+Tiles are numbered left-to-right, top-to-bottom (slice_01_r1_c1 onward) matching standard grid posting order.
+
+---
+
+# Category: PDF tools
+
+Local PDF utilities to convert to Markdown or images, merge and split PDFs, turn images into PDF, add watermarks and organize pages.
+
+# PDF to Markdown
+
+> Recognize text and tables in a PDF, compare each page with the Markdown and export detected pictures.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/pdf/pdf-to-markdown/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Choose a PDF up to 100 MB and 50 pages and preview the original.
+2. Start conversion. Browse pages as they finish or switch between the PDF and Markdown on mobile.
+3. Review the output, copy one page or the full document, or download Markdown with its images as a ZIP.
+
+## Downloads and limitations
+
+Equations are skipped. Markdown tables cannot preserve merged cells. Check columns, complex layouts and low-resolution scans. Decrypt protected PDFs before use.
+
+## Export options and model components
+
+| Option / Component | Output or download size | Best for |
+| --- | --- | --- |
+| Copy page / Copy all text | Plain Markdown copied directly to your clipboard | Quickly pasting into notes, editors, or AI prompts |
+| Download Markdown (.md) | Single Markdown document with headings, paragraphs, and tables | Saving to Obsidian, Notion, Git repositories, or knowledge bases |
+| Download Markdown + images (ZIP) | Markdown with relative-path PNG pictures (Markdown only if no images) | Complete offline archiving of illustrated PDFs |
+| Layout & OCR models | Docling Heron INT8 (~68.5 MB) + PP-OCRv6 (~31.2 MB) | General pages; TableFormer (~381.5 MB) downloads only when tables are detected |
+
+## Frequently asked questions
+
+### Does this work on scanned image-only PDFs?
+
+Yes. Each page runs through layout detection and OCR so both digital and scanned PDFs can be converted to Markdown. Review low-resolution scans and multi-column pages side by side against the original preview.
+
+### Why are math equations omitted or merged table cells flattened?
+
+Equations are skipped during conversion, and standard Markdown tables cannot represent row-span or column-span merges. For complex tables, crop a single table image and use Image to Table to export Excel with merged cells preserved.
+
+### Why do images look broken after extracting the ZIP?
+
+The Markdown file links to extracted PNGs using relative paths inside the ZIP archive. Extract the full archive while preserving its folder structure rather than moving only the .md file.
+
+### Can I convert a password-protected PDF?
+
+No. Decrypt or remove the password from the PDF using your system PDF viewer before loading it here.
+
+# PDF to Images
+
+> Render PDF pages to PNG, JPG or WebP images in your browser, pick page ranges and download individually or as a ZIP.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/pdf/pdf-to-images/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Choose a PDF up to 100 MB and 50 pages to inspect its total page count.
+2. Select an output format (PNG, JPG or WebP), resolution scale (1×, 1.5× or 2×) and optional page range.
+3. Start conversion, then download individual page images or all exported images as a single ZIP archive.
+
+## Downloads and limitations
+
+Each side is capped at 4,096 pixels to avoid browser memory exhaustion. JPG fills transparent areas with white. Decrypt password-protected PDFs before use.
+
+## Output formats and render scale
+
+| Option | Quality & file size | Best for |
+| --- | --- | --- |
+| PNG (lossless) | Sharp text edges with zero compression artifacts; larger files | Documents, tables, OCR input and print-ready pages |
+| JPG (90% quality) | White background automatically applied; much smaller files | Photo-heavy PDFs and quick sharing over chat or email |
+| WebP (90% quality) | Strong balance between crispness and file size | Web embedding, blog posts and online previews |
+| 1× / 1.5× / 2× scale | 1× is 72 DPI baseline; up to 4,096 px per side cap | Use 1×–1.5× for screens and 2× for fine details |
+
+## Frequently asked questions
+
+### Can I export only specific pages from a PDF?
+
+Yes. Enter single pages or ranges such as 1-3, 5, 8-10 in the page range field. Duplicates are removed and pages sort automatically. Leave it blank to export every page.
+
+### Why are oversized pages capped at 4,096 pixels per side?
+
+Capping canvas dimensions at 4,096 pixels prevents browser tabs from crashing out of memory on large blueprints or posters while keeping output crisp.
+
+### Are my PDFs uploaded or do I need an AI model?
+
+Neither. Rendering runs locally in your browser using lightweight PDF.js and fflate ZIP packaging with zero AI models.
+
+# Merge PDF
+
+> Combine up to 30 PDF files into one document locally in your browser with drag-and-drop ordering.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/pdf/pdf-merge-split/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Drop or select 2 to 30 PDF files (up to 100 MB each).
+2. Drag items or use arrows to reorder files and check the total page count.
+3. Click Start merging and download the combined PDF.
+
+## Downloads and limitations
+
+Up to 30 files and 100 MB each. Processed locally in memory without uploads. Decrypt protected PDFs first.
+
+## Merge & split mode comparison
+
+| Mode | Input | Output |
+| --- | --- | --- |
+| Merge PDF | 2–30 PDFs (≤ 100 MB each) | Single merged .pdf in listed order |
+| Extract range | 1 PDF + range like 1-3, 5 | One .pdf containing selected pages |
+| Split by groups | 1 PDF + semicolon/comma groups | Multiple .pdf files + ZIP option |
+| Split every page | 1 PDF (all pages) | One .pdf per page + ZIP archive |
+
+## Frequently asked questions
+
+### How do I combine multiple PDF files into one document?
+
+Add 2 to 30 PDF files (up to 100 MB each), drag or use the arrows to arrange the order, and click Merge to download one combined PDF immediately.
+
+### Are sensitive contracts uploaded to a server?
+
+No. All PDF parsing and merging run locally in your browser memory via pdf-lib—your documents never leave your device.
+
+### Why can an encrypted PDF not be merged?
+
+Password-protected PDFs cannot be modified without decrypting them first. Remove the password in your PDF reader and try again.
+
+# Split PDF
+
+> Extract specific pages, split by page ranges into multiple PDFs or split every page locally with ZIP download.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/pdf/pdf-split/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Drop or select a PDF up to 100 MB to inspect its page count.
+2. Choose extract pages, split by ranges or split every page and enter page numbers.
+3. Click Start splitting, then download individually or export all as a ZIP.
+
+## Downloads and limitations
+
+Runs locally in browser memory. Loads pdf-lib and fflate on demand. Decrypt protected PDFs first.
+
+## PDF split modes compared
+
+| Mode | Example input | Output |
+| --- | --- | --- |
+| Extract pages to 1 PDF | 1-3, 5 | Single merged PDF |
+| Split by ranges | 1-3; 4-6; 7 | One PDF per range + ZIP |
+| Split every page | No input needed | One PDF per page + ZIP |
+
+## Frequently asked questions
+
+### Are my PDFs uploaded to a server?
+
+No, all page splitting and ZIP packaging happen inside your browser memory.
+
+### Can it split password-protected PDFs?
+
+Decrypt password-protected PDFs first before loading them here.
+
+### How do I download many split PDFs at once?
+
+When 2 or more PDFs are generated, a Download all as ZIP button appears automatically.
+
+# Images to PDF
+
+> Combine JPG, PNG, WebP or HEIC images into a single PDF locally with A4, Letter or auto-fit page layouts.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/pdf/images-to-pdf/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Drop or add up to 50 images and arrange their order with the arrow buttons.
+2. Select page size (A4, Letter or fit to image), orientation and margin.
+3. Click Generate PDF and download the resulting file.
+
+## Downloads and limitations
+
+Each image must be 50 MB or smaller. HEIC/HEIF loads an on-demand decoder. Animated images export their first frame only.
+
+## Page layout options
+
+| Option | Behavior | Best for |
+| --- | --- | --- |
+| A4 (standard print) | Scales proportionally with auto orientation | Printing, receipts, scans and office filings |
+| Letter (US) | 612 × 792 pt standard US office paper | US forms, resumes and reports |
+| Fit to image size | Matches each page to the image ratio | Screenshots, design decks and digital portfolios |
+
+## Frequently asked questions
+
+### Does it support iPhone HEIC photos?
+
+Yes. HEIC/HEIF files automatically load an on-demand browser decoder before embedding them into the PDF.
+
+### Can I change image order before exporting?
+
+Use the left/right arrow controls below each thumbnail to reorder or remove images before clicking Generate PDF.
+
+### Will JPG and PNG quality be degraded?
+
+No. Standard JPG and PNG byte streams are embedded directly into the PDF without lossy re-compression.
+
+# PDF Watermark & Page Numbers
+
+> Add tiled diagonal text watermarks and automatic page numbers to PDFs locally with live preview.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/pdf/pdf-watermark/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Upload a PDF up to 100 MB and wait for the page 1 live preview.
+2. Customize watermark text, color, opacity, font size, angle and spacing, and optionally enable page numbers.
+3. Check the preview and click Export watermarked PDF to download.
+
+## Downloads and limitations
+
+Overlays are rendered via Canvas as crisp transparent PNG layers so any language script works without large font downloads. Decrypt protected PDFs first.
+
+## Watermark & page number features
+
+| Feature | How it renders | Benefit |
+| --- | --- | --- |
+| Tiled text watermark | 2× Canvas transparent PNG overlay | Supports CJK, Latin & symbols with zero font download |
+| Page numbers | Bottom left/center/right (1 / N or 1) | Consistent styling across all page sizes |
+| Live preview | PDF.js page 1 + instant overlay | Inspect opacity, angle and spacing before export |
+
+## Frequently asked questions
+
+### Why is the watermark text not selectable?
+
+Rendering watermarks as crisp transparent PNG layers lets any language script work locally without huge font files and makes casual removal harder.
+
+### What opacity works best for IDs or contracts?
+
+Between 18% and 30% keeps the watermark clearly readable while preserving text, stamps and signatures underneath.
+
+### Can I add page numbers without a watermark?
+
+Yes. Clear the watermark text box, enable Add page numbers and export.
+
+# PDF Page Organizer
+
+> Rotate, reorder, duplicate or remove PDF pages visually in your browser and export a clean new PDF.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/pdf/pdf-organizer/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Choose a PDF up to 100 MB and 50 pages to render page thumbnails.
+2. Use per-page controls to rotate, move, duplicate or mark pages for deletion, or use the top toolbar for batch actions.
+3. Click Export organized PDF and download the updated document.
+
+## Downloads and limitations
+
+Thumbnail preview supports up to 50 pages. Pages marked as deleted are omitted from the export. Decrypt password-protected PDFs before use.
+
+## Page organizer actions
+
+| Action | Scope | Result |
+| --- | --- | --- |
+| Rotate ↺ / ↻ | Single page (adds to existing rotation) | Preserves vector text & resolution |
+| Move ← / → | Shifts page position in output order | Saved in the exact order shown |
+| Duplicate (+) | Inserts a copy after the current page | Handy for repeating forms or dividers |
+| Delete / Restore | Toggles inclusion in exported PDF | Deleted pages are excluded on export |
+
+## Frequently asked questions
+
+### Does rotating or reordering reduce PDF quality?
+
+No. Original page objects are copied directly with pdf-lib and rotation metadata is updated without rasterizing text.
+
+### What if I delete a page by mistake?
+
+Deletion is non-destructive until export. Click Restore on the card or Reset in the top toolbar at any time.
+
+### How do I organize a PDF with more than 50 pages?
+
+Split it into smaller chunks first with Merge & Split PDF, then organize each section.
+
+# Sign & Stamp PDF
+
+> Draw a signature, upload a stamp or generate a text seal and place it on any PDF page locally with zero uploads.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/pdf/pdf-sign/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Upload a PDF up to 100 MB.
+2. Draw on the pad, upload a PNG stamp or create a text stamp, click the preview to place it and click Pin to page.
+3. Click Export signed PDF to download.
+
+## Downloads and limitations
+
+Visual PNG signature overlay only (no CA cryptographic certificate). Decrypt protected PDFs first.
+
+## Stamp Options
+
+| Method | Best for | Note |
+| --- | --- | --- |
+| Draw pad / Text stamp | Quick signatures & dates | PNG overlay |
+| Upload PNG | Transparent company seals | Drag/click placement |
+
+## Frequently asked questions
+
+### How do I sign a PDF online for free without uploading it?
+
+Load your PDF (up to 100 MB), draw a handwritten signature, upload a transparent stamp, or generate a text seal, click the page to position it, and export your signed PDF locally.
+
+### Is this a cryptographic CA digital certificate signature?
+
+No. Signatures and stamps are embedded as transparent PNG visual overlays on the PDF page, ideal for everyday forms and approvals without needing a CA certificate.
+
+### Can I sign encrypted or password-protected PDFs?
+
+Password-protected PDFs must be unlocked first before adding signatures or exporting.
+
+# PDF Compressor
+
+> Shrink PDF file sizes locally with lossless structure cleanup or DPI/JPEG raster compression for heavy scans.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/pdf/pdf-compress/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Choose a PDF up to 100 MB.
+2. Select raster compression (DPI & JPEG quality) or lossless structure cleanup.
+3. Click Compress, inspect savings and download.
+
+## Downloads and limitations
+
+Raster mode converts pages into JPEG images for strong savings, making text non-selectable.
+
+## Compression Modes
+
+| Mode | Savings | Selectable text |
+| --- | --- | --- |
+| Raster (DPI/JPEG) | High for scans | No (images) |
+| Lossless cleanup | Moderate | Yes |
+
+## Frequently asked questions
+
+### How can I reduce PDF file size the most?
+
+Switch to Rasterize / Strong Compression and lower the DPI (e.g., 120–150 DPI) and JPEG quality. For text-heavy digital PDFs where selectable text matters, use Lossless Structure Cleanup.
+
+### Are my PDF files uploaded to any server?
+
+No. Both lossless optimization and scan resampling run 100% locally in your browser with zero file uploads.
+
+### What is the maximum PDF file size supported?
+
+You can compress PDFs up to 100 MB locally. Encrypted or password-protected PDFs must be unlocked before compressing.
+
+# PDF Text Extractor
+
+> Extract selectable text from digital PDFs instantly with zero AI models, count words/characters and download TXT.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/pdf/pdf-extract-text/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Select a digital PDF (up to 100 MB, 200 pages).
+2. Toggle optional page separators and review character/word counts.
+3. Copy all text or download as .txt.
+
+## Downloads and limitations
+
+Works on text-based PDFs only. Use PDF to Markdown for scanned image PDFs.
+
+## Extractor vs OCR
+
+| Tool | Speed | Scanned PDFs |
+| --- | --- | --- |
+| PDF Text Extractor | Instant, zero model | No |
+| PDF to Markdown | Downloads AI model | Yes (OCR) |
+
+## Frequently asked questions
+
+### Why is output empty?
+
+Scanned image PDFs have no text layer; use PDF to Markdown instead.
+
+### Max pages?
+
+Up to 200 digital PDF pages.
+
+### Counts words/chars?
+
+Yes, shows pages, chars, CJK chars and words.
+
+# PDF Annotator, Form Filler & Redactor
+
+> Add text, highlights, freehand drawings, checkmarks, and blackout/whiteout redactions to PDFs locally with optional rasterized permanent redaction and zero uploads.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/pdf/pdf-editor/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Drop or select a PDF up to 100 MB and use the page controls to navigate to the page you want to edit.
+2. Choose Text, Highlight, Blackout, Whiteout, Freehand Pen, Checkmark (✓), or Cross (✕) and click or drag on the page canvas; undo or clear per page anytime.
+3. Enable Flatten redacted pages to images if you need underlying text permanently removed, then click Export edited PDF.
+
+## Downloads and limitations
+
+Loads pdfjs-dist and pdf-lib on demand from jsDelivr; PDFs never leave your device. Standard export overlays transparent PNG annotations to keep original text selectable; flattening rasterizes redacted pages for irreversible privacy. Decrypt password-protected PDFs first.
+
+## Standard overlay vs. permanent raster redaction
+
+| Export option | How pages are written | Recommended for |
+| --- | --- | --- |
+| Standard export (default) | Overlays high-DPI transparent PNG annotations; keeps original vector text selectable | Filling forms, adding notes, highlighting, and review checkmarks |
+| Flatten redacted pages | Bakes blackout marks and page pixels into a new image layer, destroying underlying text | Permanently hiding SSNs, phone numbers, bank accounts, or prices |
+| Per-page undo & clear | Tracks annotations independently per page for quick adjustments | Iterating cleanly on text placement before saving |
+
+## Frequently asked questions
+
+### Why is drawing a black box alone not enough for real PDF redaction?
+
+A plain black overlay leaves the original PDF text underneath, so anyone can still highlight, copy, or search the hidden words. Enabling Flatten redacted pages rasterizes any page with blackout boxes so the underlying text is permanently removed.
+
+### Are my PDF files uploaded anywhere?
+
+Never. Both pdfjs-dist rendering and pdf-lib export run strictly inside your browser memory; only the open-source libraries load on demand from jsDelivr.
+
+### Can I reflow or edit existing PDF paragraphs?
+
+This tool focuses on fast form filling, annotations, and redaction: you can cover old text with Whiteout and type new text on top, rather than reflowing original PDF paragraphs. Decrypt password-protected PDFs first.
+
+---
+
+# Category: Audio tools
+
+Transcribe recordings, synthesize Chinese or English speech, convert and trim audio formats, and record voice right in your browser.
+
+# Audio to Text
+
+> Transcribe English or Chinese recordings, review timestamped segments and export text or subtitles.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/audio/audio-to-text/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Choose or drop a recording up to 100 MB and 30 minutes long.
+2. Select the recording language and Whisper model, then start transcription.
+3. Select a timestamp to listen, edit the transcript and export TXT or SRT.
+
+## Downloads and limitations
+
+Whisper base is about 80 MB and Whisper small is about 252 MB. Noise, dialects and silence can cause errors. The tool does not identify individual speakers.
+
+## Whisper models and export formats
+
+| Option | Size / format details | Best for |
+| --- | --- | --- |
+| Standard · Whisper base | Model ~80 MB; faster download and transcription | Clear single-speaker notes, podcasts, and clean recordings |
+| Higher accuracy · Whisper small | Model ~252 MB; better accuracy for accents and mixed speech | Fast speech, technical vocabulary, or mild background noise |
+| Plain text (TXT) | Clean paragraph transcript after your edits | Meeting notes, articles, and interview summaries |
+| Subtitles (SRT) | Timestamped SubRip subtitle blocks | Importing directly into Premiere, DaVinci Resolve, CapCut, or YouTube |
+
+## Frequently asked questions
+
+### Why do MP3 or M4A files download an extra decoder compared to WAV?
+
+16 kHz mono PCM WAV files are read directly by the ~23 MB speech runtime. Other formats like MP3, M4A, or OGG load an additional ~32 MB decoder on demand, which your browser caches afterward.
+
+### Does Audio to Text label different speakers?
+
+No. Speaker diarization is not supported, and overlapping voices or heavy noise can cause mistakes. Click any timestamp to replay that segment and edit the text inline.
+
+### What are the file size and duration limits?
+
+Each recording can be up to 100 MB and 30 minutes long in WAV, MP3, M4A, or OGG format. Split longer meetings into shorter clips before transcribing.
+
+# Audio Converter & Trimmer
+
+> Convert MP3, M4A, WAV, OGG or FLAC locally with waveform preview, start/end trimming and volume gain.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/audio/audio-converter/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Drop or select an audio file up to 100 MB.
+2. Choose output format, optional trim start/end times and gain.
+3. Click Start conversion, preview the audio and download.
+
+## Downloads and limitations
+
+First use downloads about 32 MB of FFmpeg software (cached and shared across audio/video tools).
+
+## Format comparison
+
+| Format | Profile | Best for |
+| --- | --- | --- |
+| MP3 | 192 kbps lossy | Universal playback |
+| M4A | AAC 192 kbps | Compact modern audio |
+| WAV 16k | 16 kHz mono PCM | Audio to Text transcription |
+
+## Frequently asked questions
+
+### Why is WAV larger than MP3?
+
+WAV stores uncompressed PCM audio whereas MP3 is compressed.
+
+### Can I trim silence?
+
+Enter start and end seconds to export only the selected clip.
+
+### Are recordings uploaded?
+
+No—FFmpeg runs locally in your browser.
+
+# Local Voice Recorder
+
+> Record microphone audio right in your browser with pause/resume and export lossless WAV or WebM without uploading.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/audio/voice-recorder/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Click Start recording and grant microphone permission.
+2. Pause or resume anytime, then click Stop & save.
+3. Preview recordings in the list and export WAV or raw WebM.
+
+## Downloads and limitations
+
+Zero external downloads required. Requires microphone support and HTTPS or localhost. Download takes before closing the page.
+
+## Export formats
+
+| Format | Encoding | Benefit |
+| --- | --- | --- |
+| WAV | 16-bit PCM | Lossless & ready for transcription |
+| WebM/OGG | Native MediaRecorder | Compact & instant |
+
+## Frequently asked questions
+
+### Where are recordings stored?
+
+Only in browser memory until you download them.
+
+### Microphone not working?
+
+Ensure HTTPS and grant microphone permission.
+
+### Can I transcribe afterward?
+
+Export WAV and open Audio to Text.
+
+# Chinese Text to Speech
+
+> Generate Mandarin speech from Chinese text, listen to the result and download a WAV file.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/audio/chinese-text-to-speech/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Enter up to 1,000 characters of Chinese text or use the sample.
+2. Choose a model and, for Kokoro, a voice and speed. Select Generate speech.
+3. Listen to the result and download the WAV.
+
+## Downloads and limitations
+
+Kokoro with one voice requires about 340 MB, or choose VITS at about 114 MB. Both require the speech runtime. Check names, uncommon characters and abbreviations.
+
+## Mandarin speech models compared
+
+| Model | Download size & audio format | Controls & best use |
+| --- | --- | --- |
+| Kokoro 82M v1.1 Chinese | About 340 MB with one voice · 24 kHz mono WAV | Female or male Mandarin voice plus 0.8×, 1×, and 1.2× speed; more natural delivery |
+| VITS Chinese | About 114 MB · 16 kHz mono WAV | Smaller download and lower memory usage for slower connections or modest devices |
+
+## Frequently asked questions
+
+### How can I fix mispronounced names, heteronyms, or rare characters?
+
+Listen to the preview and try substituting a common homophone for a misread character. Adjusting commas and periods also helps refine pacing and pauses.
+
+### Why is each generation limited to 1,000 Chinese characters?
+
+Keeping inputs within 1,000 characters prevents browser tabs from running out of memory during local neural synthesis. Split longer scripts by paragraph and generate each section as WAV.
+
+### Can I download the generated Mandarin audio for offline use?
+
+Yes. After previewing the speech, download the generated mono WAV file directly from your browser without sending your text to an external TTS API.
+
+# Audio Merger & Joiner
+
+> Concatenate multiple MP3, M4A, WAV, OGG or FLAC tracks sequentially in your browser with FFmpeg WASM and volume gain.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/audio/audio-merge/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Add 2 to 20 audio files and reorder them with arrows.
+2. Select output format (MP3/M4A/WAV), bitrate and volume multiplier.
+3. Click Merge audio, preview playback and download.
+
+## Downloads and limitations
+
+Reuses the cached ~32 MB FFmpeg WASM engine. Large lossless files take longer to process.
+
+## Output Formats
+
+| Format | Quality | Size |
+| --- | --- | --- |
+| MP3 | Widely compatible lossy | Smaller |
+| WAV | Lossless PCM | Larger |
+
+## Frequently asked questions
+
+### Can I merge files with different sample rates?
+
+Yes. FFmpeg normalizes every track to 44.1 kHz stereo before joining.
+
+### How many files per merge?
+
+Up to 20 audio files per run.
+
+### Are tracks uploaded?
+
+No, all processing stays in a local Web Worker.
+
+# Mic, Camera & Speaker Test
+
+> Zero-dependency microphone volume meter, webcam preview with resolution info and PNG snapshot, plus 440 Hz speaker check.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/audio/mic-camera-test/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Click Start test and grant microphone permission to watch the live meter.
+2. Click Start camera to preview video, resolution/FPS and capture snapshots.
+3. Click Speaker test tone to verify audio output.
+
+## Downloads and limitations
+
+Zero external dependencies. Requires HTTPS/localhost and browser permissions; streams never leave your device.
+
+## Diagnostics
+
+| Device | Check | Privacy |
+| --- | --- | --- |
+| Microphone | Live RMS level meter | Local only |
+| Camera | Preview, resolution & PNG snapshot | Zero uploads |
+
+## Frequently asked questions
+
+### Permission denied error?
+
+Allow mic/camera in your browser address bar over HTTPS or localhost.
+
+### Are snapshots stored?
+
+No, they download directly to your computer.
+
+### Can I check speakers too?
+
+Yes, click Speaker test tone to play a 440 Hz sine wave.
+
+# Ambient Noise Mixer
+
+> Synthesize white, pink, and brown noise plus rain, ocean waves, and forest wind live with Web Audio, with 6 presets, mix memory, and a sleep fade-out timer.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/audio/ambient-noise/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Pick a preset (Deep Focus, Rainy Study, Ocean, Forest Wind) or click Play mix and blend all 6 channels.
+2. Optionally set a 15 / 30 / 60-minute sleep timer for a smooth 10-second fade-out.
+3. Your custom mix is saved locally; press Space anytime to play or stop.
+
+## Downloads and limitations
+
+Zero audio downloads or external dependencies. Some mobile browsers pause Web Audio when locked.
+
+## Noise Profiles
+
+| Type | Sound | Best for |
+| --- | --- | --- |
+| White / Pink | Balanced masking sound | Noisy offices |
+| Brown / Waves | Deep and calming | Deep reading & focus |
+
+## Frequently asked questions
+
+### Does it download audio loops?
+
+No. Everything is synthesized live via Web Audio.
+
+### What happens when the sleep fade-out timer ends?
+
+Volume fades smoothly to zero over the final 10 seconds before stopping playback automatically.
+
+### Does it work offline?
+
+Yes, zero external dependencies.
+
+# Online Metronome
+
+> Zero-dependency Web Audio metronome with 30–260 BPM range, tempo presets, 2/4–6/8 time signatures, Tap Tempo and Spacebar toggle.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/audio/tone-metronome/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Drag the BPM slider, type a value, pick a tempo preset or tap Tap Tempo repeatedly.
+2. Choose 2/4, 3/4, 4/4 or 6/8 time signature.
+3. Click Start metronome or press Space to practice with accented beat indicators.
+
+## Downloads and limitations
+
+Zero external dependencies; synthesized locally via Web Audio API.
+
+## Waveforms
+
+| Wave | Character | Use |
+| --- | --- | --- |
+| Sine / Triangle | Smooth & pure | Ear & stereo checks |
+| Square / Sawtooth | Harmonic-rich | Speaker response checks |
+
+## Frequently asked questions
+
+### How accurate is this online metronome?
+
+It uses the browser Web Audio API lookahead scheduler for rock-solid timing from 30 to 260 BPM with zero external audio downloads.
+
+### How do I find a song tempo with Tap Tempo?
+
+Click the Tap Tempo button repeatedly in rhythm with the music to measure the BPM automatically, then press Spacebar to start or stop.
+
+### Does it accent beat 1 across different time signatures?
+
+Yes. Beat 1 plays a higher-pitched accent click and lights up visually across 2/4, 3/4, 4/4, and 6/8 meters.
+
+# Online Tone Generator & Speaker Test
+
+> Zero-dependency Web Audio frequency generator (20–20,000 Hz) with sine/triangle/square/sawtooth waveform preview and stereo L/R balance test.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/audio/tone-generator/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Adjust the slider, enter exact Hz or click frequency presets (60 Hz–10 kHz / C4 / A4).
+2. Choose Sine, Triangle, Square or Sawtooth and keep volume at a safe level.
+3. Toggle Left, Center or Right pan and click Play tone to test speakers or headphones.
+
+## Downloads and limitations
+
+Zero external dependencies. Lower system volume before testing high frequencies or square/sawtooth waves.
+
+## Waveforms & audio test uses
+
+| Waveform | Harmonics | Best for |
+| --- | --- | --- |
+| Sine | Pure fundamental | Speaker response, hearing & A4 tuning |
+| Triangle | Soft odd harmonics | Gentle tonal comparison |
+| Square / Sawtooth | Rich high harmonics | Driver distortion & synth checks |
+
+## Frequently asked questions
+
+### Why lower volume before playing?
+
+High frequencies and square/sawtooth waves sound much louder; starting quietly protects ears and speakers.
+
+### How do I check left vs right channels?
+
+Click Left only and Right only to confirm your headphones or speakers are wired correctly.
+
+### Does it download audio clips?
+
+No, tones are generated mathematically in real time using Web Audio oscillators.
+
+# Online Guitar & Chromatic Tuner
+
+> Real-time browser microphone chromatic tuner with ±50¢ needle accuracy, A4 430–450 Hz calibration, and plucked reference tones for Guitar, Ukulele, Bass, and Violin.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/audio/guitar-tuner/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Click Start microphone tuner and allow mic access, then pluck a string near your microphone.
+2. Watch the detected note name, frequency (Hz), and ±50¢ cents needle and tune until the indicator centers in the green ±5¢ zone.
+3. Adjust A4 reference pitch (430–450 Hz) if needed, or click any string button for Guitar (Standard, Drop D, Half-step down), Ukulele, Bass, or Violin to hear a reference tone.
+
+## Downloads and limitations
+
+Zero external dependencies; microphone audio is analyzed strictly locally via Web Audio and never uploaded. Requires HTTPS or localhost; background noise or strong harmonics can affect low-string readings.
+
+## Built-in instrument tuning presets
+
+| Instrument / Tuning | Open strings (low to high) | Common use |
+| --- | --- | --- |
+| Guitar Standard | E2 – A2 – D3 – G3 – B3 – E4 | Everyday acoustic, classical, and electric guitar tuning |
+| Drop D / Half-Step Down | D2–A2–D3–G3–B3–E4 / Eb2–Ab2–Db3–Gb3–Bb3–Eb4 | Rock riffs, fingerstyle depth, or easier vocal range |
+| Ukulele Standard (GCEA) | G4 – C4 – E4 – A4 | Soprano, concert, and tenor ukulele standard tuning |
+| 4-String Bass / Violin | E1–A1–D2–G2 (Bass) / G3–D4–A4–E5 (Violin) | Band rhythm section and orchestral equal-temperament tuning |
+
+## Frequently asked questions
+
+### How does the browser tuner detect pitch, and is audio recorded?
+
+It analyzes live microphone frames locally with Web Audio using normalized autocorrelation and parabolic interpolation to compute frequency and ±50¢ cents offset. Audio is discarded immediately and never recorded or uploaded.
+
+### Why does the tuning needle jump around on low strings?
+
+Background noise or ringing adjacent strings can confuse pitch detection. Mute unused strings gently and pluck near the soundhole or neck pickup in a quiet room for steadier readings.
+
+### When should I change the A4 calibration (430–450 Hz)?
+
+Standard modern concert pitch is A4 = 440 Hz. Orchestras or classical ensembles sometimes tune to 442 Hz or 443 Hz; adjusting the A4 slider updates both mic detection and reference tones together.
+
+# English Text to Speech
+
+> Listen to English text using a voice on your device.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/audio/english-text-to-speech/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Enter a short English passage and choose a voice and speed.
+2. Select Read aloud to listen, or Stop to end playback.
+
+## Downloads and limitations
+
+Voice availability depends on your browser and operating system. Playback only; audio file export is unavailable.
+
+## How device voices work across platforms
+
+| Platform | Where voices come from | Notes |
+| --- | --- | --- |
+| macOS / iOS (Safari, Chrome) | System Spoken Content voices | High-quality US, UK, and Australian voices can be added in System Settings |
+| Windows (Edge, Chrome) | Windows Speech & browser voices | Microsoft Edge often exposes natural voices when online; system voices work offline |
+| Linux / Android | OS speech engine (e.g. Google Speech / Speech Dispatcher) | Voice variety depends on installed system TTS packs |
+
+## Frequently asked questions
+
+### Why does the voice dropdown show no English voices?
+
+This tool uses the Web Speech API built into your browser rather than downloading a heavy model. If no English voices appear, install an English text-to-speech voice in your OS settings or try another browser.
+
+### Can I download the spoken English audio as MP3 or WAV?
+
+No. Browser Web Speech synthesis supports live playback only and does not expose an audio stream for file export.
+
+### Why is the text limited to 1,000 characters?
+
+Several browsers silently pause or stop Web Speech playback on very long utterances. Keeping passages under 1,000 characters ensures reliable reading and speed control.
+
+---
+
+# Category: Video tools
+
+Browser video utilities to convert HEVC to MP4, extract audio, create GIFs, compress and trim clips, and record your screen locally.
+
+# HEVC to MP4
+
+> Convert H.265 video into a more widely playable H.264 MP4 in your browser.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/video/hevc-to-mp4/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Choose an MP4, MOV, MKV or HEVC video up to 200 MB.
+2. Select the output dimensions and start conversion.
+3. Preview the converted video and download the MP4.
+
+## Downloads and limitations
+
+The first conversion downloads about 32 MB of FFmpeg software. Only the first video and audio tracks are retained. Browser transcoding is best suited to short clips.
+
+## Output dimensions and encoding options
+
+| Setting / Detail | Output specification | Best for |
+| --- | --- | --- |
+| Keep original dimensions | Original resolution · H.264 video + AAC audio MP4 | Short clips where you want full native resolution |
+| Limit longest edge to 1,920 px | Scales 4K or oversized clips down to 1080p max | Faster browser transcoding and smaller files for messaging or web sharing |
+| FFmpeg runtime | About 32 MB one-time download (no AI model) | Cached by the browser for future conversions without uploading video |
+
+## Frequently asked questions
+
+### Why do iPhone or camera HEVC videos play with audio only on Windows?
+
+Many phones and action cameras record in HEVC (H.265) to save storage, which older players, Windows setups without the HEVC extension, and some editors cannot decode. Converting to H.264 / AAC MP4 restores universal playback.
+
+### Why is browser video conversion slower than a desktop app?
+
+Transcoding runs locally on your CPU via FFmpeg WebAssembly so your video never leaves your device. It works best for short clips up to 200 MB—pick the 1,920 px option to speed up 4K clips significantly.
+
+### Are multiple audio tracks or embedded subtitles preserved?
+
+No. To maximize playback compatibility, only the first video track and first audio track are copied into the output MP4.
+
+# Video to Audio
+
+> Extract MP3, M4A or WAV audio tracks from video files locally, including 16 kHz mono WAV ready for transcription.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/video/video-to-audio/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Drop or choose an MP4, MOV, MKV, WebM or HEVC video up to 200 MB.
+2. Select your output format (MP3, M4A, stereo WAV or 16 kHz mono WAV).
+3. Select Extract audio, preview the result and download it, or open Audio to Text next.
+
+## Downloads and limitations
+
+The first run downloads about 32 MB of FFmpeg software (shared with HEVC to MP4). Only the first audio track is extracted; videos without an audio stream cannot be exported.
+
+## Output audio formats compared
+
+| Format | Codec & specs | Best for |
+| --- | --- | --- |
+| MP3 | libmp3lame · 192 kbps stereo | Universal playback, sharing and podcasts |
+| M4A | AAC · 192 kbps (faststart) | Compact crisp audio compatible with Apple devices and web |
+| WAV (standard) | PCM 16-bit · 44.1 kHz stereo lossless | Video editing timelines and archival |
+| WAV (16 kHz mono) | PCM 16-bit · 16 kHz mono | Direct input to Audio to Text without downloading an extra decoder |
+
+## Frequently asked questions
+
+### Why is extracting audio much faster than HEVC to MP4?
+
+Audio extraction uses -vn to skip video re-encoding entirely, processing only the first audio track.
+
+### How do I transcribe speech from a video file?
+
+Choose WAV · 16 kHz mono, download the extracted audio, then open Audio to Text via the result link—this skips downloading the extra 32 MB audio decoder.
+
+### What happens if a video has no audio track?
+
+The tool inspects FFmpeg output and reports that no audio track is available instead of producing an empty file.
+
+# Video to GIF
+
+> Turn short video clips into sharp, compact animated GIFs locally using two-stage FFmpeg palette optimization.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/video/video-to-gif/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Drop or choose a video up to 200 MB and preview it in the player.
+2. Set start time and duration (or grab them from the player), plus FPS and width.
+3. Click Generate GIF, preview the animation and download.
+
+## Downloads and limitations
+
+First run downloads about 32 MB of FFmpeg software (cached and shared). Clips of 3–15 seconds give the best size and speed.
+
+## Recommended GIF settings
+
+| Setting | Sweet spot | Effect |
+| --- | --- | --- |
+| Duration | 3–15 s | Controls file size |
+| FPS | 10–15 fps | Smoothness vs size |
+| Width | 480–640 px | Great for docs & chat |
+
+## Frequently asked questions
+
+### How do I make a high-quality GIF from an MP4 video?
+
+Select your video (up to 200 MB), set the start time and clip duration, pick FPS and output width, and click Generate GIF. Two-pass FFmpeg palette generation keeps colors sharp and file sizes small.
+
+### How long should a Video to GIF clip be?
+
+Short 3–15 second clips work best for crisp quality, compact file size, and fast local browser encoding.
+
+### Are my videos uploaded to a server?
+
+No. Conversion runs locally in your browser via FFmpeg WASM (about 32 MB cached on first use).
+
+# Video Compressor & Trimmer
+
+> Trim short videos and compress them to H.264 MP4 locally by max width, CRF quality preset and optional mute.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/video/video-compressor/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Select a video file up to 200 MB.
+2. Pick max width, quality preset, optional trim times and mute option.
+3. Click Compress, check size savings and download the MP4.
+
+## Downloads and limitations
+
+Single-threaded browser transcoding is best for short clips. First run downloads about 32 MB of FFmpeg software (shared cache).
+
+## Quality presets
+
+| Preset | CRF | Trade-off |
+| --- | --- | --- |
+| High | 23 | Near-original detail |
+| Balanced | 28 | Strong size savings |
+| Smallest | 32 | Best for messaging apps |
+
+## Frequently asked questions
+
+### How do I compress a video under 20 MB for WhatsApp or Discord?
+
+Lower the max width (e.g., 720p or 480p), choose a higher CRF compression level, trim unused footage, or mute audio if not needed, then export H.264 MP4.
+
+### Why is browser video compression slower than desktop software?
+
+Single-threaded WebAssembly FFmpeg runs inside browser memory for privacy without uploading files, so it works best on short clips.
+
+### What output format does the video compressor produce?
+
+All compressed videos export as widely compatible H.264 MP4 files that play smoothly on phones, browsers, and messaging apps.
+
+# Local Screen Recorder
+
+> Record your screen, window or browser tab locally with optional audio and save watermark-free WebM or convert to MP4.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/video/screen-recorder/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Choose whether to capture system/tab audio and microphone, then click Start recording.
+2. Pause or resume anytime and click Stop recording when finished.
+3. Preview and download WebM, or click Convert to MP4 on demand.
+
+## Downloads and limitations
+
+Supported on desktop modern browsers. WebM recording needs zero downloads; MP4 conversion loads about 32 MB of FFmpeg on demand.
+
+## Recording options
+
+| Output | Speed | Use case |
+| --- | --- | --- |
+| WebM | Instant, zero download | Desktop browsers |
+| MP4 | FFmpeg on demand | Chat & video editors |
+
+## Frequently asked questions
+
+### Why is it desktop-only?
+
+Mobile browsers do not expose getDisplayMedia screen capture.
+
+### Can I record tab audio and mic?
+
+Check both boxes and enable tab audio in the share dialog.
+
+### Any watermarks or uploads?
+
+None—recording stays completely local.
+
+# Subtitle Converter & Shifter
+
+> Convert SRT, WebVTT and plain TXT locally, shift timestamps to fix sync and merge bilingual subtitle tracks.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/video/subtitle-converter/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Open a subtitle file or paste SRT/VTT text.
+2. Choose output format, optional offset in seconds and optional second track.
+3. Click Convert, then copy or download.
+
+## Downloads and limitations
+
+Zero external downloads. Negative shifted timestamps clamp to 00:00:00.
+
+## Formats
+
+| Format | Timestamps | Use |
+| --- | --- | --- |
+| SRT / WebVTT | Yes | Video players & web |
+| Plain TXT | Stripped | Reading & notes |
+
+## Frequently asked questions
+
+### Negative shifted times?
+
+Clamped automatically to 00:00:00.
+
+### Bilingual merge?
+
+Yes, paste a second track to combine cues.
+
+### Zero dependencies?
+
+Yes, instant client-side processing.
+
+# Video Rotate, Flip & Speed
+
+> Rotate sideways videos (90°/180°/270°), mirror/flip horizontally or vertically and adjust speed (0.5×–2×) locally.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/video/video-transform/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Select a video up to 200 MB.
+2. Pick rotation, flip and playback speed.
+3. Click Process, preview and download MP4.
+
+## Downloads and limitations
+
+Reuses the cached ~32 MB FFmpeg engine. Single-threaded encoding works best for short clips.
+
+## Actions
+
+| Transform | Options | Output |
+| --- | --- | --- |
+| Rotate / Flip | 90/180/270°, H/V mirror | H.264 MP4 |
+| Speed | 0.5× to 2× (audio synced) | H.264 MP4 |
+
+## Frequently asked questions
+
+### First run slower?
+
+Reuses the cached ~32 MB FFmpeg WASM engine.
+
+### Audio pitch?
+
+Adjusted with chained atempo filters.
+
+### Max video size?
+
+Up to 200 MB.
+
+# Video Frame & Storyboard Capture
+
+> Capture crisp full-resolution cover frames from local videos or build multi-frame contact sheets with zero FFmpeg.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/video/video-frame-capture/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Select a local video and seek (±0.1s fine steps).
+2. Click Capture current frame or generate a storyboard sheet.
+3. Download images individually or as a ZIP.
+
+## Downloads and limitations
+
+No FFmpeg required; relies on browser video decoding. ZIP download loads fflate on demand.
+
+## Modes
+
+| Mode | Resolution | Output |
+| --- | --- | --- |
+| Single frame | Original full res | PNG |
+| Storyboard | Multi-frame grid | PNG / ZIP |
+
+## Frequently asked questions
+
+### Does it need FFmpeg?
+
+No, uses native browser video decoding.
+
+### Fine seeking?
+
+Use ±0.1s buttons to land on the exact frame.
+
+### ZIP download?
+
+Loads fflate on demand.
+
+---
+
+# Category: Developer tools
+
+Zero-upload developer suite: JSON formatter, text diff, regex tester, YAML/CSV converter, Base64/JWT/SHA, Cron, Markdown and UUID tools.
+
+# URL Encoder & Query Parser
+
+> Zero-dependency live URL percent-encoding/decoding with an automatic Query string key-value parameter table.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/url-encoder/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Choose Encode or Decode and paste any URL or query string (or load the sample).
+2. Inspect the live output alongside the parsed Query parameter table below.
+3. Use Swap to round-trip or Copy to grab the result.
+
+## Downloads and limitations
+
+Zero external downloads; runs entirely locally in your browser.
+
+## Common URL-encoded characters
+
+| Character | Encoded | Notes |
+| --- | --- | --- |
+| Space | %20 / + | Query strings often use + or %20 |
+| UTF-8 text | %E6%98%9F... | Each UTF-8 byte becomes %XX |
+| & / = / ? | %26 / %3D / %3F | Prevents breaking query separators |
+
+## Frequently asked questions
+
+### Does it parse query parameters automatically?
+
+Yes, any URL or query string populates the key-value table below.
+
+### Are plus signs decoded as spaces?
+
+Yes, compatible with form-encoded query strings.
+
+### Are URLs with tokens sent to a server?
+
+Never, everything runs locally in your browser.
+
+# JWT Token Decoder
+
+> Zero-dependency local JSON Web Token (JWT) inspector with color-coded segments, Header/Payload JSON and iat/nbf/exp expiry badges.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/jwt-decoder/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Paste a JWT token (or click Load sample to try immediately).
+2. Review the color-coded segments plus alg, iat, nbf, exp and expiration status badges.
+3. Inspect and copy the formatted Header and Payload JSON.
+
+## Downloads and limitations
+
+Zero external downloads. Decodes claims strictly locally without server signature verification.
+
+## JWT three-part structure
+
+| Segment | Color | Contents |
+| --- | --- | --- |
+| Header | Amber | Algorithm (alg) and token type (typ) |
+| Payload | Green | Claims like sub/role plus iat/nbf/exp |
+| Signature | Slate | Server-signed integrity digest |
+
+## Frequently asked questions
+
+### Is it safe to inspect production JWTs?
+
+Yes, decoding runs strictly in browser memory with zero network requests.
+
+### Does it verify cryptographic signatures?
+
+No, it decodes headers and claims locally without ever asking for your secret key.
+
+### Does it detect expired tokens?
+
+Yes, exp/iat/nbf timestamps convert to readable dates with an active/expired badge.
+
+# SHA Hash & File Checksum
+
+> Zero-dependency native Web Crypto generator computing SHA-256, SHA-512, SHA-384 and SHA-1 simultaneously for text or local files with checksum verification.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/hash-generator/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Type text or drop any local file to compute all 4 SHA digests simultaneously.
+2. Toggle Uppercase if needed and copy any digest in one click.
+3. Paste an expected hash at the bottom to automatically verify whether it matches.
+
+## Downloads and limitations
+
+Zero external downloads using native crypto.subtle.digest; files never leave your device.
+
+## SHA algorithms compared
+
+| Algorithm | Hex length | Best use |
+| --- | --- | --- |
+| SHA-256 | 64 chars | Standard file checksums & verification |
+| SHA-512 / SHA-384 | 128 / 96 chars | High-security integrity checks |
+| SHA-1 | 40 chars | Legacy compatibility only |
+
+## Frequently asked questions
+
+### Are files uploaded when hashing?
+
+Never. Files are hashed directly in memory via Web Crypto crypto.subtle.digest.
+
+### How do I verify an official checksum?
+
+Drop your file and paste the expected hash at the bottom; matching algorithms highlight automatically.
+
+### Can I switch to uppercase hex?
+
+Yes, toggle Uppercase at the top to update all four hashes live.
+
+# Cron Expression Parser
+
+> Zero-dependency 5-field Cron expression validator with interactive field syntax reference, common presets and next 10 scheduled run times.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/cron-parser/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Type a 5-field Cron expression or click a preset (every 5 min, weekdays 09:00, daily 02:00, etc.).
+2. Click any field card (minute/hour/day/month/weekday) to check allowed syntax.
+3. Verify the next 10 local trigger times and copy the expression.
+
+## Downloads and limitations
+
+Zero external downloads. Supports standard 5-field Cron syntax (minute hour day month weekday).
+
+## 5-field Cron syntax reference
+
+| Position | Field | Allowed values |
+| --- | --- | --- |
+| 1st–2nd | Minute / Hour | 0–59 / 0–23 with * , - / |
+| 3rd–4th | Day / Month | 1–31 / 1–12 |
+| 5th | Weekday | 0–6 (0/7 = Sun, 1–5 = Mon–Fri) |
+
+## Frequently asked questions
+
+### Which timezone are the next 10 runs in?
+
+They are calculated in your browser’s local timezone.
+
+### Are ranges and step values supported?
+
+Yes, standard *, comma lists, hyphen ranges and / steps (like */5) all work.
+
+### Does it support 6-field seconds Cron?
+
+It follows standard Unix 5-field crontab syntax.
+
+# UUID & NanoID Generator
+
+> Zero-dependency Web Crypto batch generator for UUID v4, time-ordered RFC 9562 UUID v7 and custom-length NanoID with uppercase, no-hyphen and TXT export.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/uuid-generator/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Select UUID v4, UUID v7 (RFC 9562) or NanoID (custom 8–36 length).
+2. Set batch count (1–50) and toggle Uppercase or Remove hyphens.
+3. Copy individual IDs, Copy all or download as .txt.
+
+## Downloads and limitations
+
+Zero external downloads; powered by crypto.getRandomValues locally.
+
+## UUID v4 vs UUID v7 vs NanoID
+
+| Format | Properties | Best for |
+| --- | --- | --- |
+| UUID v4 | 122 random bits (36 chars) | General distributed IDs |
+| UUID v7 (RFC 9562) | 48-bit ms timestamp + random | Database primary keys (sortable) |
+| NanoID | Compact 21-char URL-safe | Short URLs & client keys |
+
+## Frequently asked questions
+
+### Why choose UUID v7 over v4?
+
+UUID v7 is time-ordered, reducing B-tree index fragmentation in relational databases.
+
+### Are these IDs cryptographically random?
+
+Yes, generated locally via crypto.getRandomValues.
+
+### Can I strip hyphens or download a batch?
+
+Yes, toggle Remove hyphens / Uppercase or click Download .txt.
+
+# Mermaid Diagram Editor
+
+> Edit and preview Mermaid flowcharts, sequence, class, ER and Gantt diagrams locally with SVG and 2x PNG export.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/mermaid-editor/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Pick a template or type Mermaid syntax in the editor.
+2. Switch themes to inspect the live preview.
+3. Download clean SVG or 2x PNG output.
+
+## Downloads and limitations
+
+Loads Mermaid 11 from jsDelivr with strict securityLevel and safe DOMParser insertion.
+
+## Export Formats
+
+| Format | Strength | Best for |
+| --- | --- | --- |
+| SVG | Lossless vector | Docs & blogs |
+| PNG (2x) | Crisp raster | Slides & chat |
+
+## Frequently asked questions
+
+### Is rendering safe?
+
+Yes, securityLevel is set to strict and SVG nodes are imported via DOMParser.
+
+### Which diagrams are built in?
+
+Flowchart, sequence, class, ER and Gantt templates.
+
+### Are diagrams uploaded?
+
+No, everything renders locally.
+
+# SQL Formatter & Minifier
+
+> Format or minify SQL locally across Standard SQL, MySQL, PostgreSQL, SQLite, T-SQL and BigQuery dialects.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/sql-formatter/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Paste raw SQL and choose dialect, keyword case and indentation.
+2. Click Format for readable indentation or Minify for single-line output.
+3. Copy the formatted SQL.
+
+## Downloads and limitations
+
+Loads sql-formatter from jsDelivr on demand. Never connects to any database.
+
+## Modes
+
+| Mode | Output | Use case |
+| --- | --- | --- |
+| Format | Indented & cased keywords | Code review |
+| Minify | Comments removed, single line | Logs & URLs |
+
+## Frequently asked questions
+
+### Which dialects?
+
+Standard SQL, MySQL, PostgreSQL, SQLite, T-SQL and BigQuery.
+
+### Does it execute SQL?
+
+No, pure client-side formatting.
+
+### Tab indentation?
+
+Yes: 2 spaces, 4 spaces or Tab.
+
+# JSON to Code Types
+
+> Zero-dependency converter turning JSON into TypeScript interfaces, Zod schemas, JSON Schema, Go structs, Rust Serde, Python Pydantic and Java classes.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/json-to-types/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Paste valid JSON on the left and enter a root type name.
+2. Select a target language or schema format to generate typed code live.
+3. Copy the output or download the source file directly.
+
+## Downloads and limitations
+
+Zero external dependencies. Empty arrays default to unknown[] / any.
+
+## Targets
+
+| Target | Purpose | Note |
+| --- | --- | --- |
+| TypeScript / Go / Java | Static interfaces/structs | Nested types generated |
+| JSON Schema | Validation schema | Draft 2020-12 |
+
+## Frequently asked questions
+
+### JSONPath syntax?
+
+Supports $.a.b, [0], [*] and recursive $..key.
+
+### Empty arrays?
+
+Default to unknown[] / any.
+
+### Zero dependencies?
+
+Yes, fully local.
+
+# JSONPath Tester
+
+> Zero-dependency live JSONPath evaluator supporting dot paths, array indexing, wildcards [*] and deep recursive scans ($..key) in your browser.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/jsonpath-tester/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Paste JSON on the left and type a JSONPath expression above (or click a preset).
+2. Inspect matched results and item count in real time.
+3. Click Copy result to use the extracted JSON.
+
+## Downloads and limitations
+
+Zero external dependencies; supports common JSONPath syntax ($.a.b, [*], [0], $..key).
+
+## JSONPath syntax cheat sheet
+
+| Expression | Meaning | Example |
+| --- | --- | --- |
+| $.a.b | Direct property path | $.user.name |
+| $.items[*].id | Wildcard across array items | $.items[*].title |
+| $..price | Recursive deep scan for key | $..id |
+
+## Frequently asked questions
+
+### Does it evaluate live as I type?
+
+Yes, editing either JSON or the path updates matches and count automatically.
+
+### Why is the output always an array?
+
+Per JSONPath convention, all matches are returned in a JSON array.
+
+### Is my JSON sent anywhere?
+
+Never, evaluation runs 100% locally in your browser.
+
+# WCAG Contrast Checker
+
+> Zero-dependency WCAG 2.1 AA/AAA color contrast checker with live text preview and HEX/RGB/HSL/OKLCH conversion.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/color-contrast/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Pick foreground and background colors or swap them.
+2. Inspect the contrast ratio and AA/AAA pass/fail badges.
+3. Copy converted RGB, HSL or OKLCH values.
+
+## Downloads and limitations
+
+Zero external dependencies, using the WCAG 2.1 relative luminance formula.
+
+## WCAG 2.1 Thresholds
+
+| Level | Normal (≥) | Large (≥) |
+| --- | --- | --- |
+| AA | 4.5 : 1 | 3.0 : 1 |
+| AAA | 7.0 : 1 | 4.5 : 1 |
+
+## Frequently asked questions
+
+### What is large text?
+
+≥ 24px regular or ≥ 18.66px bold text.
+
+### OKLCH output?
+
+Yes, alongside RGB and HSL.
+
+### Offline?
+
+Yes, zero dependencies.
+
+# IPv4 CIDR Subnet Calculator
+
+> Zero-dependency IPv4 subnet calculator computing network, broadcast, netmask, wildcard, usable host range and binary mask.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/net-chmod-calc/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Enter an IPv4 CIDR like 192.168.10.42/24 or pick a preset (/24, /8, /20, /28, /30).
+2. Inspect network, broadcast, netmask, wildcard, usable IP range and binary mask.
+3. Click any output card to copy it immediately.
+
+## Downloads and limitations
+
+Zero external dependencies. Supports IPv4 /0 through /32 (with RFC rules for /31 and /32).
+
+## Common chmod Modes
+
+| Octal | Symbolic | Typical use |
+| --- | --- | --- |
+| 755 | rwxr-xr-x | Directories & scripts |
+| 644 | rw-r--r-- | Static files & configs |
+
+## Frequently asked questions
+
+### How do I calculate an IPv4 CIDR subnet mask and host range?
+
+Enter any CIDR notation such as 192.168.10.42/24 or pick a preset (/24, /20, /28, /30) to view network address, broadcast, netmask, wildcard mask, usable IPs, and binary mask.
+
+### How are /31 and /32 subnets handled?
+
+Point-to-point /31 subnets follow RFC 3021 (2 usable addresses) and /32 represents a single host route (1 usable address).
+
+### Can I copy individual subnet results quickly?
+
+Yes. Click any output card to copy the IP, netmask, or binary mask straight to your clipboard—100% locally with zero dependencies.
+
+# Linux chmod Calculator
+
+> Zero-dependency interactive Linux permission calculator converting rwx checkboxes, octal numbers (e.g. 755) and symbolic strings with command copy.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/chmod-calculator/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Toggle Owner / Group / Other R/W/X checkboxes or type an octal value like 755, 644 or 600.
+2. Or click one of the common permission presets.
+3. Click the symbolic string or Copy command to paste into your terminal.
+
+## Downloads and limitations
+
+Zero external dependencies; covers standard 3-digit Unix permissions (000–777).
+
+## Common Linux chmod presets
+
+| Octal | Symbolic | Typical use |
+| --- | --- | --- |
+| 755 | rwxr-xr-x | Directories & executable scripts |
+| 644 | rw-r--r-- | Regular config & web files |
+| 600 / 400 | rw------- / r-------- | SSH private keys & secrets |
+
+## Frequently asked questions
+
+### What is the difference between 755 and 644?
+
+755 includes execute permission (needed for directories and scripts), while 644 is for regular non-executable files.
+
+### Why do SSH keys need 600 or 400?
+
+OpenSSH rejects private keys readable by group or others.
+
+### Can I type an octal number to update checkboxes?
+
+Yes, checkboxes, symbolic notation and the chmod command stay in two-way sync.
+
+# LLM Token Counter & RAG Chunker
+
+> Zero-dependency token estimator with GPT/Claude/Gemini context window bars and interactive RAG chunking preview.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/llm-token-counter/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Paste prompts, docs or code to inspect tokens, chars, words, lines and UTF-8 bytes.
+2. Compare estimated usage against popular context window sizes.
+3. Tune chunk size and overlap to preview RAG slices.
+
+## Downloads and limitations
+
+Zero external dependencies. Uses BPE-like heuristics, so exact counts may vary slightly by model tokenizer.
+
+## Context Window Reference
+
+| Model | Limit | Notes |
+| --- | --- | --- |
+| GPT-4o / o3 | 128K tokens | Heuristic estimate |
+| Claude / Gemini | 200K / 1M tokens | Live % bar |
+
+## Frequently asked questions
+
+### Is the count exact?
+
+It is a fast BPE-like heuristic (~1.15 tokens/CJK char, ~4 chars/ASCII token).
+
+### Good RAG overlap?
+
+10%–20% of chunk size prevents breaking meaning across boundaries.
+
+### Are prompts uploaded?
+
+No, everything runs locally.
+
+# Invisible Character Inspector
+
+> Zero-dependency detector and cleaner for zero-width spaces, BOM, NBSP and bidi control characters with smart-quote normalization.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/invisible-chars/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Paste text to inspect or click Load sample.
+2. Review highlighted Unicode codepoint badges and counts.
+3. Clean invisible characters or copy the normalized text.
+
+## Downloads and limitations
+
+Zero external dependencies. Everything runs in browser memory.
+
+## Common Hidden Characters
+
+| Codepoint | Name | Issue |
+| --- | --- | --- |
+| U+200B / U+FEFF | ZWSP / BOM | Breaks string equality & parsers |
+| U+00A0 / U+202E | NBSP / RLO | Layout glitches & spoofing |
+
+## Frequently asked questions
+
+### Why did copied code fail?
+
+Often caused by ZWSP (U+200B), BOM or curly quotes.
+
+### Safe for CJK and emoji?
+
+Yes, only targeted control chars are removed.
+
+### Offline?
+
+Yes, zero dependencies.
+
+# cURL to Code Converter
+
+> Zero-dependency cURL parser generating JavaScript fetch, Python requests, Go net/http and Java HttpClient snippets.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/curl-converter/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Paste a single-line or multiline cURL command.
+2. Pick a target language to convert method, headers, body and Basic Auth.
+3. Copy the generated snippet into your project.
+
+## Downloads and limitations
+
+Zero external dependencies. Covers common flags (-X, -H, -d, -u, --url).
+
+## Output Targets
+
+| Language | API | Use case |
+| --- | --- | --- |
+| JS / Python | fetch / requests | Scripts & prototyping |
+| Go / Java | net/http / HttpClient | Backend services |
+
+## Frequently asked questions
+
+### Multiline cURL supported?
+
+Yes, backslash continuations are handled.
+
+### Basic Auth (-u)?
+
+Yes, mapped to Basic headers or Python auth tuple.
+
+### Are secrets uploaded?
+
+No, parsing stays in your browser.
+
+# XML Formatter, JSON, XPath & Entities
+
+> Zero-dependency XML formatter/minifier, XML to JSON converter, browser-native XPath evaluator and HTML entity codec.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/xml-tools/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Paste XML or HTML markup into the input box.
+2. Click Format, Minify, To JSON, Entity Encode/Decode or Run XPath.
+3. Copy the output.
+
+## Downloads and limitations
+
+Zero external dependencies using native DOMParser and XPath evaluator.
+
+## Capabilities
+
+| Feature | Engine | Note |
+| --- | --- | --- |
+| Format / Minify | Pure JS tokenizer | Instant, zero deps |
+| JSON / XPath | DOMParser / evaluate | Strict well-formed check |
+
+## Frequently asked questions
+
+### Why XPath error?
+
+Ensure XML is well-formed and use standard XPath like //item/name.
+
+### Attributes kept in JSON?
+
+Yes, under @attributes.
+
+### Offline?
+
+Yes, zero dependencies.
+
+# CSS Gradient, Shadow & Glass Generator
+
+> Zero-dependency visual generator for linear/radial gradients, box-shadow and glassmorphism backdrop-filter CSS.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/css-generator/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Switch between Gradient, Shadow and Glassmorphism modes.
+2. Adjust sliders and color pickers with live preview.
+3. Click Copy CSS to use in your stylesheet.
+
+## Downloads and limitations
+
+Zero external dependencies.
+
+## Modes
+
+| Mode | CSS property | Support |
+| --- | --- | --- |
+| Gradient / Shadow | background / box-shadow | All modern browsers |
+| Glassmorphism | backdrop-filter | Keep alpha fallback |
+
+## Frequently asked questions
+
+### Why is blur subtle?
+
+Glassmorphism needs a colorful backdrop behind it.
+
+### Ready to paste?
+
+Yes, Copy CSS outputs clean standard declarations.
+
+### Offline?
+
+Yes, zero dependencies.
+
+# .gitignore Generator
+
+> Zero-dependency builder combining 22 curated language, framework, IDE and OS templates with automatic rule deduplication.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/gitignore-generator/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Filter and toggle stacks such as Node, Python, Go, Astro, VS Code or macOS.
+2. Add any custom ignore patterns below.
+3. Copy or download the ready-to-use .gitignore file.
+
+## Downloads and limitations
+
+Zero external dependencies. Runs entirely in browser memory.
+
+## Template Groups
+
+| Group | Examples | Behavior |
+| --- | --- | --- |
+| Languages / Frameworks | Node, Python, Go, Astro, Django | Deduplicated |
+| IDEs / OS | VS Code, JetBrains, macOS, Windows | One-click merge |
+
+## Frequently asked questions
+
+### Are duplicate rules removed?
+
+Yes, rules like dist/ appear only once.
+
+### Offline?
+
+Yes, zero dependencies.
+
+### Custom lines?
+
+Supported with # comments appended at the bottom.
+
+# Color Picker & Palette Shade Generator
+
+> Convert HEX, RGB, HSL, OKLCH, and CMYK colors live, generate 5 color harmonies and Tailwind 50–950 shade scales with WCAG contrast badges, and copy CSS/Tailwind/JSON.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/color-palette-generator/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Pick a base color via the color picker, text input, screen eyedropper, or Random Inspiration to inspect synchronized HEX, RGB, HSL, OKLCH, and CMYK values.
+2. Explore Complementary, Analogous, Triadic, Split-Complementary, and Monochromatic harmonies and click any swatch to copy its HEX code.
+3. Inspect Tailwind 50–950 shades with black/white WCAG contrast badges, then copy :root CSS variables, Tailwind config, or JSON.
+
+## Downloads and limitations
+
+Zero external dependencies; all color math runs locally. The screen EyeDropper API is supported primarily in desktop Chromium browsers.
+
+## Color spaces, harmonies, and developer exports
+
+| Feature | What is generated | Best for |
+| --- | --- | --- |
+| 5 Color Formats | Live synchronized HEX, RGB, HSL, OKLCH, and CMYK values | Bridging web CSS, perceptual OKLCH tokens, and print reference |
+| 5 Color Harmonies | Complementary, Analogous, Triadic, Split-Complementary, Monochromatic | Picking cohesive brand accents, surfaces, and highlights |
+| Tailwind 50–950 Scale | 11-step lightness ramp with white/black WCAG contrast badges | Building accessible UI states and design tokens |
+| One-click Code Export | :root CSS variables, Tailwind config object, or JSON | Dropping generated palettes directly into your codebase |
+
+## Frequently asked questions
+
+### Why does the tool include OKLCH alongside HEX and HSL?
+
+OKLCH is a perceptually uniform modern CSS color space where equal lightness (L) looks consistently bright across different hues, making it far better for harmonious UI ramps than HSL.
+
+### What do the contrast ratios on each 50–950 shade mean?
+
+Each swatch computes WCAG 2.1 contrast ratios against pure white and pure black text so you can immediately tell which foreground text meets AA (≥4.5:1) readability.
+
+### Why is the screen eyedropper unavailable in some browsers?
+
+Screen color picking relies on the native EyeDropper API, currently supported primarily in desktop Chromium browsers (Chrome, Edge, Brave). Color inputs and pickers work everywhere.
+
+# JSON Formatter
+
+> Validate, indent or minify JSON in your browser.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/json-formatter/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Paste or type your JSON into the input field.
+2. Select Format for two-space indentation or Minify to remove extra whitespace.
+3. Copy the formatted or minified output.
+
+## Downloads and limitations
+
+Accepts standard JSON only. Input is parsed strictly as data and never executed as code.
+
+## Format vs. Minify
+
+| Action | Output style | Common use cases |
+| --- | --- | --- |
+| Format | Two-space indented, line-broken JSON with syntax validation | Inspecting API responses, debugging nested fields, writing docs |
+| Minify | Compact single-line JSON with all unnecessary whitespace stripped | Shrinking payloads, environment variables, and config blobs |
+
+## Frequently asked questions
+
+### Does it accept JSON5, single quotes, comments, or trailing commas?
+
+No. It validates strictly against standard JSON (RFC 8259): keys and strings require double quotes, and comments or trailing commas are rejected.
+
+### Does formatting send my API payloads to a server or download a model?
+
+Neither. Parsing and formatting run instantaneously using your browser's native JSON engine with zero external downloads or uploads.
+
+### Is it safe to paste untrusted JSON?
+
+Yes. Input is parsed strictly as data and never evaluated as executable JavaScript.
+
+# Text Diff Checker
+
+> Compare two blocks of text or code locally with side-by-side or unified views, inline highlights and patch export.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/text-diff/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Paste the original text on the left and modified text on the right, or load the sample.
+2. Select Compare and switch between split/unified views, ignore whitespace or ignore case.
+3. Review added, removed and unchanged line counts, and copy the Unified Diff patch if needed.
+
+## Downloads and limitations
+
+Runs entirely in browser memory with zero downloads. Very long lines switch to whole-line highlighting to stay responsive.
+
+## Views and comparison options
+
+| Option | Behavior | Common use cases |
+| --- | --- | --- |
+| Split view | Side-by-side layout with inline token highlights | Reviewing configs, prose edits and code changes on desktop |
+| Unified view | Single-column +/- diff layout | Checking diffs on mobile or scanning logs |
+| Ignore whitespace / case | Normalizes extra spaces or letter casing before matching | Filtering indentation or formatting noise |
+| Copy Unified Diff | Generates standard --- / +++ / @@ patch text | Pasting into pull requests, issues or handoff notes |
+
+## Frequently asked questions
+
+### Is my pasted text or source code uploaded anywhere?
+
+No. Diffing runs instantaneously in pure native JavaScript inside your browser tab with zero network requests.
+
+### Does it highlight word-level changes inside modified lines?
+
+Yes. Split view pairs consecutive removed and added lines and runs a token-level Myers diff to highlight exact changed words, numbers or CJK text.
+
+### Is it safe to paste HTML or script snippets?
+
+Yes. Every line is rendered via safe DOM text nodes (textContent), never innerHTML or eval.
+
+# Regex Tester
+
+> Test regular expressions locally with live match highlighting, capture group table, replacement preview and common presets.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/regex-tester/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Enter a regex pattern or choose a preset and toggle flags (g/i/m/s/u).
+2. Paste sample text to inspect highlighted matches and capture groups.
+3. Enter an optional replacement template and copy the output.
+
+## Downloads and limitations
+
+Zero external downloads. Capped at 2,000 displayed matches to keep the interface responsive.
+
+## Regex flags
+
+| Flag | Meaning | Use |
+| --- | --- | --- |
+| g | Global | All matches |
+| i | Case-insensitive | Email/tags |
+| m | Multiline | ^/$ per line |
+| s | dotAll | . matches newline |
+
+## Frequently asked questions
+
+### How do I test code-block regexes?
+
+Pick Markdown code block from the Preset menu.
+
+### Is text sent to a server?
+
+No—runs with native RegExp locally.
+
+### Why cap at 2,000 matches?
+
+Keeps the browser responsive on broad patterns.
+
+# JSON / YAML / CSV Converter
+
+> Convert between JSON, YAML and CSV locally in your browser with custom delimiters and Excel-friendly UTF-8 BOM CSV export.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/data-format-converter/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Select input and output formats, paste your data or load a sample.
+2. Adjust CSV delimiter, JSON indentation and optional UTF-8 BOM.
+3. Click Convert, then copy or download the result.
+
+## Downloads and limitations
+
+All processing stays in your browser. YAML parsing loads js-yaml on demand.
+
+## Conversion notes
+
+| Direction | Behavior | Tip |
+| --- | --- | --- |
+| JSON ↔ YAML | Preserves nested structures | Ideal for K8s/Docker |
+| JSON → CSV | Flattens object arrays | Use UTF-8 BOM for Excel |
+| CSV → JSON | RFC 4180 parser | First row sets keys |
+
+## Frequently asked questions
+
+### Why add UTF-8 BOM to CSV?
+
+Helps Excel on Windows detect UTF-8 characters properly.
+
+### Does js-yaml run safely?
+
+Yes, js-yaml 4.1.0 uses safe loading by default.
+
+### Are config files uploaded?
+
+No, everything converts locally.
+
+# Base64 Encoder & Data URI
+
+> Zero-dependency local UTF-8 Base64 and URL-Safe encoder/decoder plus drag-and-drop file to Data URI converter.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/encode-hash/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Pick Encode or Decode, toggle URL-Safe (- / _) if needed and type text for live conversion.
+2. Click Swap to feed output back into input for instant round-trip verification.
+3. Drop any local file up to 10 MB to generate a ready-to-copy Data URI.
+
+## Downloads and limitations
+
+Zero external downloads; runs entirely in browser memory. Automatically strips data:...;base64, prefixes on decode.
+
+## Module overview
+
+| Tab | Engine | Privacy |
+| --- | --- | --- |
+| Base64 | UTF-8 safe & Data URI | Local only |
+| URL | encodeURIComponent + params | Local only |
+| JWT | Claims & exp inspector | Never sends tokens |
+| SHA Hash | Web Crypto API | Supports local files |
+
+## Frequently asked questions
+
+### How do I decode or encode Base64 text online?
+
+Choose Encode or Decode, paste your UTF-8 text or Base64 string, and toggle URL-Safe (- / _) mode if needed. Decoding automatically strips data:...;base64, prefixes.
+
+### Can I convert a local image or file into a Base64 Data URI?
+
+Yes. Drop or choose any file up to 10 MB to generate a ready-to-paste Base64 Data URI locally in your browser.
+
+### Is any sensitive text or file uploaded to a server?
+
+No. Zero external dependencies—all UTF-8 Base64 encoding, decoding, and file conversion happen strictly in local browser memory.
+
+# Unix Timestamp & Date Calculator
+
+> Zero-dependency live Unix s/ms clock, multi-timezone & ISO 8601 converter plus ISO week number and workday difference calculator.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/timestamp-cron/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Inspect live Unix seconds/ms or paste any timestamp to convert across multiple timezones and ISO 8601.
+2. Pick any date/time on the right to get Unix seconds, milliseconds and ISO 8601.
+3. Switch to ISO Week & Diff to check week numbers, day-of-year and workday gaps.
+
+## Downloads and limitations
+
+Zero external downloads. Automatically detects 10-digit seconds vs 13-digit milliseconds.
+
+## Cron field ranges
+
+| Field | Range | Operators |
+| --- | --- | --- |
+| Minute | 0–59 | * / , - |
+| Hour | 0–23 | * / , - |
+| Day / Month | 1–31 / 1–12 | * / , - |
+| Weekday | 0–6 (0=Sun) | 7 maps to Sun |
+
+## Frequently asked questions
+
+### Seconds vs milliseconds?
+
+Values below 1e12 are treated as seconds automatically.
+
+### How is ISO week calculated?
+
+ISO 8601 (Monday start; W01 contains the first Thursday).
+
+### Supports 6-field Quartz Cron?
+
+No—targets standard 5-field Cron syntax.
+
+# Markdown Live Preview & Export
+
+> Edit and preview Markdown side by side with DOMPurify sanitization, HTML/.md export and clean PDF print styles.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/markdown-preview/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Type Markdown or open a local .md file to render a live sanitized preview.
+2. Check character, word, line and read-time stats below the editor.
+3. Copy HTML, download .md/.html or print to save as PDF.
+
+## Downloads and limitations
+
+HTML output is strictly sanitized with DOMPurify. marked and DOMPurify load on demand.
+
+## Export options
+
+| Option | Output | Use case |
+| --- | --- | --- |
+| HTML | DOMPurify sanitized | Web publishing |
+| .md | Raw Markdown source | Backup & notes |
+| Print / PDF | Clean print stylesheet | Shareable PDF docs |
+
+## Frequently asked questions
+
+### Is arbitrary HTML safe?
+
+Yes, DOMPurify sanitizes output before DOM insertion.
+
+### How do I save a PDF?
+
+Click Print / Save PDF and pick Save as PDF in the browser dialog.
+
+### Can I open local files?
+
+Use Open .md file to preview and print locally.
+
+# Strong Password Generator
+
+> Zero-dependency cryptographic password generator with length slider, character toggles, ambiguous-char filter and live entropy meter.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/password-uuid/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Adjust password length (8–64) and toggle uppercase, lowercase, digits, symbols and exclude ambiguous (0O1lI).
+2. Review live entropy bits and strength meter, then set batch count.
+3. Copy individual passwords or Copy all in one click.
+
+## Downloads and limitations
+
+Zero external downloads. Powered by crypto.getRandomValues with no storage or tracking.
+
+## Generator options
+
+| Type | Property | Best for |
+| --- | --- | --- |
+| Password | Web Crypto + entropy bits | Accounts & secrets |
+| UUID v4 | Random 122-bit ID | General keys |
+| UUID v7 | RFC 9562 time-ordered | Database indexes |
+| NanoID | Compact URL-safe ID | Short links |
+
+## Frequently asked questions
+
+### Why exclude ambiguous chars?
+
+Avoids confusion between 0/O and 1/l/I when typed manually.
+
+### UUID v7 vs v4?
+
+v7 embeds a millisecond timestamp prefix for better DB index locality.
+
+### Are passwords stored?
+
+Never—no network calls or storage.
+
+# Java Decompiler
+
+> Decompile Java .class, JAR and WAR files locally in your browser with CFR and Vineflower engines, package browsing, syntax highlighting and full .java ZIP export.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/development/java-decompiler/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Drop or choose one or more .class, JAR, WAR, EAR or ZIP files (up to 200 MB total), or click Try sample.
+2. Browse classes grouped by package or search by name, then select any class to inspect its Java version and highlighted source.
+3. Switch between CFR 0.152 and Vineflower 1.12 at any time, copy code, download a single .java file or export all sources as a ZIP.
+
+## Downloads and limitations
+
+Loads CFR (about 3.1–6.4 MB) or Vineflower (about 3.8–4.3 MB) plus fflate on demand from jsDelivr, cached by the browser afterward. Nested dependency JARs inside fat JARs/WARs are not unpacked automatically; obfuscated bytecode without debug info retains synthetic names.
+
+## Built-in decompiler engines compared
+
+| Engine | Strengths | Best for |
+| --- | --- | --- |
+| CFR 0.152 | Broad compatibility across Java 8 to modern bytecode with resilient control-flow recovery | Inspecting third-party JARs and legacy or mixed-version class files |
+| Vineflower 1.12 | Modern Fernflower fork with idiomatic output for records, switch expressions, generics and lambdas | Reading Java 17/21 bytecode with cleaner hand-written style output |
+
+## Frequently asked questions
+
+### Are my .class or JAR files uploaded to a server?
+
+No. Archive extraction, class header parsing and CFR/Vineflower decompilation all run locally inside a browser Web Worker.
+
+### Does it work with Spring Boot fat JARs or WAR archives?
+
+Yes. It automatically reads classes from top-level packages as well as BOOT-INF/classes and WEB-INF/classes. Nested dependency JARs are skipped to keep memory usage bounded; extract and open a nested JAR directly if needed.
+
+### Why are inner classes (Outer$Inner.class) not listed separately?
+
+When the enclosing outer class is present, the decompiler merges nested and anonymous classes into the outer class source automatically. Uploading a standalone inner .class file still lists and decompiles it directly.
+
+### What if a class fails to decompile or looks awkward?
+
+Switch the engine dropdown between CFR 0.152 and Vineflower 1.12. Because each engine reconstructs control flow and syntax sugar differently, trying the other engine often produces cleaner output.
+
+---
+
+# Category: Office & files
+
+Browser-local office utilities: ZIP/TAR archives, Excel/CSV viewer, Word to Markdown, text & Pinyin, loan/compound calculators and EPUB reader.
+
+# ZIP / TAR Archive Tool
+
+> Inspect and extract ZIP, TAR and TAR.GZ files individually or pack multiple local files into ZIP or TAR in your browser.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/archive-tool/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Open a local ZIP, TAR or TAR.GZ file to browse and download entries.
+2. Or select multiple files on the right.
+3. Click Pack as ZIP or Pack as TAR to download.
+
+## Downloads and limitations
+
+Uses fflate for ZIP/GZIP. Encrypted ZIPs and RAR/7z are not supported.
+
+## Format Support
+
+| Format | Extract | Create |
+| --- | --- | --- |
+| ZIP | Yes | Yes |
+| TAR / TAR.GZ | Yes | TAR |
+
+## Frequently asked questions
+
+### Can I unzip ZIP, TAR, and TAR.GZ files without installing software?
+
+Yes. Open any ZIP, TAR, or TAR.GZ archive in your browser to inspect its file list and extract individual files locally.
+
+### Are my archive files uploaded to a server?
+
+No. Extraction and ZIP/TAR packing run 100% inside your browser using fflate, so private files never leave your computer.
+
+### Does it support password-protected ZIP or RAR/7z files?
+
+Currently standard unencrypted ZIP, TAR, and TAR.GZ archives are supported; encrypted ZIP, RAR, and 7z are not supported yet.
+
+# Excel & CSV Viewer / Converter
+
+> Open .xlsx, .csv and .tsv files locally, switch worksheets, filter rows and export to CSV, JSON or Excel.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/spreadsheet-tool/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Open a local .xlsx, .csv or .tsv file.
+2. Switch sheets and filter rows by keyword.
+3. Export as UTF-8 BOM CSV, JSON or .xlsx.
+
+## Downloads and limitations
+
+Loads ExcelJS from jsDelivr for .xlsx files. Preview displays up to 500 rows for speed.
+
+## Export Options
+
+| Format | Benefit | Use case |
+| --- | --- | --- |
+| CSV (UTF-8 BOM) | Clean CJK in Excel | Universal |
+| JSON / XLSX | Structured or native sheet | Apps & Office |
+
+## Frequently asked questions
+
+### Multiple sheets?
+
+Yes, switch between all worksheets in .xlsx.
+
+### Why 500-row preview?
+
+Keeps scrolling fast; exports include all rows.
+
+### Private?
+
+Yes, processed strictly locally.
+
+# Word (.docx) to Markdown
+
+> Convert Word .docx documents into clean Markdown or plain text locally with a DOMPurify-sanitized live preview.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/docx-to-markdown/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Choose an unencrypted .docx file.
+2. Review Markdown on the left and sanitized HTML preview on the right.
+3. Copy Markdown or download .md / .txt.
+
+## Downloads and limitations
+
+Loads mammoth and DOMPurify from jsDelivr. Supports .docx only (not legacy .doc).
+
+## Exports
+
+| Format | Content | Use case |
+| --- | --- | --- |
+| Markdown (.md) | Headings, lists, tables, links | Blogs & wikis |
+| Plain text (.txt) | Text only | Quick copy |
+
+## Frequently asked questions
+
+### Legacy .doc files?
+
+Only .docx is supported; re-save as .docx first.
+
+### Safe preview?
+
+Yes, HTML is sanitized with DOMPurify.
+
+### Any uploads?
+
+No, converted locally.
+
+# Text Batch Utilities
+
+> Zero-dependency local line deduplication, sorting, reversing, blank-line cleanup, prefix/suffix wrapping and camel/snake/kebab case conversion.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/text-utilities/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Paste multiline text or load the sample to see character, word and line stats.
+2. Apply dedupe, sort, clean blanks, case conversions or prefix/suffix wrapping.
+3. Use Feed output back to chain multiple transforms, then copy the result.
+
+## Downloads and limitations
+
+Zero external dependencies; runs instantaneously in browser memory.
+
+## Tools Included
+
+| Group | Actions | Deps |
+| --- | --- | --- |
+| Lines & casing | Dedupe/sort/wrap/camel/snake | Zero deps |
+| Pinyin | Chinese to Pinyin | pinyin-pro on demand |
+
+## Frequently asked questions
+
+### Can I use this tool as a free online word and character counter?
+
+Yes. Pasting or typing text immediately displays live character, word, and line counts alongside one-click batch cleanup tools.
+
+### What batch text operations are included?
+
+You can deduplicate lines, sort alphabetically/numerically/by length, reverse lines, remove blank lines, add prefixes/suffixes, and convert camelCase, snake_case, and kebab-case.
+
+### Does my text stay private?
+
+Yes. Zero external dependencies—all counting and batch transformations run instantaneously in local browser memory.
+
+# Chinese to Pinyin Converter
+
+> Convert Chinese characters to Pinyin locally with tone marks, tone numbers, toneless or initials, ruby annotation preview and surname polyphone mode.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/chinese-pinyin/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Enter or paste Chinese text (or click Load sample).
+2. Choose tone style, separator and optional surname polyphone mode.
+3. Click Chinese to Pinyin to view plain output and ruby-annotated preview, then copy.
+
+## Downloads and limitations
+
+Loads pinyin-pro from jsDelivr on demand; all conversion runs locally in your browser.
+
+## Pinyin output styles compared
+
+| Style | Example (中文) | Best for |
+| --- | --- | --- |
+| Tone marks | zhōng wén | Language learning & reading guides |
+| Tone numbers | zhong1 wen2 | ASCII systems & linguistics |
+| Toneless / Initials | zhong wen / z w | Slugs, filenames & search indexing |
+
+## Frequently asked questions
+
+### Does it handle polyphones and surnames?
+
+Yes, it uses context-aware polyphone resolution plus an optional surname mode.
+
+### How does the ruby preview work?
+
+It renders native HTML <ruby> annotations directly above each Chinese character.
+
+### Is my Chinese text uploaded anywhere?
+
+No, pinyin-pro loads once from jsDelivr and converts everything locally.
+
+# Mortgage & Loan Calculator
+
+> Zero-dependency mortgage calculator comparing equal payment vs equal principal with donut & stacked bar charts and CSV schedule export.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/loan-interest/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Enter principal, annual rate, years (or pick a preset) and choose equal payment or equal principal.
+2. Review monthly payments, total interest savings banner, ratio donut and yearly bar chart.
+3. Switch between yearly summary and monthly rows, then export the full schedule as CSV.
+
+## Downloads and limitations
+
+Zero external dependencies. Estimates are for reference only.
+
+## Repayment Methods
+
+| Method | Monthly | Total interest |
+| --- | --- | --- |
+| Equal payment | Fixed each month | Higher |
+| Equal principal | Decreases monthly | Lower |
+
+## Frequently asked questions
+
+### Can I calculate both mortgage payments and auto loans?
+
+Yes. Enter your loan amount, interest rate, and term—or click the mortgage and auto loan presets—to compare equal monthly payment vs. equal principal schedules.
+
+### Can I export the full amortization schedule?
+
+Yes. Switch between yearly summaries and monthly breakdowns, and download the complete amortization table as a CSV file.
+
+### Does this loan calculator send my financial numbers anywhere?
+
+No. Calculations and charts run 100% locally in your browser with zero tracking; results are for reference and actual bank terms may vary.
+
+# Compound Interest & DCA Calculator
+
+> Zero-dependency compound savings and monthly contribution calculator with ROI KPIs, stacked growth bar chart and yearly CSV export.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/compound-interest/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Enter initial principal, monthly contribution, annual return rate and years (or pick a preset).
+2. Inspect final balance, total contributed, compound interest, ROI and the stacked growth chart.
+3. Review the yearly breakdown table and export CSV if needed.
+
+## Downloads and limitations
+
+Zero external dependencies. Uses monthly compounding for illustration only.
+
+## Key compound growth inputs
+
+| Input | Effect | Typical benchmark |
+| --- | --- | --- |
+| Initial principal | Starting compounding base | Current savings |
+| Monthly contribution | Steady capital additions | Monthly DCA budget |
+| Annual return & years | Exponential curve over time | 3% savings / 6–8% index funds |
+
+## Frequently asked questions
+
+### How often does interest compound?
+
+Interest is compounded monthly alongside each monthly contribution, with yearly summaries.
+
+### Can I export the yearly growth table?
+
+Yes, click Export compound CSV to download contributions, interest and ending balances.
+
+### Are my financial numbers saved online?
+
+Never. All calculations run strictly locally in your browser.
+
+# Unit & CSS Converter
+
+> Zero-dependency converter for length, weight, temperature, area, speed, SI/IEC data storage matrices and CSS px ↔ rem / vw.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/unit-converter/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Pick a physical or storage category, enter a value and view the full unit matrix.
+2. Switch to CSS px ↔ rem / vw to calculate rem, em and vw values.
+3. Click any result card to copy it immediately.
+
+## Downloads and limitations
+
+Zero external dependencies. Supports both SI (MB/GB) and IEC (MiB/GiB) units.
+
+## Storage Standards
+
+| Standard | Factor | Example |
+| --- | --- | --- |
+| SI decimal | 1 GB = 1000 MB | Drive labels |
+| IEC binary | 1 GiB = 1024 MiB | OS reporting |
+
+## Frequently asked questions
+
+### Large integers?
+
+Exact BigInt math, zero precision loss.
+
+### Temperature?
+
+Celsius, Fahrenheit and Kelvin.
+
+### Zero dependencies?
+
+Yes, fully local.
+
+# Number Base Converter (BigInt)
+
+> Zero-dependency BigInt integer converter across bases 2–36 with live synchronized BIN, OCT, DEC, HEX, BASE32 and BASE36 copy cards.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/base-converter/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Type an integer (or click a preset) and set source and target bases (2–36).
+2. Use Swap to reverse direction and inspect all common base conversions simultaneously.
+3. Click any result card to copy it to your clipboard.
+
+## Downloads and limitations
+
+Zero external dependencies using native BigInt for arbitrarily large integers without precision loss.
+
+## Common bases in computing
+
+| Base | Digits | Typical use |
+| --- | --- | --- |
+| BIN (2) / OCT (8) | 0–1 / 0–7 | Bitmasks & Unix permissions |
+| DEC (10) / HEX (16) | 0–9 / 0–9A–F | Everyday numbers, hex colors & memory |
+| BASE32 / BASE36 | 0–9A–Z | Compact IDs & short URLs |
+
+## Frequently asked questions
+
+### Does it handle integers larger than 53 bits?
+
+Yes, it uses native JavaScript BigInt for exact arbitrary-precision integer conversion.
+
+### Are negative integers supported?
+
+Yes, leading minus signs are preserved across bases.
+
+### How do I copy a converted value?
+
+Click the main output box or any BIN/OCT/DEC/HEX/BASE32/BASE36 card to copy immediately.
+
+# Keyboard & Mouse Tester
+
+> Zero-dependency visual QWERTY keyboard key/code tester plus SVG mouse button, side-button, scroll wheel, double-click and polling rate (Hz) check.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/hardware-test/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Press any key in Keyboard Test to highlight keycaps and inspect Key, Code and modifiers.
+2. Switch to Mouse Test and click left/middle/right/side buttons, double-click or scroll to measure counts and Hz.
+3. Click Reset log anytime to start a fresh check.
+
+## Downloads and limitations
+
+Zero external dependencies. OS-reserved shortcuts may still be intercepted by the browser.
+
+## Test Suites
+
+| Device | Check | Deps |
+| --- | --- | --- |
+| Keyboard/Mouse | key/code, wheel & double-click | Zero |
+| Display | Fullscreen solid color cycle | Zero |
+
+## Frequently asked questions
+
+### Why are some shortcuts ignored?
+
+OS/browser shortcuts like Ctrl+W or F5 are reserved.
+
+### How to exit dead pixel mode?
+
+Press Esc at any time.
+
+### Any installs needed?
+
+No, 100% browser local.
+
+# Dead Pixel & Screen Test
+
+> Zero-dependency fullscreen display tester with 9 solid colors plus gradient banding, alignment grid and checkerboard patterns.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/dead-pixel-test/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Click Enter fullscreen test or click any color/pattern swatch directly.
+2. Click anywhere or press Space / Left / Right arrows to cycle through all 12 test screens.
+3. Press H to toggle the hint bar and Esc to exit fullscreen.
+
+## Downloads and limitations
+
+Zero external dependencies. Clean your screen and raise brightness for clearer defect inspection.
+
+## Display test patterns explained
+
+| Pattern | What it checks | What to look for |
+| --- | --- | --- |
+| Red / Green / Blue | Stuck sub-pixels | Tiny contrasting or dark dots |
+| Black / White / Gray | Bright/dark pixels & backlight bleed | Glow along edges on black, tint on white |
+| Gradient / Grid / Checker | Color banding & sharpness | Smooth transitions and crisp geometry |
+
+## Frequently asked questions
+
+### How do I switch colors in fullscreen?
+
+Click anywhere on screen or press Space / Left / Right arrow keys to cycle all 12 patterns.
+
+### Can I hide the bottom hint pill?
+
+Press H to toggle the hint HUD and Esc to exit fullscreen anytime.
+
+### Does it require any browser extension?
+
+No, it uses the built-in browser fullscreen API with zero external scripts.
+
+# Invoice & Quote Generator
+
+> Zero-dependency invoice, receipt and quote builder with tax/discount totals, JSON draft save/load and clean print-to-PDF layout.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/invoice-generator/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Enter invoice title, number, date, currency and party details.
+2. Add line items, tax rate and discount with instant totals.
+3. Print / Save as PDF or export a JSON draft for later edits.
+
+## Downloads and limitations
+
+Zero external dependencies. All financial data stays strictly in your browser.
+
+## Export Options
+
+| Action | Best for | Note |
+| --- | --- | --- |
+| Print / PDF | Sending to clients | Hides UI controls |
+| JSON draft | Editing later | Local file only |
+
+## Frequently asked questions
+
+### Is data uploaded?
+
+No, everything stays in your browser.
+
+### Hide URL header on PDF?
+
+Uncheck Headers and footers in the print dialog.
+
+### Multiple currencies?
+
+USD, CNY/JPY, EUR, GBP and BRL.
+
+# CSV to Chart Maker
+
+> Turn CSV/TSV tables into interactive bar, line, pie, doughnut, scatter and radar charts locally with 2x PNG export.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/chart-maker/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Paste CSV/TSV data with headers (first column = category).
+2. Pick a chart type and title, then click Generate chart.
+3. Download the crisp 2x PNG image.
+
+## Downloads and limitations
+
+Loads ECharts 5 from jsDelivr on demand.
+
+## Chart Types
+
+| Type | Best for | Export |
+| --- | --- | --- |
+| Bar / Line / Scatter | Comparisons & trends | 2x PNG |
+| Pie / Doughnut / Radar | Shares & multi-axis | 2x PNG |
+
+## Frequently asked questions
+
+### Multiple data series?
+
+Yes, every column after the first is a series.
+
+### Paste from Excel?
+
+Yes, TSV tabs are auto-detected.
+
+### Private?
+
+Yes, ECharts renders strictly locally.
+
+# Markdown Table Visual Editor
+
+> Zero-dependency grid editor for Markdown, HTML, CSV and LaTeX tables with per-column alignment and import/export.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/markdown-table-editor/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Edit cells directly, add/remove rows or columns and set alignments.
+2. Optionally paste Markdown/CSV/TSV below and click Import table.
+3. Pick output format and click Copy output.
+
+## Downloads and limitations
+
+Zero external dependencies.
+
+## Outputs
+
+| Format | Use case | Note |
+| --- | --- | --- |
+| Markdown / LaTeX | Docs & papers | Per-column alignment |
+| HTML / CSV | Web & spreadsheets | Escaped safely |
+
+## Frequently asked questions
+
+### Import existing tables?
+
+Yes, paste Markdown, CSV or TSV.
+
+### Align numeric columns?
+
+Use the left/center/right header dropdowns.
+
+### Offline?
+
+Yes, zero dependencies.
+
+# Random Wheel Picker & Team Shuffler
+
+> Zero-dependency prize wheel and random team generator powered by cryptographically fair crypto.getRandomValues.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/random-picker/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Enter up to 60 items (one per line).
+2. Click Spin wheel for a fair random pick.
+3. Or set group count and click Split into groups.
+
+## Downloads and limitations
+
+Zero external dependencies using Web Crypto randomness.
+
+## Features
+
+| Mode | Randomness | Limit |
+| --- | --- | --- |
+| Prize wheel | crypto.getRandomValues | Up to 60 items |
+| Team shuffler | Fisher-Yates shuffle | 2–20 groups |
+
+## Frequently asked questions
+
+### Is this spinner wheel of names truly fair and random?
+
+Yes. Every spin and team shuffle uses the browser Web Crypto API (crypto.getRandomValues) for cryptographically unbiased random selection.
+
+### How many names or options can I add to the wheel?
+
+Add up to 60 entries (one per line) to spin the prize wheel or divide the list into balanced random teams instantly.
+
+### Are my lists saved or sent to a server?
+
+No. Everything stays in your local browser memory with zero signup and zero external dependencies.
+
+# LaTeX Formula Editor
+
+> Write and preview LaTeX math live with quick snippet buttons for fractions, roots, sums, integrals, matrices and Greek symbols; export SVG or PNG.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/latex-formula-editor/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Type LaTeX or click snippet buttons to insert at the cursor.
+2. Toggle display/inline mode, text color and transparent/white background.
+3. Copy LaTeX or export crisp SVG / PNG images.
+
+## Downloads and limitations
+
+Loads MathJax 3 (tex-svg.js) from jsDelivr on demand. Everything renders locally.
+
+## Exports
+
+| Format | Strength | Best for |
+| --- | --- | --- |
+| Vector SVG | Infinite resolution | Web & papers |
+| Crisp PNG | Transparent ready | Slides & docs |
+
+## Frequently asked questions
+
+### Best format for PowerPoint?
+
+Export PNG with Transparent background.
+
+### Which engine?
+
+MathJax 3 (tex-svg.js) loaded locally from jsDelivr.
+
+### Matrices & integrals?
+
+Yes, included in the quick snippet bar.
+
+# Expense Splitter & AA Calculator
+
+> Zero-dependency group bill splitter using exact integer-cent math and a greedy minimum-transfer solver with CSV and JSON drafts.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/expense-splitter/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Pick a currency and add/remove participants.
+2. Record each expense with payer, amount and participating members.
+3. Copy the minimum-transfer plan, export CSV or save a JSON draft.
+
+## Downloads and limitations
+
+Zero external dependencies. Remainder cents are distributed deterministically so balances always sum to zero.
+
+## Algorithm
+
+| Feature | Detail | Result |
+| --- | --- | --- |
+| Integer-cent math | Avoids float rounding drift | Balances sum to 0 |
+| Greedy settlement | Pairs largest debtor/creditor | Fewer transfers |
+
+## Frequently asked questions
+
+### Exclude someone from a bill?
+
+Uncheck them under Split between when adding the expense.
+
+### Save for later?
+
+Export a local JSON draft and import anytime.
+
+### Multiple currencies?
+
+Supports ¥, $, €, £ and R$.
+
+# Local EPUB Ebook Reader
+
+> Open DRM-free .epub ebooks locally with cover & TOC navigation, scroll/single/two-page spread modes, full-book search, bookmarks & quote highlights, 5 reading themes, progress memory, and fullscreen mode.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/epub-reader/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Drop a local DRM-free .epub file or click Sample book to try the reader right away.
+2. Open Aa Appearance to switch between Scroll, Single page, and Two-page spread, pick from 5 themes and font settings, or press F for fullscreen reading.
+3. Filter the TOC, search across the entire book, highlight text to save bookmarks/quotes (exportable as Markdown), or export chapter/full-book TXT — reading progress is saved locally.
+
+## Downloads and limitations
+
+Loads fflate and DOMPurify from jsDelivr on demand; all parsing stays on your device. Supports unencrypted DRM-free EPUB 2/3 only.
+
+## Features
+
+| Feature | Options | Note |
+| --- | --- | --- |
+| Themes | Light / Sepia / Dark | Font & line-height sliders |
+| TXT export | Chapter / Full book | Strips HTML tags |
+
+## Frequently asked questions
+
+### DRM books supported?
+
+No, only DRM-free EPUB 2/3 files.
+
+### Safe rendering?
+
+Yes, sanitized with DOMPurify and rendered locally.
+
+### Keyboard shortcuts?
+
+Use Left/Right arrows to switch chapters.
+
+# Pomodoro Focus Timer
+
+> Zero-dependency local Pomodoro timer with Focus, Short Break & Long Break cycles, live tab-title countdown, daily task checklist, focus stats, chime options, and web fullscreen.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/pomodoro-timer/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Pick Focus, Short Break, or Long Break and click Start Focus (or press Space) — the countdown also appears in the browser tab title.
+2. Add tasks in Today’s Focus List and click one to set your active goal; completed focus sessions automatically increment your daily stats.
+3. Customize durations, long-break interval, alert chime, and auto-advance, or press W for web fullscreen focus mode.
+
+## Downloads and limitations
+
+Zero external dependencies. Tasks, settings, and daily stats stay in your browser’s localStorage.
+
+## Classic Pomodoro Rhythm
+
+| Phase | Default | Purpose |
+| --- | --- | --- |
+| Focus | 25 min | Single-task deep work |
+| Short Break | 5 min | Stretch and rest eyes |
+| Long Break | 15 min (every 4) | Full mental recharge |
+
+## Frequently asked questions
+
+### Can I see the countdown from another tab?
+
+Yes, the remaining time and active phase update live in the browser tab title.
+
+### Are my tasks and daily stats saved?
+
+Yes, they persist locally in your browser via localStorage.
+
+### What keyboard shortcuts are supported?
+
+Space starts/pauses, R resets, S skips the phase, and W toggles web fullscreen.
+
+# Date, Age & Workday Calculator
+
+> Calculate exact age, birthday countdown, days and workdays between dates, add or subtract date durations, and convert Western years with Japanese eras (Reiwa/Heisei/Showa) locally.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/date-age-calculator/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Pick a birth date and target date in Age & Birthday to inspect exact age, total days lived, zodiac sign, and next birthday countdown.
+2. Switch to Date Diff & Workdays to count total days, weekdays, and weekends, or use Date Add / Subtract to jump ahead or back by days, weeks, months, or years.
+3. Switch to Western / Japanese Era to convert years across Reiwa, Heisei, Showa, Taisho, and Meiji and copy results in one click.
+
+## Downloads and limitations
+
+Zero external dependencies; runs strictly in your browser. Workdays count Monday–Friday and do not account for regional public holidays.
+
+## Four date and calendar calculation modes
+
+| Mode | Key outputs | Best for |
+| --- | --- | --- |
+| Age & Birthday | Exact years/months/days, total days lived, zodiac sign & birthday countdown | Verifying exact age for forms, baby months, and anniversaries |
+| Date Diff & Workdays | Total days, weeks, Monday–Friday workdays, and weekend count | Estimating project timelines, visa stay limits, and contract terms |
+| Date Add / Subtract | Target date and weekday shifted by days, weeks, months, or years | Calculating deadlines, warranty expiries, and follow-up dates |
+| Western / Japanese Era | Two-way conversion across Reiwa, Heisei, Showa, Taisho, and Meiji | Filling out Japanese visas, Rirekisho resumes, and official forms |
+
+## Frequently asked questions
+
+### Does the age calculator account for leap years and varying month lengths?
+
+Yes. It calculates calendar year, month, and day differences using exact month lengths rather than dividing by 365 or 30, so leap years (Feb 29) and 30/31-day months are handled accurately.
+
+### Do workday counts exclude public holidays?
+
+No. Workdays count standard Monday through Friday weekdays and do not subtract regional public holidays. Subtract your local holidays from the result when scheduling around bank holidays.
+
+### How are Japanese era transition years like 2019 handled?
+
+2019 was Heisei 31 through April 30 and Reiwa 1 (Gannen) starting May 1. Western-to-era conversion displays the newer era for transition years alongside a full start-year reference table.
+
+# BMI & Daily Calorie (TDEE) Calculator
+
+> Compute BMI (WHO & Asian cutoffs), healthy weight range, Mifflin-St Jeor BMR, daily TDEE calories, and cutting/maintenance/bulking macros locally with zero uploads.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/bmi-calorie-calculator/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Choose Metric (cm/kg) or Imperial (ft·in/lb) units and WHO or Asian BMI cutoffs, then enter sex, age, height, weight, and activity level.
+2. Review your BMI score, segmented gauge, healthy weight range, basal metabolic rate (BMR), and daily TDEE expenditure.
+3. Check cutting, maintenance, and bulking calorie targets along with protein, carb, and fat gram splits, and copy a clean summary.
+
+## Downloads and limitations
+
+Zero external dependencies; health inputs stay completely local. Estimates rely on the Mifflin-St Jeor equation and are for general reference, not medical advice.
+
+## WHO international vs. Asian BMI cutoffs
+
+| Category | WHO standard | Asian cutoff |
+| --- | --- | --- |
+| Underweight | BMI < 18.5 | BMI < 18.5 |
+| Normal weight | 18.5 – 24.9 | 18.5 – 22.9 |
+| Overweight | 25.0 – 29.9 | 23.0 – 24.9 |
+| Obese | BMI ≥ 30.0 | BMI ≥ 25.0 |
+
+## Frequently asked questions
+
+### What is the difference between BMR and TDEE?
+
+BMR (estimated with the Mifflin-St Jeor equation) is the energy your body burns at complete rest. TDEE multiplies BMR by your activity factor (1.2–1.9) to estimate total daily calories burned.
+
+### How are cutting, maintenance, and bulking macros calculated?
+
+Maintenance equals your estimated TDEE. Cutting applies a moderate ~15% deficit and bulking adds a ~10% surplus, then splits those calories into daily protein, carbohydrate, and fat gram targets.
+
+### Is BMI accurate for athletes or everyone?
+
+BMI only considers height and weight and cannot distinguish muscle mass from body fat. Highly muscular individuals, pregnant people, children, and older adults should rely on clinical guidance.
+
+# Percentage, Discount, Tax & Tip Calculator
+
+> All-in-one local percentage calculator covering percentage change, stacked discounts and profit margin, tax add/extract (8%/10%/custom), and restaurant tip splitting.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/percentage-calculator/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Use Basic % to compute X% of Y, ratios, or percentage increase/decrease with instant live results.
+2. Switch to Discount & Margin for stacked discounts and gross margin, or Tax Calculator to add or extract tax with 8%, 10%, 13%, 19%, and 20% presets.
+3. Switch to Tip & Split to enter bill amount, tip percentage, and party size to see total tip and per-person share.
+
+## Downloads and limitations
+
+Zero external dependencies; runs locally in real time. Displayed currency results round to two decimal places.
+
+## Four everyday percentage workflows
+
+| Tab | Formula used | Typical use cases |
+| --- | --- | --- |
+| Basic % | A × B%, A ÷ B × 100%, (New − Old) ÷ Old × 100% | Sales growth, YoY/MoM change, exam scores, and budget shares |
+| Discount & Margin | Final = Price × (1 − d1) × (1 − d2) | Stacked promo discounts, retail markdowns, and gross profit margin |
+| Tax / VAT | Gross = Net × (1 + r); Net = Gross ÷ (1 + r) | Adding or extracting sales tax, GST, VAT, or Japan 8%/10% tax |
+| Tip & Split | Per person = Bill × (1 + Tip%) ÷ People | Splitting restaurant bills with 15%, 18%, or 20% gratuity |
+
+## Frequently asked questions
+
+### Why is 20% off plus an extra 10% off equal to 28% off instead of 30%?
+
+Stacked discounts multiply sequentially: Price × 0.80 × 0.90 = 0.72 of the original price, which is a 28% total discount rather than 30%. The calculator applies exact sequential math.
+
+### How do I reverse-calculate pre-tax price from a tax-inclusive total?
+
+Open the Tax tab, switch to Extract Tax from Total, enter the final price, and pick a preset (8%, 10%, 13%, 19%, 20%) or custom rate. It divides by (1 + rate) to give the exact net amount and tax.
+
+### What is the difference between profit margin and markup?
+
+Profit margin divides profit by selling price: (Price − Cost) ÷ Price. Markup divides profit by cost: (Price − Cost) ÷ Cost. Selling an $80 item for $100 yields a 20% margin and a 25% markup.
+
+# GPA & Weighted Grade Calculator
+
+> Calculate semester and cumulative GPA locally on 4.0, 4.3, or 5.0 scales with Honors/AP weighting, prior GPA merge, target GPA planner, CSV export, and auto-save.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/gpa-calculator/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Pick a 4.0, 4.3, or 5.0 scale and enter course names, credits, letter grades, and course weights (Regular, Honors +0.5, AP/IB +1.0).
+2. Optionally enter your prior cumulative GPA and completed credits to compute your updated overall cumulative GPA.
+3. Use the Target GPA Planner to find the average GPA needed across remaining credits, and export CSV or rely on local auto-save.
+
+## Downloads and limitations
+
+Zero external dependencies; course rows auto-save in browser localStorage with no uploads. Individual schools may define slightly different grade-point scales.
+
+## Supported GPA scales and weighting modes
+
+| Scale / Feature | Maximum points | Common usage |
+| --- | --- | --- |
+| Standard 4.0 | 4.00 (Unweighted) / 5.00 (AP Weighted) | Most US colleges and high schools (A / A+ = 4.0) |
+| 4.3 Scale | 4.30 (A+ = 4.3) | Selected North American, Taiwanese, Hong Kong, and Japanese universities |
+| 5.0 Scale | 5.00 | Universities and programs graded on a 5-point maximum |
+| Honors / AP Weighting | Honors +0.5, AP/IB +1.0 | Weighted high-school GPA shown alongside unweighted GPA |
+
+## Frequently asked questions
+
+### How do weighted and unweighted GPA differ?
+
+Unweighted GPA scores every course on the base scale regardless of difficulty. Weighted GPA adds +0.5 for Honors and +1.0 for AP/IB courses (for passing grades), and both numbers display side by side.
+
+### Can I combine previous semesters into my cumulative GPA?
+
+Yes. Enter your prior cumulative GPA and total completed credits in the Prior Cumulative section to automatically merge past work with your current semester courses.
+
+### Are my course grades saved privately?
+
+Yes. All rows auto-save exclusively in your browser’s localStorage with zero server uploads. You can also export a CSV copy or reset anytime.
+
+# Typing Speed Test (WPM)
+
+> Test typing speed and accuracy (WPM & CPM) locally with 15/30/60/120s timers, English, Chinese, Japanese, and Code word banks, live mistake highlighting, and personal bests.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/typing-test/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Choose a test duration (15, 30, 60, or 120 seconds) and corpus mode (English, Chinese, Japanese, or Programming Code).
+2. Start typing in the input area to trigger the timer automatically—correct characters highlight green, typos highlight red, and IME composition is handled cleanly.
+3. Review net WPM, CPM, accuracy, and your local best score when time expires, then click Restart anytime.
+
+## Downloads and limitations
+
+Zero external dependencies; runs strictly in your browser. Best WPM scores are stored per language in localStorage.
+
+## Typing metrics and practice corpora
+
+| Metric / Mode | How it works | Good benchmark |
+| --- | --- | --- |
+| Net WPM | Correct characters ÷ 5 ÷ elapsed minutes | 40–60 WPM for everyday work; 70–100+ WPM for fast touch typing |
+| CPM | Correct characters typed per minute | More intuitive for Chinese, Japanese, and symbol-heavy coding |
+| 4 Language Modes | English words, Chinese phrases, Japanese terms, and JS/TS code | Practice everyday prose or programming brackets and syntax |
+
+## Frequently asked questions
+
+### Does it handle Chinese and Japanese IME composition properly?
+
+Yes. The test listens to browser compositionstart and compositionend events so pending Pinyin or Kana candidates are not marked as typos before you commit them.
+
+### Why show both WPM and CPM?
+
+Standard English typing tests define one word as five characters (WPM), while Chinese, Japanese, and code snippets are often measured directly in characters per minute (CPM).
+
+### Where are my personal best WPM scores stored?
+
+Best WPM scores are saved per language corpus in your browser’s localStorage—no account required and nothing is uploaded.
+
+# Visual Countdown Timer & Stopwatch
+
+> Full-screen visual progress countdown timer, millisecond lap stopwatch with CSV export, and HIIT interval timer featuring live browser-tab countdown and Web Audio chimes.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/timer-stopwatch/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. In Countdown Timer, click a quick preset or set hours/minutes/seconds and start; the progress bar and tab title update live, and W toggles web fullscreen.
+2. Switch to Stopwatch for millisecond precision and lap splits, then export your recorded laps to CSV.
+3. Switch to Interval Timer to configure work seconds, rest seconds, and rounds with automatic audio alerts.
+
+## Downloads and limitations
+
+Zero external dependencies; chimes synthesize locally via Web Audio. Background tabs may throttle visual repaints, while elapsed time stays anchored to system timestamps.
+
+## Three timing modes at a glance
+
+| Mode | Highlights | Best for |
+| --- | --- | --- |
+| Visual Countdown | Large digits, live progress bar, tab-title sync, W fullscreen | Exams, talks, classroom activities, and cooking timers |
+| Precision Stopwatch | Millisecond readout, unlimited lap splits & CSV export | Track runs, lab experiments, and workflow benchmarks |
+| HIIT Interval Timer | Custom work/rest seconds, rounds, and automatic Web Audio cues | Tabata workouts, jump rope, and stretching routines |
+
+## Frequently asked questions
+
+### Does the timer stay accurate when I switch to another browser tab?
+
+Yes. Even if the browser throttles background visual repaints to save power, elapsed and remaining durations are anchored to system timestamps so timing stays accurate.
+
+### How do I display the countdown full screen on a projector or monitor?
+
+Click Web Fullscreen or press the W key to hide surrounding chrome and fill the viewport with oversized digits and the progress bar. Press W or Esc to exit.
+
+### Do alert chimes require downloading audio files?
+
+No. Every chime is synthesized locally via the browser Web Audio API, working offline with zero extra requests, and can be muted anytime.
+
+# Random Number, Dice & Coin Flip
+
+> Generate unbiased unique or sorted random numbers, roll tabletop polyhedral dice (D4–D100) with modifiers, and flip 1–100 fair coins using Web Crypto locally.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/random-generator/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. In Random Numbers, set min, max, and count, toggle unique or sorted output, click Generate, and copy results in one click.
+2. Switch to Dice Roller to pick D4, D6, D8, D10, D12, D20, or D100, set dice count and modifier, and inspect per-die rolls, sum, and history.
+3. Switch to Coin Flip to toss 1 to 100 coins at once and review live Heads/Tails counts and percentages.
+
+## Downloads and limitations
+
+Zero external dependencies; powered by browser crypto.getRandomValues with rejection sampling to eliminate modulo bias.
+
+## Three cryptographically fair randomness tools
+
+| Module | Supported options | Fairness mechanism |
+| --- | --- | --- |
+| Random Numbers | Any integer min/max, 1–1,000 results, unique & sorted toggles | Web Crypto API with rejection sampling to prevent modulo bias |
+| Dice Roller | D4, D6, D8, D10, D12, D20, D100, 1–50 dice & ± modifier | Independent cryptographic roll per die with roll history |
+| Coin Flip | Flip 1–100 coins at once with live Heads/Tails counts and % | Unbiased 50/50 sampling ideal for probability demos and decisions |
+
+## Frequently asked questions
+
+### Why use Web Crypto instead of Math.random()?
+
+crypto.getRandomValues() draws from the OS cryptographic random generator, and pairing it with rejection sampling eliminates the subtle modulo bias present in naive remainder-based formulas.
+
+### What happens if I ask for more unique numbers than exist in my range?
+
+When Unique is checked, count cannot exceed (max − min + 1). The tool immediately warns you instead of looping or producing duplicates.
+
+### How do I roll tabletop notation like 2d20+5 or 4d6?
+
+Open Dice Roller, select D20 or D6, set Dice Count to 2 or 4, enter +5 (or 0) in Modifier, and click Roll to see each die, raw sum, and modified total.
+
+# Local Resume Builder (ATS & Rirekisho)
+
+> Privacy-first browser resume and Japanese JIS Rirekisho builder with 3 clean templates, live A4 preview, photo upload, local auto-save, JSON backup, and print-to-PDF export.
+
+- **Interactive tool**: https://xingzuoshe.cn/en/office/resume-builder/
+- **Local processing**: Files and inputs are processed locally in your browser without server uploads.
+
+## How to use
+
+1. Choose Modern ATS, Classic Minimal, or Japanese JIS Rirekisho and fill in your personal details, summary, experience, education, skills, and optional ID photo.
+2. Preview the live A4 layout on the right; changes auto-save in your browser, and you can export or import JSON backups anytime.
+3. Click Print / Export PDF and choose Save as PDF (with headers and footers disabled) in your browser print dialog for a crisp vector PDF.
+
+## Downloads and limitations
+
+Zero external dependencies; all personal details and photos stay exclusively in browser localStorage. PDF export uses native browser printing (@media print); desktop Chrome, Edge, or Safari is recommended.
+
+## Three built-in resume and Rirekisho templates
+
+| Template | Layout style | Best suited for |
+| --- | --- | --- |
+| Modern ATS (Recommended) | Clean single-column hierarchy, standard headings, crisp sans-serif | Tech, corporate, and online portals using automated ATS parsers |
+| Classic Minimal | Timeless serif headings and subtle horizontal dividers | Finance, consulting, academia, and traditional employers |
+| Japanese JIS Rirekisho | Structured JIS table with ID photo, education/work history & motivation | Job applications, part-time roles, and internships in Japan |
+
+## Frequently asked questions
+
+### Why does PDF export use the browser print dialog? Will it look clean?
+
+The page includes dedicated @media print A4 rules that hide the editor, navigation, and footer, outputting only the vector A4 resume so text remains selectable and ATS-friendly. Pick Save as PDF and uncheck Headers and Footers.
+
+### Is my personal information or ID photo uploaded to any server?
+
+No. Everything stays strictly inside your browser’s localStorage with zero login or tracking. Export a JSON backup anytime to store multiple tailored versions locally.
+
+### How do I keep my resume cleanly on a single A4 page?
+
+Watch the live A4 preview on the right as you trim bullet points. In the browser print dialog you can also fine-tune scale (e.g., 95%) if a few lines spill onto page two.

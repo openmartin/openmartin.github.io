@@ -1,0 +1,6 @@
+function e(e,t=`,`){let n=String(e??``).replace(/^\uFEFF/,``);if(!n.trim())return[];let r=[],i=[],a=``,o=!1;for(let e=0;e<n.length;e++){let s=n[e];o?s===`"`?n[e+1]===`"`?(a+=`"`,e++):o=!1:a+=s:s===`"`?o=!0:s===t?(i.push(a),a=``):s===`\r`?(n[e+1]===`
+`&&e++,i.push(a),r.push(i),i=[],a=``):s===`
+`?(i.push(a),r.push(i),i=[],a=``):a+=s}if(o)throw Error(`Unclosed quote in CSV input`);(a!==``||i.length>0)&&(i.push(a),r.push(i));let s=r.filter(e=>e.some(e=>e!==``));if(s.length===0)return[];let c=s[0].map((e,t)=>e.trim()||`col_${t+1}`);return s.slice(1).map(e=>{let t={};return c.forEach((n,r)=>{t[n]=e[r]??``}),t})}function t(e,t){if(e==null)return``;let n=typeof e==`object`?JSON.stringify(e):String(e);return n.includes(`"`)||n.includes(`
+`)||n.includes(`\r`)||n.includes(t)?`"${n.replace(/"/g,`""`)}"`:n}function n(e,n=`,`){let r=Array.isArray(e)?e:e&&typeof e==`object`?[e]:[];if(!r.length)return``;if(!r.every(e=>e&&typeof e==`object`&&!Array.isArray(e)))return r.map(e=>Array.isArray(e)?e.map(e=>t(e,n)).join(n):t(e,n)).join(`
+`);let i=[],a=new Set;for(let e of r)for(let t of Object.keys(e))a.has(t)||(a.add(t),i.push(t));let o=[i.map(e=>t(e,n)).join(n)];for(let e of r)o.push(i.map(r=>t(e[r],n)).join(n));return o.join(`
+`)}export{n,e as t};

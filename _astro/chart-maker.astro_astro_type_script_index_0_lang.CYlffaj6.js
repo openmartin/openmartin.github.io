@@ -1,0 +1,21 @@
+import{t as e}from"./locale.ICw0QNiK.js";import{t}from"./data-formats.CmMum7vh.js";import{o as n,r}from"./ui-feedback.BxqqutR4.js";var i={forest:[`#356b45`,`#8fb83f`,`#2563eb`,`#d97706`,`#dc2626`,`#7c3aed`],ocean:[`#1d4ed8`,`#06b6d4`,`#6366f1`,`#0ea5e9`,`#14b8a6`,`#3b82f6`],sunset:[`#e11d48`,`#f97316`,`#eab308`,`#a855f7`,`#ec4899`,`#f43f5e`],vibrant:[`#7c3aed`,`#ec4899`,`#10b981`,`#f59e0b`,`#3b82f6`,`#ef4444`],slate:[`#0f172a`,`#475569`,`#64748b`,`#94a3b8`,`#334155`,`#cbd5e1`]},a={revenue:{type:`bar`,title:`Quarterly Revenue`,csv:`Quarter,Product A,Product B
+Q1,120,80
+Q2,165,110
+Q3,190,140
+Q4,240,175`},share:{type:`doughnut`,title:`Channel Share (%)`,csv:`Channel,Share
+Organic Search,42
+Direct,24
+Referral,16
+Social,11
+Email,7`},trend:{type:`area`,title:`Monthly Active Users`,csv:`Month,Web,Mobile
+Jan,1200,900
+Feb,1480,1150
+Mar,1820,1490
+Apr,2100,1920
+May,2450,2380
+Jun,2900,2850`},radar:{type:`radar`,title:`Product Capability Radar`,csv:`Metric,Team A,Team B
+Speed,92,78
+Design,88,85
+Stability,95,82
+Docs,80,90
+Security,90,84`}},o=document.querySelector(`[data-chart-maker]`);if(o){let s=e=>o.querySelector(e),c=s(`#cm-data`),l=s(`#cm-type`),u=s(`#cm-title`),d=s(`#cm-labels`),f=s(`#cm-legend`),p=s(`#cm-stack`),m=s(`#cm-file`),h=s(`[data-upload]`),g=s(`[data-png]`),_=s(`[data-chart]`),v=s(`[data-status]`),y=[...o.querySelectorAll(`[data-palette]`)],b=null,x=null,S=`forest`,C=e=>{v&&(v.textContent=e)};async function w(){try{let n=c.value.trim(),r=n.includes(`	`)?`	`:`,`,a=t(n,r);if(!a.length){C(e(`请输入包含表头的 CSV/TSV 数据。`));return}let o=Object.keys(a[0]);if(o.length<2){C(e(`至少需要 2 列数据（类别 + 数值）。`));return}let s=o[0],m=o.slice(1),h=a.map(e=>String(e[s]??``));x||=(C(e(`正在加载 ECharts 组件…`)),await window.loadEchartsModule()),b||=x.init(_);let v=l.value,y=d.checked,w=f.checked,T=p.checked?`total`:void 0,E={animation:!1,backgroundColor:`#ffffff`,color:i[S]??i.forest,title:{text:u.value.trim(),left:`center`,top:10,textStyle:{fontSize:16,fontWeight:700,color:`#171717`}},tooltip:{trigger:v===`pie`||v===`doughnut`?`item`:`axis`},legend:{show:w,bottom:8},grid:{left:48,right:24,top:58,bottom:w?48:26,containLabel:!0}};if(v===`pie`||v===`doughnut`){let e=m[0];E.series=[{name:e,type:`pie`,radius:v===`doughnut`?[`36%`,`60%`]:`58%`,center:[`50%`,`50%`],avoidLabelOverlap:!0,label:{show:y,formatter:`{b}: {d}%`},data:a.map(t=>({name:String(t[s]??``),value:Number(t[e])||0}))}]}else if(v===`radar`){let e=Math.max(10,...m.flatMap(e=>a.map(t=>Number(t[e])||0)));E.radar={radius:`62%`,indicator:h.map(t=>({name:t,max:Math.ceil(e*1.15)}))},E.series=[{type:`radar`,areaStyle:{opacity:.16},data:m.map(e=>({name:e,value:a.map(t=>Number(t[e])||0)}))}]}else{let e=v===`area`,t=e?`line`:v;E.xAxis={type:`category`,data:h},E.yAxis={type:`value`},E.series=m.map(n=>({name:n,type:t,smooth:t===`line`,stack:t===`bar`||e?T:void 0,areaStyle:e?{opacity:.25}:void 0,barMaxWidth:42,label:{show:y,position:t===`bar`&&T?`inside`:`top`},data:a.map(e=>Number(e[n])||0)}))}b.setOption(E,!0),g.disabled=!1,C(``)}catch(t){C(t instanceof Error?t.message:e(`图表渲染失败，请检查数据格式。`))}}let T,E=()=>{clearTimeout(T),T=setTimeout(w,160)};[c,u].forEach(e=>e?.addEventListener(`input`,E)),[l,d,f,p].forEach(e=>e?.addEventListener(`change`,w)),y.forEach(e=>{e.addEventListener(`click`,()=>{S=e.dataset.palette,y.forEach(t=>t.classList.toggle(`is-active`,t===e)),w()})}),o.querySelectorAll(`[data-sample]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=a[e.dataset.sample];t&&(l.value=t.type,u.value=t.title,c.value=t.csv,w())})}),h?.addEventListener(`click`,()=>m.click()),m?.addEventListener(`change`,async()=>{let e=m.files?.[0];m.value=``,e&&(c.value=await e.text(),u.value=e.name.replace(/\.[^.]+$/,``),w())}),window.addEventListener(`resize`,()=>b?.resize()),g?.addEventListener(`click`,()=>{if(!b)return;let t=b.getDataURL({type:`png`,pixelRatio:2,backgroundColor:`#ffffff`});Object.assign(document.createElement(`a`),{href:t,download:`chart.png`}).click(),n(e(`已导出高清 PNG 图表。`))});let D=document.createElement(`button`);D.type=`button`,D.className=`secondary`,D.textContent=e(`复制图片`),D.addEventListener(`click`,async()=>{if(!b)return;let t=b.getDataURL({type:`png`,pixelRatio:2,backgroundColor:`#ffffff`}),n=await(await fetch(t)).blob();await r(n,D,e(`已复制图片到剪贴板。`),e(`当前浏览器不支持复制图片，请点击导出下载。`))}),g?.after(D),w()}
